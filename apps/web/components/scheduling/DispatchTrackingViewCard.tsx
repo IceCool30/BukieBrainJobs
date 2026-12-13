@@ -60,7 +60,7 @@ export function DispatchTrackingViewCard({
         <div className="relative flex items-center justify-between">
           <div className="absolute left-0 top-1/2 -z-0 h-1 w-full -translate-y-1/2 bg-zinc-800" />
           <div
-            className="absolute left-0 top-1/2 -z-0 h-1 -translate-y-1/2 bg-emerald-500 transition-all duration-300"
+            className="absolute left-0 top-1/2 -z-0 h-1 -translate-y-1/2 bg-emerald-500 transition-[width]"
             style={{ width: `${(currentIndex / (STEPS.length - 1)) * 100}%` }}
           />
 

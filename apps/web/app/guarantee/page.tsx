@@ -2,20 +2,28 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   FileText,
   Lock,
-  ShieldCheck,
-  UserCheck,
 } from 'lucide-react';
+import type { Metadata } from 'next';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import {
+  AnimatedShieldCheck,
+  AnimatedTick,
+  AnimatedUserCheck,
+} from '../../components/ui/AnimatedIcons';
+
+export const metadata: Metadata = {
+  title: 'Service guarantee',
+  description: 'The BukieBrainJobs guarantee of verified services and bookings.',
+};
 
 const BOOKING_STEPS = [
   {
     title: 'Review the service and profile',
     description: 'Look through the service, starting price, and profile information before you move to the booking review.',
-    icon: UserCheck,
+    icon: AnimatedUserCheck,
   },
   {
     title: 'Prepare the details that matter',
@@ -46,14 +54,14 @@ export default function GuaranteePage() {
             <div>
               <Link
                 href="/"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--strip-text)] transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2 focus:ring-offset-[var(--strip-bg)]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--strip-text)] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--strip-bg)]"
               >
                 <ArrowLeft className="h-4 w-4 text-[var(--amber)]" />
                 Back to home
               </Link>
             </div>
             <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--nav-accent)] dark:text-[var(--brand-green)]">
-              <ShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
+              <AnimatedShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
               BukieGuarantee
             </div>
             <div className="space-y-4">
@@ -67,7 +75,7 @@ export default function GuaranteePage() {
             <div>
               <Link
                 href="/services"
-                className="outlier-pill-button motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2 focus:ring-offset-[var(--strip-bg)] hover:scale-[1.02] active:scale-[0.98]"
+                className="outlier-pill-button motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--strip-bg)] hover:scale-[1.02] active:scale-[0.98]"
               >
                 Find a service
                 <ArrowRight className="h-4 w-4 text-[#001A41]" />
@@ -78,9 +86,9 @@ export default function GuaranteePage() {
           <aside className="self-end rounded-2xl border border-white/15 bg-white/5 backdrop-blur-xs p-5 shadow-xs sm:p-6">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--nav-accent)] dark:text-[var(--brand-green)]">Before you book</p>
             <ul className="mt-3.5 space-y-3">
-              {BOOKING_CHECKS.map((item) => (
+              {BOOKING_CHECKS.map((item, idx) => (
                 <li key={item} className="flex gap-3 text-sm leading-relaxed text-white">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-green)]" />
+                  <AnimatedTick delayMs={idx * 90} className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-green)]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -138,7 +146,7 @@ export default function GuaranteePage() {
         <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-7">
           <div className="max-w-2xl space-y-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] text-[var(--brand-green)]">
-              <UserCheck className="h-5 w-5" />
+              <AnimatedUserCheck className="h-5 w-5" />
             </div>
             <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-main)] sm:text-2xl">Look through the profile details.</h2>
             <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
@@ -153,7 +161,7 @@ export default function GuaranteePage() {
           <p className="text-sm leading-relaxed text-[var(--text-muted)]">Questions about the details you are reviewing? Contact support with what you already have.</p>
           <a
             href="mailto:support@bukiebrainjobs.ng"
-            className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold text-[var(--brand-green)] transition-colors hover:underline focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold text-[var(--brand-green)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
           >
             Contact support
             <ArrowRight className="h-4 w-4 text-[var(--brand-green)]" />

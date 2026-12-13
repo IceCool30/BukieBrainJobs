@@ -100,7 +100,7 @@ describe('WEB-018 NotificationCenter Feed & Category Tabs (FED-001 through FED-0
 
       // Verify chat and payment items are NOT shown
       expect(screen.queryByText(/New Message from Sunday Ogundimu/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/Escrow Payment Verified/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Payment Protection Verified/i)).not.toBeInTheDocument();
     });
   });
 
@@ -125,8 +125,8 @@ describe('WEB-018 NotificationCenter Feed & Category Tabs (FED-001 through FED-0
       });
 
       expect(screen.getByText('New Message from Sunday Ogundimu')).toBeInTheDocument();
-      expect(screen.getByText('Escrow Payment Verified')).toBeInTheDocument();
-      expect(screen.getByText('Escrow Payment Released')).toBeInTheDocument();
+      expect(screen.getByText('Payment Protection Verified')).toBeInTheDocument();
+      expect(screen.getByText('Protected Payment Released')).toBeInTheDocument();
       expect(screen.getByText('Refund Processed')).toBeInTheDocument();
 
       expect(screen.queryByText(/Artisan Assigned/i)).not.toBeInTheDocument();

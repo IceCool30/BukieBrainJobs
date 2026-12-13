@@ -5,11 +5,11 @@ import {
   Download,
   Trash2,
   AlertTriangle,
-  CheckCircle2,
   AlertCircle,
   Loader2,
   X,
 } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 
 interface AccountManagementSectionProps {
   isOffline: boolean;
@@ -103,7 +103,7 @@ export function AccountManagementSection({
             role="status"
             className="p-3.5 rounded-xl bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)] text-xs flex items-center gap-2.5"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <AnimatedTick className="h-4 w-4 shrink-0" />
             <span>{exportSuccess}</span>
           </div>
         )}

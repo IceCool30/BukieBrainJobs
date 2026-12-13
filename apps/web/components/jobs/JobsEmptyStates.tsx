@@ -10,8 +10,8 @@ import {
   AlertTriangle,
   RotateCcw,
   WifiOff,
-  CheckCircle2,
 } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import { ActivityFilterView } from '@bukiebrainjobs/types';
 
 export function JobsLoadingSkeleton() {
@@ -54,7 +54,7 @@ export function JobsFirstRunEmptyState() {
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
         <Link
           href="/services"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--amber)] text-[#001A41] text-sm font-bold hover:bg-[var(--amber-hover)] transition cursor-pointer shadow-xs"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--amber)] text-[var(--brand-navy)] text-sm font-bold hover:bg-[var(--amber-hover)] transition cursor-pointer shadow-xs"
         >
           <Search className="h-4 w-4" />
           <span>Find a Service</span>
@@ -115,7 +115,7 @@ export function JobsFilteredEmptyState({
         </button>
         <Link
           href="/services"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--amber)] text-[#001A41] text-xs font-bold hover:bg-[var(--amber-hover)] transition cursor-pointer shadow-xs"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--amber)] text-[var(--brand-navy)] text-xs font-bold hover:bg-[var(--amber-hover)] transition cursor-pointer shadow-xs"
         >
           <span>Find a Service</span>
         </Link>
@@ -179,7 +179,7 @@ export function JobsNewJobNotice({ notice }: JobsNewJobNoticeProps) {
   return (
     <div className="mb-6 bg-teal-500/10 border border-teal-500/30 rounded-lg p-4 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3">
-        <CheckCircle2 className="h-5 w-5 text-[var(--brand-green)] shrink-0" />
+        <AnimatedTick className="h-5 w-5 text-[var(--brand-green)] shrink-0" />
         <div className="text-xs sm:text-sm text-[var(--text-main)]">
           <span className="font-bold">New Request Tracked:</span> {notice.title} ({notice.reference}) is recorded in your activity.
         </div>

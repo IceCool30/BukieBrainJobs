@@ -98,7 +98,7 @@ export function PortfolioGalleryManager({
             data-testid="add-portfolio-btn"
             disabled={isCapped}
             onClick={() => setIsAddModalOpen(true)}
-            className="outlier-pill-button rounded-full bg-[var(--amber)] px-4 py-2 text-xs font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-all focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+            className="outlier-pill-button rounded-full bg-[var(--amber)] px-4 py-2 text-xs font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add Work Sample
           </button>
@@ -138,7 +138,7 @@ export function PortfolioGalleryManager({
             return (
               <div
                 key={item.id}
-                className="overflow-hidden rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] shadow-sm flex flex-col transition-all hover:border-[var(--lead-light)]"
+                className="overflow-hidden rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] shadow-sm flex flex-col transition-[transform,box-shadow,border-color] hover:border-[var(--lead-light)]"
               >
                 {/* Image Container */}
                 <div className="relative aspect-video w-full bg-[var(--bg)] overflow-hidden">
@@ -152,7 +152,7 @@ export function PortfolioGalleryManager({
                       type="button"
                       data-testid={`before-after-toggle-${item.id}`}
                       onClick={() => toggleBeforeAfter(item.id)}
-                      className="absolute bottom-2 right-2 rounded-lg bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur hover:bg-black/90 shadow-sm transition-all"
+                      className="absolute bottom-2 right-2 rounded-lg bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur hover:bg-black/90 shadow-sm transition-colors"
                     >
                       {currentView === 'before' ? 'Show After' : 'Show Before'}
                     </button>
@@ -283,13 +283,13 @@ export function PortfolioGalleryManager({
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="rounded-lg border border-[var(--lead)] px-4 py-2 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-all"
+                  className="rounded-lg border border-[var(--lead)] px-4 py-2 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-2 text-xs font-bold text-[#001A41] hover:bg-[var(--amber-hover)] shadow-sm transition-all"
+                  className="outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-2 text-xs font-bold text-[#001A41] hover:bg-[var(--amber-hover)] shadow-sm transition-colors"
                 >
                   Add Work
                 </button>
@@ -313,14 +313,14 @@ export function PortfolioGalleryManager({
               <button
                 type="button"
                 onClick={() => setItemToDelete(null)}
-                className="rounded-lg border border-[var(--lead)] px-4 py-2 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-all"
+                className="rounded-lg border border-[var(--lead)] px-4 py-2 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="rounded-full bg-[var(--danger)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 shadow-sm transition-all"
+                className="rounded-full bg-[var(--danger)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 shadow-sm transition-colors"
               >
                 Confirm Delete Work
               </button>

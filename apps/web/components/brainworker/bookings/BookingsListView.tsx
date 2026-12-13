@@ -23,13 +23,13 @@ import {
   Clock,
   MapPin,
   AlertTriangle,
-  CheckCircle,
   XCircle,
   RefreshCw,
   ArrowRight,
   WifiOff,
   Radio,
 } from 'lucide-react';
+import { AnimatedTick } from '../../ui/AnimatedIcons';
 import type {
   IBrainWorkerBookingsRepository,
   ProviderBookingSummary,
@@ -93,7 +93,7 @@ function renderStatusBadge(status: string): React.ReactElement {
     case 'CONFIRMED':
       return (
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)]">
-          <CheckCircle className="w-3.5 h-3.5" aria-hidden="true" />
+          <AnimatedTick className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Confirmed</span>
         </span>
       );
@@ -251,7 +251,7 @@ export function BookingsListView({
           </div>
           <Link
             href="/brainworker/leads"
-            className="outlier-pill-button inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] font-bold text-xs rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-all"
+            className="outlier-pill-button inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] font-bold text-xs rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-colors"
           >
             <span>View Available Leads</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -354,7 +354,7 @@ function renderBookingCard(
       key={booking.bookingId}
       data-testid={`booking-card-${booking.bookingId}`}
       onClick={() => onSelectBooking?.(booking.bookingId)}
-      className="p-4 bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--lead-light)] rounded-2xl transition-all motion-reduce:transition-none cursor-pointer space-y-2.5 focus-within:ring-2 focus-within:ring-emerald-500 shadow-sm"
+      className="p-4 bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--lead-light)] rounded-2xl transition-[transform,box-shadow,border-color] motion-reduce:transition-none cursor-pointer space-y-2.5 focus-within:ring-2 focus-within:ring-emerald-500 shadow-sm"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">

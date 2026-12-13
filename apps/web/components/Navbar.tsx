@@ -6,15 +6,14 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Search,
-  ShieldCheck,
   Briefcase,
   Menu,
   X,
-  UserCheck,
   LayoutDashboard,
 } from 'lucide-react';
 import { getMockAuthenticatedUser } from '../lib/auth/storage';
 import ThemeToggle from './ThemeToggle';
+import { AnimatedShieldCheck, AnimatedUserCheck } from './ui/AnimatedIcons';
 
 interface NavbarProps {
   onPostJobClick?: () => void;
@@ -25,18 +24,18 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { href: '/services', label: 'Services', icon: Search },
-  { href: '/guarantee', label: 'BukieGuarantee', icon: ShieldCheck },
-  { href: '/guarantee#verification', label: 'Verification', icon: UserCheck },
+  { href: '/guarantee', label: 'BukieGuarantee', icon: AnimatedShieldCheck },
+  { href: '/guarantee#verification', label: 'Verification', icon: AnimatedUserCheck },
   { href: '/enterprise', label: 'For Business', icon: null },
 ];
 
 const DRAWER_LINKS = [
   { href: '/services', label: 'Services', icon: Search },
-  { href: '/guarantee', label: 'BukieGuarantee', icon: ShieldCheck },
+  { href: '/guarantee', label: 'BukieGuarantee', icon: AnimatedShieldCheck },
   { href: '/#how-it-works', label: 'How It Works', icon: Briefcase },
-  { href: '/guarantee#verification', label: 'Verification', icon: UserCheck },
+  { href: '/guarantee#verification', label: 'Verification', icon: AnimatedUserCheck },
   { href: '/enterprise', label: 'For Business', icon: Briefcase },
-  { href: '/login', label: 'Sign In', icon: UserCheck },
+  { href: '/login', label: 'Sign In', icon: AnimatedUserCheck },
 ];
 
 // Hash links share a path with their page, so only plain paths can claim the current route.
@@ -45,7 +44,7 @@ function isCurrent(pathname: string | null, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const HEADER_PILL = 'outlier-pill-button px-4 py-2 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5';
+const HEADER_PILL = 'outlier-pill-button px-4 py-2 text-xs font-semibold rounded-full flex items-center gap-1.5';
 const HEADER_GHOST = `${HEADER_PILL} text-white hover:text-[#F7803C] drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]`;
 const HEADER_OUTLINE = `${HEADER_PILL} text-[#F7803C] border border-[#F7803C]/50 bg-[#F7803C]/10 hover:bg-[#F7803C]/20 hover:border-[#F7803C] shadow-sm`;
 
@@ -175,7 +174,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
     <>
     {/* Desktop header, never rendered on the PWA home */}
     <header
-      className={`fixed top-0 inset-x-0 z-50 w-full text-white transition-all duration-300 pointer-events-auto ${
+      className={`fixed top-0 inset-x-0 z-50 w-full text-white transition-colors duration-300 pointer-events-auto ${
         solid || !overHero
           ? 'bg-[var(--strip-bg)] border-b border-white/10 dark:border-[var(--lead)] shadow-[0_8px_24px_-16px_rgba(0,0,0,0.6)]'
           : 'bg-gradient-to-b from-[var(--strip-bg)]/85 via-[var(--strip-bg)]/50 to-transparent border-b border-transparent'
@@ -183,7 +182,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
     >
       {/* Main Header Container */}
       <div
-        className={`max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between transition-all duration-300 ${
+        className={`max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between transition-colors duration-300 ${
           solid || !overHero ? 'py-2' : 'py-4'
         }`}
       >
@@ -216,7 +215,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
                 key={href}
                 href={href}
                 aria-current={current ? 'page' : undefined}
-                className={`relative flex items-center gap-1.5 py-1 transition-colors hover:text-[var(--nav-accent)] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--amber)] after:transition-transform after:duration-200 ${current ? 'after:scale-x-100' : 'after:scale-x-0'}`}
+                className={`relative flex items-center gap-1.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--strip-bg)] hover:text-[var(--nav-accent)] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--amber)] after:transition-transform after:duration-200 ${current ? 'after:scale-x-100' : 'after:scale-x-0'}`}
               >
                 {Icon && <Icon className="w-4 h-4 text-[var(--nav-accent)]" />}
                 {label}
@@ -234,7 +233,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
               onClick={onBecomeWorkerClick}
               className={HEADER_GHOST}
             >
-              <UserCheck className="w-3.5 h-3.5 text-[var(--nav-accent)]" />
+              <AnimatedUserCheck className="w-3.5 h-3.5 text-[var(--nav-accent)]" />
               Become a BrainWorker
             </button>
           ) : (
@@ -242,7 +241,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
               href="/brainworker/register"
               className={HEADER_GHOST}
             >
-              <UserCheck className="w-3.5 h-3.5 text-[var(--nav-accent)]" />
+              <AnimatedUserCheck className="w-3.5 h-3.5 text-[var(--nav-accent)]" />
               Become a BrainWorker
             </Link>
           )}
@@ -290,7 +289,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
           <button
             ref={triggerRef}
             onClick={() => (mobileMenuOpen ? closeDrawer() : openDrawer())}
-            className="motion-press p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 pointer-events-auto"
+            className="motion-press p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 pointer-events-auto"
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -365,7 +364,7 @@ function DrawerPanel({
               </div>
               <button
                 onClick={onClose}
-                className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:text-[var(--text-main)] hover:bg-[var(--tag-bg)]"
+                className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:text-[var(--text-main)] hover:bg-[var(--tag-bg)]"
                 aria-label="Close navigation menu"
               >
                 <X className="w-5 h-5" />
@@ -377,7 +376,7 @@ function DrawerPanel({
               {isAuthenticated && (
                 <button
                   onClick={() => onNavigate('/dashboard')}
-                  className="motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-[15px] font-bold text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] transition-colors mb-1"
+                  className="motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-sm font-bold text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 mb-1"
                 >
                   <LayoutDashboard className="w-[18px] h-[18px] text-[var(--brand-green)]" />
                   Customer Dashboard
@@ -390,7 +389,7 @@ function DrawerPanel({
                     key={label}
                     onClick={() => onNavigate(href)}
                     aria-current={current ? 'page' : undefined}
-                    className={`motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-[15px] transition-colors hover:bg-[var(--tag-bg)] hover:text-[var(--text-main)] active:bg-[var(--card-hover)] ${current ? 'font-semibold text-[var(--text-main)] bg-[var(--tag-bg)] shadow-[inset_2px_0_0_var(--amber)]' : 'font-medium text-[var(--text-muted)]'}`}
+                    className={`motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:bg-[var(--tag-bg)] hover:text-[var(--text-main)] active:bg-[var(--card-hover)] ${current ? 'font-semibold text-[var(--text-main)] bg-[var(--tag-bg)] shadow-[inset_2px_0_0_var(--amber)]' : 'font-medium text-[var(--text-muted)]'}`}
                   >
                     <Icon className="w-[18px] h-[18px] text-[var(--brand-green)]" />
                     {label}
@@ -407,7 +406,7 @@ function DrawerPanel({
             <div className="mt-auto px-5 pb-8 pt-4 space-y-2.5 border-t border-[var(--lead)]">
               <button
                 onClick={() => { onClose(); onPostJob?.(); }}
-                className="outlier-pill-button w-full py-3.5 px-4 text-sm font-bold text-center text-[#001A41] bg-[var(--amber)] hover:bg-[var(--amber-hover)] active:bg-[var(--amber-hover)] rounded-full transition-all flex items-center justify-center gap-2 shadow-md"
+                className="outlier-pill-button w-full py-3.5 px-4 text-sm font-bold text-center text-[#001A41] bg-[var(--amber)] hover:bg-[var(--amber-hover)] active:bg-[var(--amber-hover)] rounded-full flex items-center justify-center gap-2 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 <Briefcase className="w-4 h-4" />
                 Post a Job
@@ -415,7 +414,7 @@ function DrawerPanel({
               {onBecomeWorker ? (
                 <button
                   onClick={() => { onClose(); onBecomeWorker(); }}
-                  className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full transition-all block"
+                  className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
                   Become a BrainWorker
                 </button>
@@ -423,7 +422,7 @@ function DrawerPanel({
                 <Link
                   href="/brainworker/register"
                   onClick={onClose}
-                  className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full transition-all block"
+                  className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
                   Become a BrainWorker
                 </Link>

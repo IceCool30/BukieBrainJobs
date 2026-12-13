@@ -21,12 +21,12 @@ interface SupportTopic {
 
 const SUPPORT_TOPICS: SupportTopic[] = [
   {
-    id: 'billing-escrow',
-    title: 'Billing & Escrow',
+    id: 'billing-payments',
+    title: 'Billing & Payments',
     description: 'Review how simulated milestone records model completion verification in this local preview.',
     faqs: [
       {
-        question: 'When is simulated escrow marked released in this preview?',
+        question: 'When is a simulated payment hold marked released in this preview?',
         answer: 'In this local prototype, simulated completion records transition after customer inspection approval or upon 72-hour auto-release timeout when no dispute is open. Live banking and payment settlements remain reserved.',
       },
       {
@@ -65,7 +65,7 @@ const SUPPORT_TOPICS: SupportTopic[] = [
       {
         question: 'What happens to simulated timers during a dispute?',
         answer:
-          'In this local prototype, simulated auto-release countdown timers are paused in local records. Real escrow custody and banking settlement are not active.',
+          'In this local prototype, simulated auto-release countdown timers are paused in local records. Real payment custody and banking settlement are not active.',
       },
     ],
   },
@@ -76,7 +76,7 @@ const SUPPORT_TOPICS: SupportTopic[] = [
     faqs: [
       {
         question: 'How are scope adjustments handled in this prototype?',
-        answer: 'In this local prototype, BrainWorkers submit simulated extra parts and labor requests. These adjustments update local preview records after Customer approval and do not trigger live payment or escrow settlement.',
+        answer: 'In this local prototype, BrainWorkers submit simulated extra parts and labor requests. These adjustments update local preview records after Customer approval and do not trigger live payment or milestone settlement.',
       },
     ],
   },

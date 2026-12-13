@@ -90,16 +90,16 @@ export function BrainWorkerDisputeBanner({
 
   let bannerTitle = 'Active Dispute: Dispute Under Review';
   let bannerDescription =
-    'This local preview pauses its simulated completion timer while dispute details are under review in this workspace. It does not change real escrow or payment status, and no platform mediator has been contacted. Review the claim and submit any counter-evidence.';
+    'This local preview pauses its simulated completion timer while dispute details are under review in this workspace. It does not change real payment release or payment status, and no platform mediator has been contacted. Review the claim and submit any counter-evidence.';
 
   if (isActionRequired) {
     bannerTitle = 'Action Required: Counter-Evidence Requested';
     bannerDescription =
-      'This local preview pauses its simulated completion timer. Counter-evidence has been requested in this local workspace. It does not change real escrow or payment status.';
+      'This local preview pauses its simulated completion timer. Counter-evidence has been requested in this local workspace. It does not change real payment release or payment status.';
   } else if (isProposalPending) {
     bannerTitle = 'Mediation Proposal: Settlement Terms Pending Review';
     bannerDescription =
-      'Simulated settlement terms have been recorded and are currently awaiting review in this workspace. This local preview does not change real escrow or payment status, and no platform mediator has been contacted.';
+      'Simulated settlement terms have been recorded and are currently awaiting review in this workspace. This local preview does not change real payment release or payment status, and no platform mediator has been contacted.';
   } else if (dispute.status === 'FILED') {
     bannerTitle = 'Dispute Filed: Awaiting Review';
   }

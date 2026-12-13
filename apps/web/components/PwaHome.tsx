@@ -227,24 +227,21 @@ export default function PwaHome({
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0E13]/75 via-[#0B0E13]/30 to-transparent pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between px-4 pt-3.5">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             <Image
               src="/images/logo-icon.png"
               alt="BukieBrainJobs"
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-xl object-contain shadow-xs"
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-xl object-contain shadow-xs"
               priority
             />
-            <span className="font-display font-extrabold text-sm tracking-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
-              Bukie<span className="text-[#2FE896]">BrainJobs</span>
-            </span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={onOpenDrawer}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--amber)] text-[#001A41] shadow-sm transition-colors hover:bg-[var(--amber-hover)]"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--amber)] text-[var(--brand-navy)] shadow-sm transition-colors duration-200 ease-[var(--ease-ui-out)] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -254,7 +251,7 @@ export default function PwaHome({
 
         {/* Hero Title & Mobile Search */}
         <div className="relative z-10 px-4 pt-8 text-left space-y-3">
-          <h1 className="font-display font-extrabold text-[19px] leading-snug tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.55)]">
+          <h1 className="font-display font-extrabold text-lg leading-snug tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.55)]">
             Book a skilled local or remote worker in minutes or find flexible work that pays what you are worth only on{' '}
             <span className="text-[#2FE896]">BukieBrainJobs.</span>
           </h1>
@@ -293,7 +290,7 @@ export default function PwaHome({
                   }}
                   onKeyDown={handleSearchKeyDown}
                   placeholder="What service do you need?"
-                  className="h-11 w-full rounded-xl bg-transparent pl-10 pr-8 text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none"
+                  className="h-11 w-full rounded-xl bg-transparent pl-10 pr-8 text-sm font-medium text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 />
                 {query && (
                   <button
@@ -323,7 +320,7 @@ export default function PwaHome({
                     }}
                     aria-expanded={locationOpen}
                     aria-controls="pwa-location-options"
-                    className="flex h-11 w-full items-center justify-between gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+                    className="flex h-11 w-full items-center justify-between gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white transition-colors duration-200 ease-[var(--ease-ui-out)] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                   >
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-[#2FE896]" />
                     <span className="truncate">{selectedLocation.name}</span>
@@ -347,14 +344,14 @@ export default function PwaHome({
                           onClick={() => handleSelectLocation(location)}
                           role="option"
                           aria-selected={selectedLocation.id === location.id}
-                          className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs font-medium transition-colors ${
+                          className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs font-medium transition-colors duration-200 ease-[var(--ease-ui-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                             selectedLocation.id === location.id
                               ? 'bg-white/10 font-bold text-white'
                               : 'text-slate-300 hover:bg-white/5 hover:text-white'
                           }`}
                         >
                           <span className="flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#2FE896]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-green)]" />
                             {location.name}
                           </span>
                           <span className="text-[10px] text-slate-400">{location.popularArea}</span>
@@ -366,10 +363,10 @@ export default function PwaHome({
 
                 <button
                   type="submit"
-                  className="outlier-pill-button flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--outlier-coral)] px-5 text-xs font-bold text-[#001A41] shadow-md transition-all hover:bg-[var(--outlier-coral-hover)] active:opacity-90 font-mono uppercase tracking-wider"
+                  className="outlier-pill-button flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--outlier-coral)] px-5 text-xs font-bold text-[#001A41] shadow-md transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-ui-out)] hover:bg-[var(--outlier-coral-hover)] active:opacity-90 font-mono uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
                   <span>Search</span>
-                  <ArrowRight className="h-4 w-4 text-[#001A41]" />
+                  <ArrowRight className="h-4 w-4 text-[var(--brand-navy)]" />
                 </button>
               </div>
             </form>
@@ -407,7 +404,7 @@ export default function PwaHome({
                                 setQuery(term);
                                 executeSearch(term);
                               }}
-                              className="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10 cursor-pointer"
+                              className="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors duration-200 ease-[var(--ease-ui-out)] hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                             >
                               {term}
                             </button>
@@ -430,7 +427,7 @@ export default function PwaHome({
                               setQuery(term);
                               executeSearch(term);
                             }}
-                            className="flex items-center justify-between rounded-xl border border-transparent p-2 text-left text-xs font-medium text-slate-200 transition-colors hover:border-white/10 hover:bg-white/5 cursor-pointer"
+                            className="flex items-center justify-between rounded-xl border border-transparent p-2 text-left text-xs font-medium text-slate-200 transition-colors duration-200 ease-[var(--ease-ui-out)] hover:border-white/10 hover:bg-white/5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                           >
                             <span className="truncate">{term}</span>
                             <ArrowRight className="h-3 w-3 shrink-0 text-slate-400" />
@@ -463,7 +460,7 @@ export default function PwaHome({
                           id={`pwa-service-option-${category.id}`}
                           role="option"
                           aria-selected={highlightedIndex === index}
-                          className={`motion-press flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                          className={`motion-press flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200 ease-[var(--ease-ui-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                             highlightedIndex === index
                               ? 'bg-white/10 font-semibold text-white'
                               : 'text-slate-200 hover:bg-white/5 hover:text-white'
@@ -489,7 +486,7 @@ export default function PwaHome({
               </div>
             )}
           </div>
-          <p className="ml-auto max-w-[290px] pt-1 text-right text-[13px] font-bold leading-snug text-slate-100 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
+          <p className="ml-auto max-w-[310px] pt-1 text-right text-xs font-medium leading-snug text-slate-100 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
             Find a BrainWorker for the job, or offer your skills for work that respects your time.
           </p>
         </div>
@@ -504,8 +501,8 @@ export default function PwaHome({
         </div>
 
         <div className="motion-reveal-item flex items-baseline justify-between pt-5">
-          <h2 className="font-display font-bold text-[17px] text-[var(--text-main)]">Browse services</h2>
-          <Link href="/services" className="motion-press text-[13px] font-semibold text-[var(--brand-green)]">
+          <h2 className="font-display font-bold text-base text-[var(--text-main)]">Browse services</h2>
+          <Link href="/services" className="motion-press text-sm font-semibold text-[var(--brand-green)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2">
             View all
           </Link>
         </div>

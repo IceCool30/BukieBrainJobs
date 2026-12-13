@@ -166,13 +166,25 @@ describe('BW-003 Phase 7 RED: Production Verification / Final Feature Audit', ()
       expect(markup).toMatch(/Job Requests.*Leads/i);
     });
 
-    it('PROD-002: production route file contains zero imports from testing/ directory', () => {
+    it('PROD-002: production route files contain zero imports from testing/ or __mocks__/ and integrate production LeadsInboxView', () => {
       const leadsPagePath = path.join(__dirname, 'leads', 'page.tsx');
-      const source = fs.readFileSync(leadsPagePath, 'utf8');
+      const leadsScreenPath = path.join(__dirname, 'leads', 'LeadsScreen.tsx');
+      const pageSource = fs.readFileSync(leadsPagePath, 'utf8');
+      const screenSource = fs.readFileSync(leadsScreenPath, 'utf8');
 
-      expect(source).not.toMatch(/from ['"].*testing[\\/].*['"]/);
-      expect(source).not.toMatch(/from ['"].*__mocks__[\\/].*['"]/);
-      expect(source).toMatch(/LeadsInboxView/);
+      // page.tsx delegates to LeadsScreen.
+      expect(pageSource).toMatch(/import LeadsScreen from '\.\/LeadsScreen'/);
+      expect(pageSource).toMatch(/<LeadsScreen \/>/);
+
+      // LeadsScreen.tsx integrates the production LeadsInboxView.
+      expect(screenSource).toMatch(/import \{ LeadsInboxView \}/);
+      expect(screenSource).toMatch(/<LeadsInboxView /);
+
+      // Physical testing boundary across both production files.
+      expect(pageSource).not.toMatch(/from ['"].*testing[\\/].*['"]/);
+      expect(pageSource).not.toMatch(/from ['"].*__mocks__[\\/].*['"]/);
+      expect(screenSource).not.toMatch(/from ['"].*testing[\\/].*['"]/);
+      expect(screenSource).not.toMatch(/from ['"].*__mocks__[\\/].*['"]/);
     });
 
     it('PROD-003: production route does not expose test-only surfaces in export', () => {

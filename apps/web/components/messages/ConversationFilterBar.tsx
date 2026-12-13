@@ -37,7 +37,7 @@ export function ConversationFilterBar({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search conversations..."
-          className="w-full pl-10 pr-4 py-2 text-sm bg-[var(--card-bg)] border border-[var(--lead)] rounded-lg text-[var(--text-main)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--amber)] focus:ring-1 focus:ring-[var(--amber)] transition-all"
+          className="w-full pl-10 pr-4 py-2 text-sm bg-[var(--card-bg)] border border-[var(--lead)] rounded-lg text-[var(--text-main)] placeholder:text-[var(--text-muted)] outline-none focus-visible:border-[var(--amber)] focus-visible:ring-2 focus-visible:ring-[var(--amber)] transition-[border-color,box-shadow]"
         />
       </div>
 
@@ -58,7 +58,7 @@ export function ConversationFilterBar({
               aria-controls={`tabpanel-${tab.id}`}
               aria-selected={isSelected}
               onClick={() => onTabChange(tab.id)}
-              className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-md transition-all outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] cursor-pointer ${
+              className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-md transition-[color,background-color] outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] cursor-pointer ${
                 isSelected
                   ? 'bg-[var(--card-bg)] text-[var(--amber)] border border-[var(--lead)] shadow-xs font-bold'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'

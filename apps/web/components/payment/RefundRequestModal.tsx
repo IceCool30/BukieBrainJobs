@@ -56,7 +56,7 @@ export function RefundRequestModal({
         <div className="flex items-start justify-between">
           <div>
             <h3 id="refund-modal-title" className="text-base font-display font-bold text-[var(--text-main)]">
-              Request Escrow Refund
+              Request Payment Refund
             </h3>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">
               Eligible refund amount: <span className="font-mono font-semibold">₦{amountNaira.toLocaleString()}</span>

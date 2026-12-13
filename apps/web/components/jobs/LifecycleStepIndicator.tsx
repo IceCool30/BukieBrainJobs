@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { Check, X, AlertCircle } from 'lucide-react';
+import { X, AlertCircle } from 'lucide-react';
 import { JobStatus } from '@bukiebrainjobs/types';
+import { AnimatedCheck } from '../ui/AnimatedIcons';
 
 interface LifecycleStepIndicatorProps {
   jobStatus: JobStatus;
@@ -84,7 +85,7 @@ export function LifecycleStepIndicator({ jobStatus, isDeclined = false }: Lifecy
 
                 {/* Node Circle */}
                 <div
-                  className={`relative z-10 flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold transition-all ${
+                  className={`relative z-10 flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold transition-[transform,background-color,box-shadow] ${
                     isTerminalNegative && idx === currentStepIndex
                       ? 'bg-[var(--tag-bg)] text-[var(--text-muted)] ring-4 ring-[var(--lead)]'
                       : isDeclined && idx === 1
@@ -92,7 +93,7 @@ export function LifecycleStepIndicator({ jobStatus, isDeclined = false }: Lifecy
                       : isCompleted
                       ? 'bg-[var(--brand-green)] text-white'
                       : isCurrent
-                      ? 'bg-[var(--amber)] text-[#001A41] font-bold ring-4 ring-[var(--amber)]/20 scale-105'
+                      ? 'bg-[var(--amber)] text-[var(--brand-navy)] font-bold ring-4 ring-[var(--amber)]/20 scale-105'
                       : 'bg-[var(--card-bg)] border-2 border-[var(--lead)] text-[var(--text-muted)]'
                   }`}
                 >
@@ -101,7 +102,7 @@ export function LifecycleStepIndicator({ jobStatus, isDeclined = false }: Lifecy
                   ) : isDeclined && idx === 1 ? (
                     <AlertCircle className="w-4 h-4 text-[var(--amber)]" aria-hidden="true" />
                   ) : isCompleted ? (
-                    <Check className="w-4 h-4 text-white" aria-hidden="true" />
+                    <AnimatedCheck className="w-4 h-4 text-white" aria-hidden="true" />
                   ) : (
                     <span>{idx + 1}</span>
                   )}
@@ -153,12 +154,12 @@ export function LifecycleStepIndicator({ jobStatus, isDeclined = false }: Lifecy
                     : isCompleted
                     ? 'bg-[var(--brand-green)] text-white'
                     : isCurrent
-                    ? 'bg-[var(--amber)] text-[#001A41] font-bold ring-2 ring-[var(--amber)]/20'
+                    ? 'bg-[var(--amber)] text-[var(--brand-navy)] font-bold ring-2 ring-[var(--amber)]/20'
                     : 'bg-[var(--card-bg)] border border-[var(--lead)] text-[var(--text-muted)]'
                 }`}
               >
                 {isCompleted ? (
-                  <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+                  <AnimatedCheck className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                 ) : (
                   <span>{idx + 1}</span>
                 )}

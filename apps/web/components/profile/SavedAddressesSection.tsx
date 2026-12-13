@@ -6,12 +6,12 @@ import {
   Plus,
   Trash2,
   Edit2,
-  CheckCircle2,
   AlertCircle,
   X,
   Loader2,
   Star,
 } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import {
   SavedAddress,
   CreateSavedAddressInput,
@@ -211,7 +211,7 @@ export function SavedAddressesSection({
           role="status"
           className="p-3.5 rounded-xl bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)] text-xs flex items-center gap-2.5"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <AnimatedTick className="h-4 w-4 shrink-0" />
           <span>{statusMessage}</span>
         </div>
       )}

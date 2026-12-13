@@ -161,9 +161,9 @@ describe('ChatScreen Component Contract (CHT-001 through CHT-020)', () => {
     it('should render BukieGuarantee escrow trust banner below header', () => {
       render(<ChatScreen {...defaultProps} />);
       
-      expect(screen.getByRole('region', { name: /escrow/i })).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: /payment protection/i })).toBeInTheDocument();
       expect(screen.getByText(/BukieGuarantee/i)).toBeInTheDocument();
-      expect(screen.getByText(/escrow.*protected/i)).toBeInTheDocument();
+      expect(screen.getByText(/payment is held safely/i)).toBeInTheDocument();
     });
   });
 

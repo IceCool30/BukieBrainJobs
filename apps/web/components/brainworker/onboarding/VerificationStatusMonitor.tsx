@@ -10,15 +10,14 @@
 import React from 'react';
 import {
   Clock,
-  CheckCircle2,
   AlertTriangle,
   XCircle,
-  ShieldCheck,
   ArrowRight,
   Mail,
   Loader2,
   FileWarning,
 } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../../ui/AnimatedIcons';
 import type {
   BrainWorkerOnboardingRecord,
   OnboardingStep,
@@ -124,7 +123,7 @@ export function VerificationStatusMonitor({
 
           <ul className="space-y-3 text-sm">
             <li className="flex items-center gap-3">
-              <CheckCircle2 className="h-5 w-5 text-[var(--brand-green)] shrink-0" />
+              <AnimatedTick className="h-5 w-5 text-[var(--brand-green)] shrink-0" />
               <span className="text-[var(--text-main)] font-medium">
                 Application Submitted & Formats Checked
               </span>
@@ -214,7 +213,7 @@ export function VerificationStatusMonitor({
           <button
             type="button"
             onClick={() => onRemediate && onRemediate(targetStep)}
-            className="outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+            className="outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-colors duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           >
             <span>{buttonLabel}</span>
             <ArrowRight className="h-4 w-4" />
@@ -284,7 +283,7 @@ export function VerificationStatusMonitor({
       >
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] px-3 py-1 text-xs font-semibold text-[var(--brand-green)]">
-            <ShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
+            <AnimatedShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
             <span>Verified Provider</span>
           </span>
         </div>
@@ -300,7 +299,7 @@ export function VerificationStatusMonitor({
 
         <div className="rounded-xl border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand-green)]">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand-green)]" />
+            <AnimatedTick className="h-4 w-4 shrink-0 text-[var(--brand-green)]" />
             <span>Operating Privileges Unlocked</span>
           </div>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -312,7 +311,7 @@ export function VerificationStatusMonitor({
           <button
             type="button"
             onClick={onEnterWorkspace}
-            className="outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3.5 text-sm font-bold text-[#001A41] shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+            className="outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3.5 text-sm font-bold text-[#001A41] shadow-xs transition-colors duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           >
             <span>Enter BrainWorker Workspace</span>
             <ArrowRight className="h-4 w-4" />

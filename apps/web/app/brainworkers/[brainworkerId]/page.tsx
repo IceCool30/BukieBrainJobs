@@ -13,6 +13,7 @@ import {
   PUBLIC_BRAINWORKER_IDS,
   resolvePublicBrainWorkerContext,
 } from '../../../lib/mock/homepage-data';
+import type { Metadata } from 'next';
 
 interface PageProps {
   params: Promise<{ brainworkerId: string }>;
@@ -26,6 +27,22 @@ interface PageProps {
 
 export function generateStaticParams() {
   return PUBLIC_BRAINWORKER_IDS.map((brainworkerId) => ({ brainworkerId }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { brainworkerId } = await params;
+  const profile = getPublicBrainWorker(brainworkerId);
+  if (!profile) {
+    return {
+      title: 'Brainworker profile',
+      description:
+        'Review the services and reviews of a verified Brainworker on BukieBrainJobs.',
+    };
+  }
+  return {
+    title: `${profile.name} profile`,
+    description: `Review the services and profile details of ${profile.name}, a verified Brainworker on BukieBrainJobs.`,
+  };
 }
 
 export default async function PublicBrainWorkerProfilePage({ params, searchParams }: PageProps) {

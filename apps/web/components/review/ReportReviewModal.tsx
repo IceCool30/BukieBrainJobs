@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react';
+import { X, AlertCircle, RefreshCw } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import type { AbuseReportReason } from '../../lib/review/types';
 import { getCustomerReviewRepository } from '../../lib/review/repository';
 import { getMockAuthenticatedUser } from '../../lib/auth/storage';
@@ -148,7 +149,7 @@ export function ReportReviewModal({
         {isSuccess ? (
           <div className="py-8 text-center space-y-4">
             <div className="w-14 h-14 mx-auto rounded-full bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)] flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8" />
+              <AnimatedTick className="w-8 h-8" />
             </div>
             <h3 className="text-lg font-bold text-[var(--text-main)]">
               Report received
@@ -160,7 +161,7 @@ export function ReportReviewModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[var(--amber)] text-[#001A41] font-bold text-sm hover:bg-[var(--amber-hover)] transition-colors min-h-[44px]"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[var(--amber)] text-[var(--brand-navy)] font-bold text-sm hover:bg-[var(--amber-hover)] transition-colors min-h-[44px]"
               >
                 Close
               </button>
@@ -261,7 +262,7 @@ export function ReportReviewModal({
               <button
                 type="submit"
                 disabled={isSubmitting || isAlreadySubmitted}
-                className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[var(--amber)] text-[#001A41] text-sm font-bold hover:bg-[var(--amber-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+                className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[var(--amber)] text-[var(--brand-navy)] text-sm font-bold hover:bg-[var(--amber-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
               >
                 {isSubmitting ? (
                   <>

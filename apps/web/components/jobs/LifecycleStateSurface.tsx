@@ -10,19 +10,22 @@ import {
   ArrowRight,
   AlertTriangle,
   AlertCircle,
-  CheckCircle2,
   XCircle,
   HelpCircle,
-  ShieldCheck,
   Receipt,
   RotateCcw,
   WifiOff,
 } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 import { CustomerActivityItem, JobStatus } from '@bukiebrainjobs/types';
 import { canTransition } from '@bukiebrainjobs/api-types';
 import { TypeBadge } from './JobsBadges';
 import { LifecycleStepIndicator } from './LifecycleStepIndicator';
-import { CancellationModal } from './CancellationModal';
+import dynamic from 'next/dynamic';
+const CancellationModal = dynamic(
+  () => import('./CancellationModal').then((mod) => mod.CancellationModal),
+  { ssr: false, loading: () => null }
+);
 import { getCustomerPaymentRepository } from '../../lib/payment/repository';
 import type {
   PaymentContext,
@@ -361,7 +364,7 @@ export function LifecycleStateSurface({
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold uppercase tracking-wider ${
                 stateCopy.badgeStyle === 'navy'
-                  ? 'bg-[var(--amber)] text-[#001A41] font-bold shadow-xs'
+                  ? 'bg-[var(--amber)] text-[var(--brand-navy)] font-bold shadow-xs'
                   : stateCopy.badgeStyle === 'emerald'
                   ? 'bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)]'
                   : stateCopy.badgeStyle === 'amber'
@@ -372,7 +375,7 @@ export function LifecycleStateSurface({
               }`}
             >
               {stateCopy.icon === 'check' && (
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <AnimatedTick className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               )}
               {stateCopy.icon === 'alert' && (
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -423,10 +426,10 @@ export function LifecycleStateSurface({
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      {/* ESCROW & PAYMENT SECTION (WEB-015)                              */}
+      {/* PAYMENT PROTECTION SECTION (WEB-015)                             */}
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       {paymentContext && (
-        <section aria-label="Payment and Escrow Protection" className="space-y-4">
+        <section aria-label="Payment Protection" className="space-y-4">
           {/* Offline Read-Only Notice Banner */}
           {isOffline && (
             <div
@@ -438,7 +441,7 @@ export function LifecycleStateSurface({
               <div className="space-y-0.5">
                 <p className="font-bold">Offline: Read-Only Financial State</p>
                 <p className="text-[var(--amber)] leading-relaxed">
-                  You are currently offline. Financial mutations (funding escrow, releasing funds, requesting refunds, and filing disputes) are disabled until your connection is restored. Booking details and receipts remain accessible in read-only mode.
+                  You are currently offline. Financial mutations (completing payments, releasing payouts, requesting refunds, and filing disputes) are disabled until your connection is restored. Booking details and receipts remain accessible in read-only mode.
                 </p>
               </div>
             </div>
@@ -460,15 +463,15 @@ export function LifecycleStateSurface({
             isOffline={isOffline}
           />
 
-          {/* Prompt to Fund Escrow for CONFIRMED bookings */}
+          {/* Prompt to Pay for CONFIRMED bookings */}
           {currentJobStatus === 'CONFIRMED' && paymentContext.escrowStatus === 'unfunded' && (
             <div className="rounded-lg border-2 border-[var(--amber)]/40 bg-[var(--amber)]/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
               <div className="space-y-1">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--amber)]">
-                  Funding Required to Authorize Service
+                  Payment Required to Authorize Service
                 </span>
                 <h4 className="text-sm sm:text-base font-display font-bold text-[var(--text-main)]">
-                  Deposit agreed fee into secure BukieGuarantee escrow
+                  Complete payment under BukieGuarantee protection
                 </h4>
                 <p className="text-xs text-[var(--text-muted)]">
                   Total Payable: <span className="font-mono font-semibold">₦{paymentContext.pricing.totalPayableNaira.toLocaleString()}</span> (including transparent protection fee and VAT).
@@ -480,11 +483,11 @@ export function LifecycleStateSurface({
                 onClick={handleOpenCheckout}
                 disabled={isOffline}
                 aria-disabled={isOffline}
-                title={isOffline ? 'Escrow funding requires an active internet connection' : undefined}
-                className="outlier-pill-button min-h-[48px] px-5 py-2.5 rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold inline-flex items-center justify-center gap-2 transition cursor-pointer shrink-0 shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
+                title={isOffline ? 'Online payment requires an active internet connection' : undefined}
+                className="outlier-pill-button min-h-[48px] px-5 py-2.5 rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold inline-flex items-center justify-center gap-2 transition cursor-pointer shrink-0 shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Fund Escrow (₦{paymentContext.pricing.totalPayableNaira.toLocaleString()})</span>
+                <AnimatedShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <span>Pay & Protect (₦{paymentContext.pricing.totalPayableNaira.toLocaleString()})</span>
               </button>
             </div>
           )}
@@ -509,7 +512,7 @@ export function LifecycleStateSurface({
               <div>
                 <p className="font-bold">BukieGuarantee Dispute In Progress</p>
                 <p className="mt-0.5 text-[var(--amber)]">
-                  Payouts for this job are frozen under escrow. A mediation specialist is reviewing the case to resolve the claim.
+                  Payouts for this job are paused under BukieGuarantee. A mediation specialist is reviewing the case to resolve the claim.
                 </p>
               </div>
             </div>
@@ -678,7 +681,7 @@ export function LifecycleStateSurface({
             {isDeclined && (
               <Link
                 href={`/job/${encodeURIComponent(activity.referenceCode || activity.id)}/matches`}
-                className="outlier-pill-button px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-xs"
+                className="outlier-pill-button px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition bg-[var(--amber)] text-[var(--brand-navy)] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-xs"
               >
                 <span>Review Alternatives</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -688,7 +691,7 @@ export function LifecycleStateSurface({
             {currentJobStatus === 'EXPIRED' && (
               <Link
                 href="/post-job"
-                className="outlier-pill-button px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-xs"
+                className="outlier-pill-button px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition bg-[var(--amber)] text-[var(--brand-navy)] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-xs"
               >
                 <span>Recreate Request</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -708,7 +711,7 @@ export function LifecycleStateSurface({
             {currentJobStatus === 'OPEN' && (
               <Link
                 href={`/job/${encodeURIComponent(activity.referenceCode || activity.id)}/matches`}
-                className="outlier-pill-button px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-xs"
+                className="outlier-pill-button px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition bg-[var(--amber)] text-[var(--brand-navy)] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-xs"
               >
                 <span>View BrainWorker matches</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

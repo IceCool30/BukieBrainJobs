@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ShieldCheck, ArrowRight, CheckCircle2, Wrench, X, Zap } from 'lucide-react';
+import { ArrowRight, Wrench, X, Zap } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 
 export interface TradeRequisition {
   id: string;
@@ -28,7 +29,7 @@ export const REQUISITION_DATA: TradeRequisition[] = [
     workshop: 'Niger Industrial Heavy Machinery Bay 04',
     location: 'Ikeja, Lagos',
     compensation: '₦2,800,000 / milestone',
-    escrowStatus: '100% Escrow Protected',
+    escrowStatus: '100% Payment Protected',
     scopeSummary: 'Complete top and bottom overhaul on standby Perkins 500kVA units. Rebuild injection pumps, dynamic timing calibration, and program DSE7320 controllers for synchronised busbar load sharing.',
     toolingRequired: ['Micrometer bore gauges', 'Digital timing light & diesel tachometer', 'Calibrated torque wrenches (up to 400 Nm)', 'DSE PC diagnostic harness'],
     deliverables: ['Factory-tolerance bore & crank measurements', '4-hour continuous resistive load test at 100%', 'Cold start and automatic transfer certification'],
@@ -42,7 +43,7 @@ export const REQUISITION_DATA: TradeRequisition[] = [
     workshop: 'Apex Microgrid Engineering Facility',
     location: 'Lekki Phase 1, Lagos',
     compensation: '₦3,400,000 / milestone',
-    escrowStatus: '100% Escrow Protected',
+    escrowStatus: '100% Payment Protected',
     scopeSummary: 'Commission 45kVA 3-phase hybrid microgrid with 60kWh high-voltage lithium storage. Establish Cerbo GX telemetry, balance DC strings, and verify zero-export grid compliance.',
     toolingRequired: ['Fluke 1507 Insulation Resistance Tester', 'True-RMS DC/AC Clamp Meter', 'Solar irradiance pyranometer', 'Ethernet Modbus analyzer'],
     deliverables: ['String VOC and ISC sign-off sheet', 'Battery BMS firmware and thermal balance report', 'VRM cloud remote monitoring handover'],
@@ -56,7 +57,7 @@ export const REQUISITION_DATA: TradeRequisition[] = [
     workshop: 'Trans-Amadi Beverage Plant Line 2',
     location: 'Trans-Amadi, Port Harcourt',
     compensation: '₦4,200,000 / milestone',
-    escrowStatus: '100% Escrow Protected',
+    escrowStatus: '100% Payment Protected',
     scopeSummary: 'Reprogram bottle-washing and packaging conveyance lines. Integrate safety light curtains, tune VFD PID velocity loops over Profinet, and deploy batch recipe management.',
     toolingRequired: ['Industrial Ethernet sniffer / Wireshark', 'Fluke ScopeMeter 190 Series', 'Siemens field PG or engineered programming rig', 'Multi-turn calibrated calibrator (4-20mA)'],
     deliverables: ['Structured text PLC project archive & symbol table', 'Zero-downtime line changeover validation', 'Operator alarm priority runbook'],
@@ -70,7 +71,7 @@ export const REQUISITION_DATA: TradeRequisition[] = [
     workshop: 'Federal Towers Mechanical Plant Room',
     location: 'Central Business District, Abuja',
     compensation: '₦3,100,000 / milestone',
-    escrowStatus: '100% Escrow Protected',
+    escrowStatus: '100% Payment Protected',
     scopeSummary: 'Vacuum decay test to 250 microns, dry nitrogen pressure test at 550 PSI, and recover/charge 85kg R410A across 3 multi-split condensers with building management system integration.',
     toolingRequired: ['Digital micron vacuum gauge', 'Two-stage rotary vane vacuum pump', 'R410A recovery machine with certified cylinders', 'Electronic refrigerant scales (0.01 kg resolution)'],
     deliverables: ['24-hour nitrogen holding pressure logs', 'Subcooling and superheat balance curves', 'BMS temperature control loop validation'],
@@ -112,7 +113,7 @@ export default function TradesRequisitionBoard() {
               TECHNICAL REQUISITION INDEX
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[var(--text-muted)] max-w-2xl">
-              Calibrated industrial requisitions vetted for licensed trades, verified tooling kits, and 100% escrow milestone protection.
+              Calibrated industrial requisitions vetted for licensed trades, verified tooling kits, and 100% milestone payment protection.
             </p>
           </div>
 
@@ -131,7 +132,7 @@ export default function TradesRequisitionBoard() {
                 key={discipline}
                 type="button"
                 onClick={() => setActiveDiscipline(discipline)}
-                className={`motion-press px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
+                className={`motion-press px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] $:
                   isActive
                     ? 'bg-[var(--text-main)] text-[var(--bg)] font-bold shadow-xs'
                     : 'bg-[var(--card-bg)] text-[var(--text-muted)] border border-[var(--lead)] hover:border-[var(--rule)] hover:text-[var(--text-main)]'
@@ -151,7 +152,7 @@ export default function TradesRequisitionBoard() {
                 <th className="py-3.5 px-4 font-semibold">REF ID</th>
                 <th className="py-3.5 px-4 font-semibold">ROLE & TECHNICAL STACK</th>
                 <th className="py-3.5 px-4 font-semibold hidden md:table-cell">WORKSHOP / LOCATION</th>
-                <th className="py-3.5 px-4 font-semibold">MILESTONE & ESCROW</th>
+                <th className="py-3.5 px-4 font-semibold">MILESTONE & PROTECTION</th>
                 <th className="py-3.5 px-4 font-semibold text-right">ACTION</th>
               </tr>
             </thead>
@@ -198,7 +199,7 @@ export default function TradesRequisitionBoard() {
                       {req.compensation}
                     </div>
                     <div className="flex items-center gap-1 text-[11px] font-mono text-[var(--brand-green)] mt-1">
-                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <AnimatedShieldCheck className="w-3.5 h-3.5" />
                       <span>{req.escrowStatus}</span>
                     </div>
                   </td>
@@ -211,7 +212,7 @@ export default function TradesRequisitionBoard() {
                         e.stopPropagation();
                         setSelectedReq(req);
                       }}
-                      className="motion-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase transition-all bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] shadow-xs"
+                      className="motion-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase transition-colors bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
                     >
                       <span>INSPECT SPEC</span>
                       <ArrowRight className="w-3 h-3" />
@@ -225,7 +226,7 @@ export default function TradesRequisitionBoard() {
 
         {/* Verification Protocol Callout Grid */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--brand-green)] transition-all">
+          <div className="p-4 rounded-xl bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--brand-green)] transition-colors">
             <div className="flex items-center gap-2 text-xs font-mono text-[var(--brand-green)] font-bold mb-1">
               <Wrench className="w-4 h-4" />
               <span>01. BENCH & RIG VETTING</span>
@@ -235,17 +236,17 @@ export default function TradesRequisitionBoard() {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--brand-green)] transition-all">
+          <div className="p-4 rounded-xl bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--brand-green)] transition-colors">
             <div className="flex items-center gap-2 text-xs font-mono text-[var(--brand-green)] font-bold mb-1">
-              <ShieldCheck className="w-4 h-4" />
-              <span>02. MILESTONE ESCROW LOCK</span>
+              <AnimatedShieldCheck className="w-4 h-4" />
+              <span>02. MILESTONE PAYMENT HOLD</span>
             </div>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-              Project compensation is locked in BukieGuarantee™ escrow prior to site commencement and disbursed strictly on physical sign-off.
+              Project compensation is locked under BukieGuarantee™ protection prior to site commencement and disbursed strictly on physical sign-off.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--brand-green)] transition-all">
+          <div className="p-4 rounded-xl bg-[var(--card-bg)] border border-[var(--lead)] hover:border-[var(--brand-green)] transition-colors">
             <div className="flex items-center gap-2 text-xs font-mono text-[var(--brand-green)] font-bold mb-1">
               <Zap className="w-4 h-4" />
               <span>03. DIRECT ENGINEERING LINK</span>
@@ -314,7 +315,7 @@ export default function TradesRequisitionBoard() {
               <ul className="space-y-1.5 text-xs text-[var(--text-main)]">
                 {selectedReq.toolingRequired.map((tool, idx) => (
                   <li key={idx} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--brand-green)] flex-shrink-0" />
+                    <AnimatedTick className="w-3.5 h-3.5 text-[var(--brand-green)] flex-shrink-0" delayMs={idx * 70} />
                     <span>{tool}</span>
                   </li>
                 ))}
@@ -339,11 +340,11 @@ export default function TradesRequisitionBoard() {
             {/* Footer with Compensation and Action */}
             <div className="pt-4 border-t border-[var(--lead)] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-mono text-[var(--text-muted)]">GUARANTEED ESCROW MILESTONE</div>
+                <div className="text-xs font-mono text-[var(--text-muted)]">PROTECTED MILESTONE</div>
                 <div className="text-lg font-mono font-bold text-[var(--text-main)]">{selectedReq.compensation}</div>
                 <div className="text-[11px] font-mono text-[var(--brand-green)] flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>BukieGuarantee™ Escrow Ready</span>
+                  <AnimatedShieldCheck className="w-3.5 h-3.5" />
+                  <span>BukieGuarantee™ Protected</span>
                 </div>
               </div>
 

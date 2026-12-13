@@ -277,8 +277,9 @@ describe('WEB-011 JobsScreen Component (TDD)', () => {
 
     fireEvent.click(cancelBtn);
 
-    // Modal opens
-    expect(screen.getByRole('dialog', { name: /Cancel Service Request/i })).toBeInTheDocument();
+    // Modal opens (dynamic chunk may not be loaded yet)
+    const dialog = await screen.findByRole('dialog', { name: /Cancel Service Request/i });
+    expect(dialog).toBeInTheDocument();
     expect(screen.getByText(/Are you sure you want to cancel request/i)).toBeInTheDocument();
 
     // Confirm cancellation
@@ -310,7 +311,9 @@ describe('WEB-011 JobsScreen Component (TDD)', () => {
 
     fireEvent.click(cancelBtn);
 
-    expect(screen.getByRole('dialog', { name: /Cancel Booking/i })).toBeInTheDocument();
+    // Modal opens (dynamic chunk may not be loaded yet)
+    const dialog = await screen.findByRole('dialog', { name: /Cancel Booking/i });
+    expect(dialog).toBeInTheDocument();
     expect(screen.getByText(/Are you sure you want to cancel booking/i)).toBeInTheDocument();
     expect(screen.getByText(/This action will update the status to Cancelled\./i)).toBeInTheDocument();
     expect(screen.queryByText(/stop further processing/i)).not.toBeInTheDocument();
@@ -364,7 +367,8 @@ describe('WEB-011 JobsScreen Component (TDD)', () => {
 
     fireEvent.click(cancelBtn);
 
-    const dialog = screen.getByRole('dialog', { name: /Cancel Service Request/i });
+    // Modal opens (dynamic chunk may not be loaded yet)
+    const dialog = await screen.findByRole('dialog', { name: /Cancel Service Request/i });
     expect(dialog).toBeInTheDocument();
 
     // Dismiss with Escape key

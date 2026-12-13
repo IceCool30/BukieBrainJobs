@@ -214,13 +214,25 @@ describe('BW-003 Phase 6 RED: BrainWorker Leads Route Integration & Security Con
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // INT-008: Physical Testing Boundary & Component Integration
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  it('INT-008: production route source file preserves physical testing boundary and integrates production LeadsInboxView', () => {
+  it('INT-008: production route files preserve physical testing boundary and integrate production LeadsInboxView', () => {
     const leadsPagePath = path.join(__dirname, 'leads', 'page.tsx');
-    const source = fs.readFileSync(leadsPagePath, 'utf8');
+    const leadsScreenPath = path.join(__dirname, 'leads', 'LeadsScreen.tsx');
+    const pageSource = fs.readFileSync(leadsPagePath, 'utf8');
+    const screenSource = fs.readFileSync(leadsScreenPath, 'utf8');
 
-    expect(source).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
-    expect(source).not.toMatch(/test fixtures/i);
-    expect(source).toMatch(/LeadsInboxView/);
+    // page.tsx delegates to LeadsScreen.
+    expect(pageSource).toMatch(/import LeadsScreen from '\.\/LeadsScreen'/);
+    expect(pageSource).toMatch(/<LeadsScreen \/>/);
+
+    // LeadsScreen.tsx integrates the production LeadsInboxView.
+    expect(screenSource).toMatch(/import \{ LeadsInboxView \}/);
+    expect(screenSource).toMatch(/<LeadsInboxView /);
+
+    // Physical testing boundary across both production files.
+    expect(pageSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
+    expect(pageSource).not.toMatch(/test fixtures/i);
+    expect(screenSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
+    expect(screenSource).not.toMatch(/test fixtures/i);
   });
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

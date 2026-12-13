@@ -58,24 +58,24 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
     it('renders 4-milestone timeline structure', () => {
       render(<EscrowProtectionTracker escrowStatus="unfunded" />);
 
-      expect(screen.getByRole('region', { name: /Escrow Protection Tracker/i })).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: /Payment Protection Tracker/i })).toBeInTheDocument();
       expect(screen.getByText(/Safe Payment Milestone Timeline/i)).toBeInTheDocument();
       expect(screen.getByText('Booking')).toBeInTheDocument();
       expect(screen.getByText('Confirmed')).toBeInTheDocument();
-      expect(screen.getByText('Escrow')).toBeInTheDocument();
+      expect(screen.getByText('Protected Hold')).toBeInTheDocument();
       expect(screen.getByText('Inspection')).toBeInTheDocument();
       expect(screen.getByText('Settlement')).toBeInTheDocument();
     });
 
     it('shows awaiting funding badge when status is unfunded', () => {
       render(<EscrowProtectionTracker escrowStatus="unfunded" />);
-      expect(screen.getByText('Awaiting Escrow Funding')).toBeInTheDocument();
-      expect(screen.getByText(/Fund escrow to protect your payment and authorize work/i)).toBeInTheDocument();
+      expect(screen.getByText('Awaiting Payment Funding')).toBeInTheDocument();
+      expect(screen.getByText(/Complete payment to protect your booking and authorize work/i)).toBeInTheDocument();
     });
 
     it('shows funds protected badge when status is held_in_escrow', () => {
       render(<EscrowProtectionTracker escrowStatus="held_in_escrow" />);
-      expect(screen.getByText('Funds Protected in Escrow')).toBeInTheDocument();
+      expect(screen.getByText('Funds Held Safely')).toBeInTheDocument();
       expect(screen.getByText(/Your payment is safely held under BukieGuarantee/i)).toBeInTheDocument();
     });
 
@@ -110,13 +110,13 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
         />
       );
       expect(screen.getByText('Payment Settled & Released')).toBeInTheDocument();
-      expect(screen.getByText(/Escrow settlement is complete/i)).toBeInTheDocument();
+      expect(screen.getByText(/Payment settlement is complete/i)).toBeInTheDocument();
     });
 
-    it('shows escrow frozen badge when status is disputed', () => {
+    it('shows payout paused badge when status is disputed', () => {
       render(<EscrowProtectionTracker escrowStatus="disputed" />);
-      expect(screen.getByText('Escrow Frozen (Dispute Open)')).toBeInTheDocument();
-      expect(screen.getByText(/Escrow funds are locked and cannot be released/i)).toBeInTheDocument();
+      expect(screen.getByText('Payout Paused (Dispute Open)')).toBeInTheDocument();
+      expect(screen.getByText(/Held funds are locked and cannot be released/i)).toBeInTheDocument();
     });
   });
 
@@ -137,7 +137,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
         />
       );
 
-      expect(screen.getByRole('dialog', { name: /Fund Escrow/i })).toBeInTheDocument();
+      expect(screen.getByRole('dialog', { name: /Complete Payment to Authorize Service/i })).toBeInTheDocument();
       expect(screen.getByText('₦20,000')).toBeInTheDocument();
       expect(screen.getByText('₦2,000')).toBeInTheDocument();
       expect(screen.getByText('₦1,500')).toBeInTheDocument();
@@ -212,14 +212,14 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
       const fillBtn = screen.getByRole('button', { name: /Auto-Fill Test Card/i });
       fireEvent.click(fillBtn);
 
-      const payBtn = screen.getByRole('button', { name: /Pay ₦23,650 & Fund Escrow/i });
+      const payBtn = screen.getByRole('button', { name: /Pay ₦23,650 & Protect Booking/i });
       fireEvent.click(payBtn);
 
       await waitFor(() => {
         expect(mockVerify).toHaveBeenCalled();
       });
 
-      expect(screen.getByText(/Escrow Funded Successfully/i)).toBeInTheDocument();
+      expect(screen.getByText(/Payment Protected Successfully/i)).toBeInTheDocument();
     });
 
     it('disables payment actions and renders offline warning when isOffline is true', () => {
@@ -240,7 +240,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
       );
 
       expect(screen.getByText(/You are currently offline/i)).toBeInTheDocument();
-      const payBtn = screen.getByRole('button', { name: /Pay ₦23,650 & Fund Escrow/i });
+      const payBtn = screen.getByRole('button', { name: /Pay ₦23,650 & Protect Booking/i });
       expect(payBtn).toBeDisabled();
     });
   });
@@ -260,7 +260,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
 
       expect(screen.getByRole('region', { name: /Work Completion Inspection/i })).toBeInTheDocument();
       expect(screen.getByText(/Emeka Okafor Marked This Job as Complete/i)).toBeInTheDocument();
-      expect(screen.getByText(/Funds of ₦23,650 remain locked in escrow until your approval/i)).toBeInTheDocument();
+      expect(screen.getByText(/Funds of ₦23,650 remain protected until your approval/i)).toBeInTheDocument();
       expect(screen.getByText(/All requested work items have been fully executed/i)).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Inspect & Release Funds/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Open Dispute/i })).toBeInTheDocument();
@@ -282,7 +282,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
 
       fireEvent.click(screen.getByRole('button', { name: /Inspect & Release Funds/i }));
 
-      expect(screen.getByRole('heading', { level: 4, name: /Authorize Escrow Release/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 4, name: /Authorize Payment Release/i })).toBeInTheDocument();
       expect(screen.getByPlaceholderText(/Share details about the quality of service/i)).toBeInTheDocument();
 
       const confirmBtn = screen.getByRole('button', { name: /Approve & Release/i });
@@ -345,7 +345,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
       expect(screen.getByRole('dialog', { name: /Open BukieGuarantee Dispute/i })).toBeInTheDocument();
       expect(screen.getByText(/Opening a dispute freezes payout/i)).toBeInTheDocument();
 
-      const submitBtn = screen.getByRole('button', { name: /Submit Dispute & Freeze Escrow/i });
+      const submitBtn = screen.getByRole('button', { name: /Submit Dispute & Pause Payout/i });
 
       // First try without description: shows validation error
       fireEvent.click(submitBtn);
@@ -383,7 +383,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
         />
       );
 
-      expect(screen.getByRole('dialog', { name: /Request Escrow Refund/i })).toBeInTheDocument();
+      expect(screen.getByRole('dialog', { name: /Request Payment Refund/i })).toBeInTheDocument();
       expect(screen.getByText(/3 to 5 business days/i)).toBeInTheDocument();
 
       const submitBtn = screen.getByRole('button', { name: /Submit Refund Request/i });
@@ -429,7 +429,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
         />
       );
 
-      expect(screen.getByRole('dialog', { name: /Payment & Escrow Receipt/i })).toBeInTheDocument();
+      expect(screen.getByRole('dialog', { name: /Payment & Protection Receipt/i })).toBeInTheDocument();
       expect(screen.getByText('REC-2026-0921-9988')).toBeInTheDocument();
       expect(screen.getByText('Babajide Adeleke')).toBeInTheDocument();
       expect(screen.getByText('Chidi Okonkwo')).toBeInTheDocument();
@@ -494,18 +494,18 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
 
       await waitFor(() => {
         expect(
-          screen.getByText(/Deposit agreed fee into secure BukieGuarantee escrow/i)
+          screen.getByText(/Complete payment under BukieGuarantee protection/i)
         ).toBeInTheDocument();
       });
 
-      const fundBtn = screen.getByRole('button', { name: /Fund Escrow/i });
+      const fundBtn = screen.getByRole('button', { name: /Pay & Protect/i });
       expect(fundBtn).toBeInTheDocument();
 
-      // Clicking Fund Escrow opens the CheckoutModal
+      // Clicking Pay & Protect opens the CheckoutModal
       fireEvent.click(fundBtn);
 
       await waitFor(() => {
-        expect(screen.getByRole('dialog', { name: /Fund Escrow/i })).toBeInTheDocument();
+        expect(screen.getByRole('dialog', { name: /Complete Payment to Authorize Service/i })).toBeInTheDocument();
       });
     });
 
@@ -550,7 +550,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
       await waitFor(() => {
         expect(screen.getByText('BukieGuarantee Dispute In Progress')).toBeInTheDocument();
       });
-      expect(screen.getByText(/Payouts for this job are frozen under escrow/i)).toBeInTheDocument();
+      expect(screen.getByText(/Payouts for this job are paused under BukieGuarantee/i)).toBeInTheDocument();
     });
 
     it('displays Request Refund button when jobStatus is CANCELLED and escrow is held_in_escrow', async () => {
@@ -597,7 +597,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
       fireEvent.click(screen.getByRole('button', { name: /View Receipt/i }));
 
       await waitFor(() => {
-        expect(screen.getByRole('dialog', { name: /Payment & Escrow Receipt/i })).toBeInTheDocument();
+        expect(screen.getByRole('dialog', { name: /Payment & Protection Receipt/i })).toBeInTheDocument();
       });
     });
 
@@ -617,7 +617,7 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
         ).toBeInTheDocument();
       });
 
-      const fundBtn = screen.getByRole('button', { name: /Fund Escrow/i });
+      const fundBtn = screen.getByRole('button', { name: /Pay & Protect/i });
       expect(fundBtn).toBeDisabled();
       expect(fundBtn).toHaveAttribute('aria-disabled', 'true');
     });

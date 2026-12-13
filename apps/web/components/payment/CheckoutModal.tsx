@@ -6,15 +6,13 @@ import {
   CreditCard,
   Building2,
   PhoneCall,
-  ShieldCheck,
-  CheckCircle2,
   AlertTriangle,
   Copy,
-  Check,
   RefreshCw,
   Clock,
   WifiOff,
 } from 'lucide-react';
+import { AnimatedCheck, AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 import type {
   CheckoutSession,
   PaymentMethod,
@@ -182,14 +180,14 @@ export function CheckoutModal({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-[var(--brand-green-dim)] text-[var(--brand-green)]">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <AnimatedShieldCheck className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
-                BukieGuarantee Escrow Checkout
+                BukieGuarantee Secure Checkout
               </span>
             </div>
             <h2 id="checkout-modal-title" className="text-lg sm:text-xl font-display font-bold text-[var(--text-main)]">
-              Fund Escrow to Authorize Service
+              Complete Payment to Authorize Service
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
               {serviceTitle} • {workerName} {referenceCode ? `(${referenceCode})` : `(${bookingId})`}
@@ -218,7 +216,7 @@ export function CheckoutModal({
             <div>
               <p className="font-bold">You are currently offline</p>
               <p className="text-[var(--amber)] mt-0.5">
-                Financial checkout and escrow funding require an active network connection.
+                Financial checkout and payment authorization require an active network connection.
               </p>
             </div>
           </div>
@@ -238,9 +236,9 @@ export function CheckoutModal({
 
           <div className="flex items-start justify-between text-[var(--text-muted)]">
             <div>
-              <span>BukieGuarantee Escrow Fee</span>
+              <span>BukieGuarantee Protection Fee</span>
               <span className="block text-[10px] text-[var(--brand-green)]">
-                Funds held securely in escrow until work inspection
+                Funds held securely under BukieGuarantee until work inspection
               </span>
             </div>
             <span className="font-mono font-semibold">₦{pricing.escrowProtectionFeeNaira.toLocaleString()}</span>
@@ -263,10 +261,10 @@ export function CheckoutModal({
         {paymentState === 'verified' && (
           <div className="mt-6 rounded-2xl bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] p-6 text-center space-y-3">
             <div className="w-12 h-12 rounded-full bg-[var(--brand-green-dim)] text-[var(--brand-green)] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+              <AnimatedTick className="h-6 w-6" aria-hidden="true" />
             </div>
             <h3 className="font-display font-bold text-base text-[var(--text-main)]">
-              Escrow Funded Successfully
+              Payment Protected Successfully
             </h3>
             <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
               Your payment of <span className="font-mono font-semibold">₦{pricing.totalPayableNaira.toLocaleString()}</span> is now safely locked under BukieGuarantee.
@@ -476,7 +474,7 @@ export function CheckoutModal({
                         className="p-1 text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                       >
                         {isCopied ? (
-                          <Check className="h-4 w-4 text-[var(--brand-green)]" />
+                          <AnimatedCheck className="h-4 w-4 text-[var(--brand-green)]" />
                         ) : (
                           <Copy className="h-4 w-4" />
                         )}
@@ -486,7 +484,7 @@ export function CheckoutModal({
 
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-[var(--text-muted)]">Beneficiary</span>
-                    <span className="font-semibold text-[var(--text-main)]">{session?.virtualAccount?.accountName || 'BukieBrainJobs Escrow'}</span>
+                    <span className="font-semibold text-[var(--text-main)]">{session?.virtualAccount?.accountName || 'BukieBrainJobs Payment Protection'}</span>
                   </div>
 
                   <div className="pt-2 border-t border-[var(--lead)] flex items-center justify-between text-xs">
@@ -566,10 +564,10 @@ export function CheckoutModal({
                   </>
                 ) : (
                   <>
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    <AnimatedShieldCheck className="h-4 w-4" aria-hidden="true" />
                     <span>
                       {selectedMethod === 'card'
-                        ? `Pay ₦${pricing.totalPayableNaira.toLocaleString()} & Fund Escrow`
+                        ? `Pay ₦${pricing.totalPayableNaira.toLocaleString()} & Protect Booking`
                         : selectedMethod === 'bank_transfer'
                         ? 'I Have Completed This Transfer'
                         : 'Confirm USSD Payment'}

@@ -109,7 +109,7 @@ export function DisputeInitiationModal({
           </div>
 
           <div className="rounded-xl border border-amber-900/40 bg-amber-950/20 p-3 text-xs text-amber-300">
-            Submitting a dispute freezes the escrow funds immediately and pauses the 72-hour auto-release clock.
+            Submitting a dispute holds the payment immediately and pauses the 72-hour auto-release clock.
           </div>
 
           <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">

@@ -1,7 +1,8 @@
 'use client';
 
 import { getPrototypeSubmissionOutcome, validateBrainWorkerDraft } from '@bukiebrainjobs/validation';
-import { CheckCircle2, ShieldCheck, UserCheck, WifiOff, X } from 'lucide-react';
+import { WifiOff, X } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick, AnimatedUserCheck } from '../ui/AnimatedIcons';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { NIGERIAN_LOCATIONS, SERVICE_CATEGORIES } from '../../lib/mock/homepage-data';
 
@@ -96,7 +97,7 @@ export default function BecomeWorkerModal({ isOpen, onClose }: BecomeWorkerModal
         {status === 'success' ? (
           <div className="space-y-4 py-6 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-green)]/15 text-[var(--brand-green)]">
-              <CheckCircle2 className="h-7 w-7" />
+              <AnimatedTick className="h-7 w-7" />
             </div>
             <h3
               ref={successRef}
@@ -111,7 +112,7 @@ export default function BecomeWorkerModal({ isOpen, onClose }: BecomeWorkerModal
             </p>
             <button
               onClick={finish}
-              className="min-h-11 rounded-xl bg-[var(--brand-green)] px-6 py-2.5 text-xs font-bold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] transition-all"
+              className="min-h-11 rounded-xl bg-[var(--brand-green)] px-6 py-2.5 text-xs font-bold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] transition-[background-color,opacity]"
             >
               Done
             </button>
@@ -120,7 +121,7 @@ export default function BecomeWorkerModal({ isOpen, onClose }: BecomeWorkerModal
           <>
             <div className="space-y-2 pr-10">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tag-bg)] border border-[var(--tag-border)] px-3 py-1 text-xs font-bold text-[var(--text-main)]">
-                <UserCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" />
+                <AnimatedUserCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" />
                 BrainWorker details
               </div>
               <h3
@@ -236,7 +237,7 @@ export default function BecomeWorkerModal({ isOpen, onClose }: BecomeWorkerModal
                 )}
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-[var(--lead)] bg-[var(--tag-bg)] p-3 text-[11px] text-[var(--text-muted)]">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" />
+                <AnimatedShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" />
                 <span>A clear profile helps customers understand your service and location.</span>
               </div>
               <button

@@ -480,7 +480,7 @@ describe('BW-010 Phase 3: Dispute UI Component Contracts (UI-001 to UI-010 & Rev
     ).toBeInTheDocument();
     expect(screen.getByText(/workmanship defect/i)).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent(/local preview pauses its simulated completion timer/i);
-    expect(screen.getByRole('alert')).toHaveTextContent(/does not change real escrow or payment status/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(/does not change real payment release or payment status/i);
 
     const respondBtn = screen.getByRole('button', {
       name: /submit counter-evidence/i,
@@ -564,7 +564,7 @@ describe('BW-010 Phase 3: Dispute UI Component Contracts (UI-001 to UI-010 & Rev
   it('UI-009: HelpCenterView renders support topic categories, allows toggling category details, and uses canonical terminology', () => {
     render(<HelpCenterView />);
 
-    expect(screen.getByText(/Billing & Escrow/i)).toBeInTheDocument();
+    expect(screen.getByText(/Billing & Payments/i)).toBeInTheDocument();
     expect(screen.getByText(/On-Site Safety/i)).toBeInTheDocument();
     expect(screen.getByText(/Disputes & Mediation/i)).toBeInTheDocument();
     expect(screen.getByText(/Scope Adjustments/i)).toBeInTheDocument();

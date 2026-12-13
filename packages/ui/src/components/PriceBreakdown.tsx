@@ -115,7 +115,7 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
             Total Pre-Authorization Hold
           </div>
           <div className="text-[11px] text-slate-500 font-body">
-            Held in Milestone Escrow (No charge until approved)
+            Held under Payment Protection (No charge until approved)
           </div>
         </div>
 

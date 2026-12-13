@@ -243,7 +243,7 @@ export function AvailabilityEditor({
             className={
               isSaveDisabled
                 ? 'px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--tag-bg)] text-[var(--text-muted)] cursor-not-allowed transition-colors'
-                : 'outlier-pill-button px-5 py-2.5 rounded-full text-sm font-bold bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber)]'
+                : 'outlier-pill-button px-5 py-2.5 rounded-full text-sm font-bold bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber)]'
             }
           >
             {isSaving ? 'Saving Changes...' : 'Save changes'}
@@ -290,15 +290,15 @@ export function AvailabilityEditor({
             }}
             className={
               availability.isAvailable
-                ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
-                : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
             }
           >
             <span
               className={
                 availability.isAvailable
-                  ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
-                  : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
+                  ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
+                  : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
               }
             />
           </button>
@@ -324,7 +324,7 @@ export function AvailabilityEditor({
               setSuccessToast(null);
               copyMondayHoursToWeekdays();
             }}
-            className="px-4 py-2 text-sm font-semibold rounded-md bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--card-border)] hover:bg-[var(--card-hover)] transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber)]"
+            className="px-4 py-2 text-sm font-semibold rounded-md bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--card-border)] hover:bg-[var(--card-hover)] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber)]"
           >
             Copy to weekdays
           </button>
@@ -363,15 +363,15 @@ export function AvailabilityEditor({
                     }}
                     className={
                       schedule.isActive
-                        ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
-                        : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                        ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                        : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
                     }
                   >
                     <span
                       className={
                         schedule.isActive
-                          ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
-                          : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
+                          ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
+                          : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
                       }
                     />
                   </button>
@@ -463,15 +463,15 @@ export function AvailabilityEditor({
             }}
             className={
               availability.isEmergencyAvailable
-                ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
-                : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
             }
           >
             <span
               className={
                 availability.isEmergencyAvailable
-                  ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
-                  : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
+                  ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
+                  : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
               }
             />
           </button>

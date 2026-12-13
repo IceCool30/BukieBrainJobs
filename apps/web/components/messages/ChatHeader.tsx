@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck } from 'lucide-react';
+import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 
 export interface ChatHeaderProps {
   participantName: string;
@@ -68,7 +68,7 @@ export function ChatHeader({
               aria-label="Verified BrainWorker"
               title="Verified BrainWorker"
             >
-              <ShieldCheck className="w-2.5 h-2.5" />
+              <AnimatedShieldCheck className="w-2.5 h-2.5" />
             </span>
           )}
         </div>

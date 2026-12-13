@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Clock, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Clock, MapPin } from 'lucide-react';
+import { AnimatedShieldCheck } from './ui/AnimatedIcons';
 import { useState } from 'react';
 import {
   buildPublicBrainWorkerBookingUrl,
@@ -82,8 +83,8 @@ export default function BrainWorkerProfileBookingContext({ profile, initialConte
           <span>Typically completed in 2 to 4 hours</span>
         </div>
         <div className="flex items-center gap-2 font-medium">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
-          <span>Protected by BukieGuarantee escrow</span>
+          <AnimatedShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+          <span>Protected by BukieGuarantee</span>
         </div>
       </div>
 

@@ -37,11 +37,11 @@ describe('PwaHome', () => {
     expect(serviceCard.className).toContain('focus-visible:ring-[var(--amber)]');
   });
 
-  it('renders explainer sections Before you book and Common questions on mobile homepage', () => {
+  it('renders explainer sections Before you book and FAQ on mobile homepage', () => {
     render(<PwaHome onOpenDrawer={vi.fn()} />);
 
     expect(screen.getByRole('heading', { name: /before you book/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /common questions/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^faq$/i })).toBeInTheDocument();
   });
 
   it('uses Outlier coral for the navy-text search action', () => {
@@ -59,6 +59,35 @@ describe('PwaHome', () => {
     const subtitle = screen.getByText(/Find a BrainWorker for the job, or offer your skills/i);
     expect(subtitle.className).toContain('text-slate-100');
     expect(subtitle.className).not.toContain('text-[var(--text-main)]');
+  });
+
+  it('keeps compact typography scale on the mobile hero headline, subtitle, and section header', () => {
+    render(<PwaHome onOpenDrawer={vi.fn()} />);
+
+    const heading = screen.getByRole('heading', { level: 1 });
+    expect(heading.className).toContain('text-lg');
+    expect(heading.className).not.toContain('text-2xl');
+
+    const subtitle = screen.getByText(/Find a BrainWorker for the job, or offer your skills/i);
+    expect(subtitle.className).toContain('text-xs');
+    expect(subtitle.className).toContain('font-medium');
+    expect(subtitle.className).not.toContain('text-sm');
+    expect(subtitle.className).not.toContain('font-bold');
+
+    const sectionHeading = screen.getByRole('heading', { level: 2, name: /browse services/i });
+    expect(sectionHeading.className).toContain('text-base');
+    expect(sectionHeading.className).not.toContain('text-2xl');
+  });
+
+  it('renders an enlarged standalone mobile logo without an adjacent wordmark span', () => {
+    render(<PwaHome onOpenDrawer={vi.fn()} />);
+
+    const brandLogos = screen.getAllByAltText('BukieBrainJobs');
+    const logoIcon = brandLogos.find((img) => img.getAttribute('src')?.includes('logo-icon.png'));
+    expect(logoIcon).toBeDefined();
+    expect(logoIcon?.className).toContain('h-11');
+    expect(logoIcon?.className).toContain('w-11');
+    expect(logoIcon?.parentElement?.querySelector('span')).toBeNull();
   });
 
   it('maintains obsidian dark theme fill across themes for the mobile hero section', () => {

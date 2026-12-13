@@ -8,7 +8,8 @@
 'use client';
 
 import React, { useState, useEffect, useId, useMemo } from 'react';
-import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AnimatedShieldCheck } from '../../ui/AnimatedIcons';
 import type {
   OnboardingCredentialsData,
   StagedDocument,
@@ -365,7 +366,7 @@ export function CredentialsStepForm({
 
       {/* Safety Note */}
       <div className="flex items-start gap-2.5 rounded-xl bg-[var(--tag-bg)] p-4 text-xs text-[var(--text-muted)] border border-[var(--lead)]">
-        <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--text-main)] mt-0.5" />
+        <AnimatedShieldCheck className="h-5 w-5 shrink-0 text-[var(--text-main)] mt-0.5" />
         <p>
           Uploaded documents are staged temporarily and encrypted. They are reviewed strictly by authorized BukieBrainJobs operational verification agents.
         </p>
@@ -385,7 +386,7 @@ export function CredentialsStepForm({
         <button
           type="submit"
           disabled={!isFormValid || isSubmitting}
-          className={`outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
+          className={`outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-colors duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
             !isFormValid || isSubmitting
               ? 'opacity-50 cursor-not-allowed'
               : 'cursor-pointer'

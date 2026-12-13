@@ -151,7 +151,7 @@ export function ConversationHub({
           <div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 outlier-pill-button rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs sm:text-sm font-bold transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 outlier-pill-button rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs sm:text-sm font-bold transition-[background-color,box-shadow] shadow-xs"
             >
               Browse Services
             </Link>

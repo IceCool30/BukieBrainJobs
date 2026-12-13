@@ -1,5 +1,12 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import BookingScreen from '../../components/BookingScreen';
+
+export const metadata: Metadata = {
+  title: 'Book a BrainWorker service',
+  description:
+    'Request a service and get quotes from vetted local professionals on BukieBrainJobs.',
+};
 
 export default function BookPage() {
   return (

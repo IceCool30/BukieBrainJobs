@@ -271,7 +271,7 @@ export function LeadsInboxView({
             type="button"
             onClick={handleAccept}
             disabled={isOffline || isSubmittingMutation || !isPending}
-            className="flex-1 outlier-pill-button px-5 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] font-bold rounded-full shadow-xs disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="flex-1 outlier-pill-button px-5 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] font-bold rounded-full shadow-xs disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
             {isSubmittingMutation ? 'Submitting...' : 'Accept'}
           </button>

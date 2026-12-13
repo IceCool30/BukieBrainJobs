@@ -318,7 +318,7 @@ export default function HeroSection({
         {/* Ambient Warm Coral Radial Glow */}
         <div 
           className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[350px] pointer-events-none opacity-20 blur-3xl rounded-full"
-          style={{ background: 'radial-gradient(circle, #F7803C 0%, rgba(247, 128, 60, 0) 70%)' }}
+          style={{ background: 'radial-gradient(circle, var(--amber) 0%, rgba(247, 128, 60, 0) 70%)' }}
         />
 
         {/* Hero portrait backdrop subtle blend */}
@@ -339,12 +339,12 @@ export default function HeroSection({
         <div className="relative z-10 max-w-2xl lg:max-w-[42rem] text-left space-y-4 sm:space-y-5">
 
           {/* Outlier Punchy Typography */}
-          <h1 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] font-extrabold tracking-[-0.03em] text-white leading-[1.12]">
+          <h1 className="font-display text-lg sm:text-2xl lg:text-3xl font-extrabold tracking-[-0.03em] text-white leading-[1.15]">
             Book a skilled local or remote worker in minutes or find flexible work that pays what you are worth only on{' '}
             <span className="text-[#2FE896]">BukieBrainJobs.</span>
           </h1>
 
-          <p className="max-w-lg text-sm sm:text-base font-normal leading-relaxed text-slate-200">
+          <p className="max-w-lg text-xs sm:text-sm font-normal leading-relaxed text-slate-200">
             Find a BrainWorker for the job, or offer your skills for work that respects your time.
           </p>
 
@@ -352,7 +352,7 @@ export default function HeroSection({
           <div ref={containerRef} className="relative w-full max-w-xl pt-1">
             <form
               onSubmit={handleFormSubmit}
-              className="flex flex-col sm:flex-row items-center gap-2 rounded-2xl sm:rounded-full border border-white/20 bg-[#161B22]/95 backdrop-blur-md p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all"
+              className="flex flex-col sm:flex-row items-center gap-2 rounded-2xl sm:rounded-full border border-white/20 bg-[#161B22]/95 backdrop-blur-md p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-[border-color,background-color] duration-200 ease-[var(--ease-ui-out)]"
             >
               {/* Search query input */}
               <div className="relative flex-1 flex items-center w-full">
@@ -384,7 +384,7 @@ export default function HeroSection({
                   }}
                   onKeyDown={handleKeyDownInput}
                   placeholder="What service do you need? (e.g. AC, Generator)"
-                  className="h-11 sm:h-12 w-full rounded-full bg-transparent pl-12 pr-10 text-sm sm:text-base font-medium text-white placeholder:text-slate-400 focus:outline-none"
+                  className="h-11 sm:h-12 w-full rounded-full bg-transparent pl-12 pr-10 text-sm sm:text-base font-medium text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 />
                 {serviceQuery && (
                   <button
@@ -395,7 +395,7 @@ export default function HeroSection({
                       setShowSuggestions(true);
                       inputRef.current?.focus();
                     }}
-                    className="absolute right-2 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-white"
+                    className="absolute right-2 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                     aria-label="Clear search"
                   >
                     <X className="w-4 h-4" />
@@ -413,7 +413,7 @@ export default function HeroSection({
                   }}
                   aria-expanded={showLocationDropdown}
                   aria-controls="hero-location-options"
-                  className="flex h-11 sm:h-12 w-full sm:w-auto items-center justify-between sm:justify-start gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                  className="flex h-11 sm:h-12 w-full sm:w-auto items-center justify-between sm:justify-start gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-xs sm:text-sm font-semibold text-white transition-colors duration-200 ease-[var(--ease-ui-out)] hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
                   <MapPin className="h-4 w-4 shrink-0 text-[#2FE896]" />
                   <span className="max-w-[140px] truncate">
@@ -440,7 +440,7 @@ export default function HeroSection({
                         onClick={() => handleSelectLocation(loc)}
                         role="option"
                         aria-selected={selectedLocation.id === loc.id}
-                        className={`w-full px-3 py-2 text-left text-xs font-medium flex items-center justify-between transition-colors ${
+                        className={`w-full px-3 py-2 text-left text-xs font-medium flex items-center justify-between transition-colors duration-200 ease-[var(--ease-ui-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                           selectedLocation.id === loc.id
                             ? 'bg-white/10 text-white font-bold'
                             : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -460,10 +460,10 @@ export default function HeroSection({
               {/* Outlier Warm Coral Pill Action Button */}
               <button
                 type="submit"
-                className="outlier-pill-button flex h-11 sm:h-12 w-full sm:w-auto min-w-32 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 text-xs sm:text-sm font-bold text-[#001A41] shadow-md hover:bg-[var(--amber-hover)] transition-all font-mono uppercase tracking-wider shrink-0"
+                className="outlier-pill-button flex h-11 sm:h-12 w-full sm:w-auto min-w-32 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 text-xs sm:text-sm font-bold text-[var(--brand-navy)] shadow-md hover:bg-[var(--amber-hover)] transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-ui-out)] font-mono uppercase tracking-wider shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 <span>Search</span>
-                <ArrowRight className="w-4 h-4 text-[#001A41]" />
+                <ArrowRight className="w-4 h-4 text-[var(--brand-navy)]" />
               </button>
             </form>
 
@@ -613,7 +613,7 @@ export default function HeroSection({
                   setServiceQuery(trend);
                   executeSearch(trend);
                 }}
-                className="px-3 py-1 rounded-full border border-white/10 bg-white/5 hover:border-[#F7803C]/60 hover:bg-[#F7803C]/10 text-slate-300 hover:text-white text-xs font-medium transition-all"
+                className="px-3 py-1 rounded-full border border-white/10 bg-white/5 hover:border-[var(--amber)]/60 hover:bg-[var(--amber)]/10 text-slate-300 hover:text-white text-xs font-medium transition-colors duration-200 ease-[var(--ease-ui-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 {trend}
               </button>

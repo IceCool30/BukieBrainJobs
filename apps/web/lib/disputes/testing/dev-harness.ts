@@ -231,7 +231,7 @@ export function attachDisputeDevHarness(): () => void {
       const orig = compRepo.raiseDispute.bind(compRepo);
       compRepo.raiseDispute = async () => {
         compRepo.raiseDispute = orig;
-        throw new Error('Network failure: Escrow sync service unreachable');
+        throw new Error('Network failure: Payment sync service unreachable');
       };
     },
     getDebugState: async (id: string) => {

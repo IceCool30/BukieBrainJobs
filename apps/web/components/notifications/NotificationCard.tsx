@@ -110,7 +110,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
       data-testid={`notification-card-${notification.id}`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className={`group relative flex items-start gap-4 p-4 rounded-2xl border transition-all cursor-pointer min-h-[44px] sm:min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
+      className={`group relative flex items-start gap-4 p-4 rounded-2xl border transition-[color,border-color,box-shadow] cursor-pointer min-h-[44px] sm:min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
         notification.isRead
           ? 'bg-[var(--card-bg)] border-[var(--lead)] hover:border-[var(--rule)] hover:shadow-xs'
           : 'bg-[var(--tag-bg)] border-[var(--lead)] shadow-[inset_3px_0_0_var(--amber)] hover:border-[var(--amber)]/40'

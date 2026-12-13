@@ -61,7 +61,7 @@ export function DisputeModal({
               Open BukieGuarantee Dispute
             </h3>
             <p className="text-xs text-[var(--text-muted)]">
-              Escrow funds will be immediately frozen pending review.
+              Held funds will be immediately paused pending review.
             </p>
           </div>
           <button
@@ -142,7 +142,7 @@ export function DisputeModal({
                   <span>Submitting claim...</span>
                 </>
               ) : (
-                <span>Submit Dispute & Freeze Escrow</span>
+                <span>Submit Dispute & Pause Payout</span>
               )}
             </button>
           </div>

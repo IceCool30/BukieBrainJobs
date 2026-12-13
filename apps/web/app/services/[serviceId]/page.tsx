@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
+import { AnimatedTick } from '../../../components/ui/AnimatedIcons';
+import type { Metadata } from 'next';
 import {
   getServiceCategory,
   NIGERIAN_LOCATIONS,
@@ -32,6 +34,22 @@ function getSingleQueryValue(value: string | string[] | undefined) {
 function getCity(value: string | string[] | undefined) {
   if (typeof value !== 'string') return undefined;
   return NIGERIAN_LOCATIONS.find((location) => location.name === value && location.status === 'active')?.name;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { serviceId } = await params;
+  const service = getServiceCategory(serviceId);
+  if (!service) {
+    return {
+      title: 'Service details',
+      description:
+        'Get quotes and bookings for a service provider on BukieBrainJobs.',
+    };
+  }
+  return {
+    title: `${service.title} service`,
+    description: `Get quotes and bookings for ${service.title} providers on BukieBrainJobs.`,
+  };
 }
 
 export default async function ServiceDetailPage({ params, searchParams }: PageProps) {
@@ -107,9 +125,9 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
               Common jobs to discuss before you book.
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {service.popularServices.map((job) => (
+              {service.popularServices.map((job, idx) => (
                 <li key={job} className="flex gap-3 rounded-xl border border-[var(--lead)] bg-[var(--tag-bg)] p-4 text-sm font-semibold leading-6 text-[var(--text-main)]">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+                  <AnimatedTick delayMs={idx * 70} className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
                   {job}
                 </li>
               ))}

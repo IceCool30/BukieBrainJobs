@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Star, ShieldCheck, Flag } from 'lucide-react';
+import { Star, Flag } from 'lucide-react';
+import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 import type { PublicBrainWorkerReview } from '../../lib/review/types';
 
 export interface PublicReviewCardProps {
@@ -46,7 +47,7 @@ export function PublicReviewCard({ review, onReport }: PublicReviewCardProps) {
             </span>
             {isVerifiedBooking && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)] text-[11px] font-semibold">
-                <ShieldCheck className="w-3 h-3" />
+                <AnimatedShieldCheck className="w-3 h-3" />
                 <span>Verified booking</span>
               </span>
             )}

@@ -30,7 +30,7 @@ export function ProfileManagementWorkspace({
           type="button"
           data-testid="tab-profile-details"
           onClick={() => setActiveTab('profile')}
-          className={`flex-1 rounded-full py-2 text-xs font-semibold transition-all ${
+          className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
             activeTab === 'profile'
               ? 'bg-[var(--text-main)] text-[var(--bg)] shadow-sm'
               : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -42,7 +42,7 @@ export function ProfileManagementWorkspace({
           type="button"
           data-testid="tab-portfolio-gallery"
           onClick={() => setActiveTab('portfolio')}
-          className={`flex-1 rounded-full py-2 text-xs font-semibold transition-all ${
+          className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
             activeTab === 'portfolio'
               ? 'bg-[var(--text-main)] text-[var(--bg)] shadow-sm'
               : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -54,7 +54,7 @@ export function ProfileManagementWorkspace({
           type="button"
           data-testid="tab-client-reviews"
           onClick={() => setActiveTab('reviews')}
-          className={`flex-1 rounded-full py-2 text-xs font-semibold transition-all ${
+          className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
             activeTab === 'reviews'
               ? 'bg-[var(--text-main)] text-[var(--bg)] shadow-sm'
               : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'

@@ -1,21 +1,14 @@
 'use client';
 
 import React from 'react';
-import { Clock, Check, CheckCheck, AlertCircle, X } from 'lucide-react';
+import { Clock, AlertCircle } from 'lucide-react';
 import type { ClientMessageStatus } from '../../lib/messaging/types';
+import { AnimatedCheck, AnimatedCheckDouble, AnimatedTick } from '../ui/AnimatedIcons';
 
 export interface DeliveryStatusIconProps {
   status: ClientMessageStatus;
   className?: string | undefined;
 }
-
-const ICONS = {
-  sending: Clock,
-  sent: Check,
-  delivered: CheckCheck,
-  read: CheckCheck,
-  failed: AlertCircle,
-} as const;
 
 const COLOR_CLASSES = {
   sending: 'text-[var(--amber)]',
@@ -37,13 +30,27 @@ export function DeliveryStatusIcon({
   status,
   className = '',
 }: DeliveryStatusIconProps) {
-  const Icon = ICONS[status];
   const colorClass = COLOR_CLASSES[status];
   const title = TITLES[status];
 
+  const renderIcon = () => {
+    switch (status) {
+      case 'sending':
+        return <Clock className="w-3.5 h-3.5 bbj-clock-pulse" />;
+      case 'sent':
+        return <AnimatedCheck className="w-3.5 h-3.5" />;
+      case 'delivered':
+        return <AnimatedCheckDouble className="w-3.5 h-3.5" />;
+      case 'read':
+        return <AnimatedTick className="w-3.5 h-3.5" />;
+      case 'failed':
+        return <AlertCircle className="w-3.5 h-3.5 bbj-icon-settle" />;
+    }
+  };
+
   return (
     <span role="img" aria-label={title.toLowerCase()} className={`inline-flex items-center justify-center ${colorClass} ${className}`} title={title}>
-      <Icon className="w-3.5 h-3.5" />
+      {renderIcon()}
     </span>
   );
 }

@@ -4,6 +4,7 @@
 // Strictly zero em dashes in comments, identifiers, or UI text.
 
 import React from 'react';
+import { notFound } from 'next/navigation';
 import { DisputeBookingPageView } from '../../../components/disputes/DisputeBookingPageView';
 
 export interface DisputeBookingPageProps {
@@ -16,5 +17,6 @@ export default async function DisputeBookingPage(
 ): Promise<React.ReactElement> {
   const resolved = await props.params;
   const bookingId = (resolved?.bookingId || '').trim();
+  if (!bookingId) notFound();
   return <DisputeBookingPageView bookingId={bookingId} key={bookingId} />;
 }

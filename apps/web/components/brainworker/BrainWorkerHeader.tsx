@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CalendarCheck, Clock, Inbox, LayoutDashboard, LogOut, ShieldCheck, UserRound, Wallet, Wrench } from 'lucide-react';
+import { CalendarCheck, Clock, Inbox, LayoutDashboard, LogOut, UserRound, Wallet, Wrench } from 'lucide-react';
 import ThemeToggle from '../ThemeToggle';
+import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 import type { AuthUser } from '../../lib/auth/types';
 
 const SECTIONS = [
@@ -31,7 +32,7 @@ export function BrainWorkerHeader({ active, user, onSignOut }: BrainWorkerHeader
             <Image src="/images/logo-icon.png" alt="BukieBrainJobs" width={32} height={32} className="h-8 w-8 rounded-lg object-contain" />
           </Link>
           <span className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--brand-green)]">
-            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+            <AnimatedShieldCheck className="h-3 w-3" aria-hidden="true" />
             Verified Provider
           </span>
         </div>

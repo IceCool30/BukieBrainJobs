@@ -52,7 +52,7 @@ describe('BW-009 Phase 3 RED: Completion UI Component Contracts (COMP-001 to COM
     expect(images.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('COMP-003: EscrowReleaseActions enables "Inspect & Release Escrow" when status is PENDING_COMPLETION and escrow is ESCROW_HELD', () => {
+  it('COMP-003: EscrowReleaseActions enables "Inspect & Release Payment" when status is PENDING_COMPLETION and escrow is ESCROW_HELD', () => {
     const handleConfirm = vi.fn();
     render(
       <EscrowReleaseActions
@@ -63,7 +63,7 @@ describe('BW-009 Phase 3 RED: Completion UI Component Contracts (COMP-001 to COM
     );
 
     const releaseButton = screen.getByRole('button', {
-      name: /inspect & release escrow/i,
+      name: /inspect & release payment/i,
     });
     expect(releaseButton).toBeInTheDocument();
     expect(releaseButton).toBeEnabled();
@@ -72,7 +72,7 @@ describe('BW-009 Phase 3 RED: Completion UI Component Contracts (COMP-001 to COM
     ).toBeInTheDocument();
   });
 
-  it('COMP-003b: EscrowReleaseActions disables "Inspect & Release Escrow" and disables dispute action when isDisputed is true even with ESCROW_HELD', () => {
+  it('COMP-003b: EscrowReleaseActions disables "Inspect & Release Payment" and disables dispute action when isDisputed is true even with ESCROW_HELD', () => {
     const handleConfirm = vi.fn();
     const handleDispute = vi.fn();
     render(
@@ -86,7 +86,7 @@ describe('BW-009 Phase 3 RED: Completion UI Component Contracts (COMP-001 to COM
     );
 
     const releaseButton = screen.getByRole('button', {
-      name: /inspect & release escrow/i,
+      name: /inspect & release payment/i,
     });
     expect(releaseButton).toBeDisabled();
 
@@ -108,7 +108,7 @@ describe('BW-009 Phase 3 RED: Completion UI Component Contracts (COMP-001 to COM
     );
 
     const releaseButton = screen.getByRole('button', {
-      name: /releasing|inspect & release escrow/i,
+      name: /releasing|inspect & release payment/i,
     });
     expect(releaseButton).toBeDisabled();
   });
@@ -124,7 +124,7 @@ describe('BW-009 Phase 3 RED: Completion UI Component Contracts (COMP-001 to COM
     );
 
     const releaseButton = screen.getByRole('button', {
-      name: /inspect & release escrow/i,
+      name: /inspect & release payment/i,
     });
     fireEvent.click(releaseButton);
     expect(handleConfirm).toHaveBeenCalledTimes(1);

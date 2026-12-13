@@ -20,8 +20,8 @@ import {
   Plus,
   X,
   ArrowLeft,
-  Check,
 } from 'lucide-react';
+import { AnimatedCheck } from '../../ui/AnimatedIcons';
 import type {
   OnboardingTradeData,
   TradeExperienceLevel,
@@ -559,7 +559,7 @@ export function TradeStepForm({
                       : 'border border-[var(--card-border)] bg-[var(--card-bg)]'
                   }`}
                 >
-                  {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                  {isChecked && <AnimatedCheck className="h-3 w-3 stroke-[3]" />}
                 </div>
                 <span>{cityName}</span>
               </label>
@@ -588,7 +588,7 @@ export function TradeStepForm({
         <button
           type="submit"
           disabled={!isFormValid || isSubmitting}
-          className={`outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
+          className={`outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-colors duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
             !isFormValid || isSubmitting
               ? 'opacity-50 cursor-not-allowed'
               : 'cursor-pointer'

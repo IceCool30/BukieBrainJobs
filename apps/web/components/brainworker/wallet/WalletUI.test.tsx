@@ -338,7 +338,7 @@ describe('BrainWorker Wallet & Payouts UI Component Contracts (COMP-001 to COMP-
     );
 
     const creditRow = screen.getByTestId('transaction-row-tx-1');
-    expect(creditRow).toHaveTextContent(/escrow credit|job payment/i);
+    expect(creditRow).toHaveTextContent(/job payment credit|job payment/i);
     expect(creditRow).toHaveTextContent(/solar inverter/i);
     expect(creditRow).toHaveTextContent(/\+.*45,000/);
 

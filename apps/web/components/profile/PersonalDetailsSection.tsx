@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2 } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import { CustomerProfile, UpdatePersonalDetailsInput } from '../../lib/profile/types';
 
 interface PersonalDetailsSectionProps {
@@ -90,7 +91,7 @@ export function PersonalDetailsSection({
 
         {profile.emailVerified && (
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--brand-green-dim)] text-[var(--brand-green)] text-xs font-semibold border border-[var(--brand-green-border)]">
-            <CheckCircle2 className="h-3.5 w-3.5" />
+            <AnimatedTick className="h-3.5 w-3.5" />
             <span>Verified Customer</span>
           </div>
         )}
@@ -111,7 +112,7 @@ export function PersonalDetailsSection({
           role="status"
           className="p-3.5 rounded-xl bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)] text-xs flex items-center gap-2.5"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <AnimatedTick className="h-4 w-4 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}

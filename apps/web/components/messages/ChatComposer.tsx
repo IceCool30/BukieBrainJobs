@@ -173,7 +173,7 @@ export function ChatComposer({
           disabled={isDisabled}
           aria-label="Message input"
           aria-describedby={showCharacterCounter ? 'char-counter' : undefined}
-          className="w-full min-h-[44px] max-h-[200px] px-4 py-3 pr-12 text-sm text-[var(--text-main)] bg-[var(--bg)] border border-[var(--rule)] rounded-lg resize-none placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--amber)] focus:border-[var(--amber)] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="w-full min-h-[44px] max-h-[200px] px-4 py-3 pr-12 text-sm text-[var(--text-main)] bg-[var(--bg)] border border-[var(--rule)] rounded-lg resize-none placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] disabled:opacity-50 disabled:cursor-not-allowed transition-[border-color,box-shadow]"
           rows={1}
         />
         {showCharacterCounter && (

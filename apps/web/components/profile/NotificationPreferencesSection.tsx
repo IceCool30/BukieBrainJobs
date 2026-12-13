@@ -6,9 +6,9 @@ import {
   MessageSquare,
   Mail,
   Smartphone,
-  CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import { NotificationPreferences } from '../../lib/profile/types';
 
 interface NotificationPreferencesSectionProps {
@@ -69,7 +69,7 @@ export function NotificationPreferencesSection({
           role="status"
           className="p-3.5 rounded-lg bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)] text-xs flex items-center gap-2.5"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <AnimatedTick className="h-4 w-4 shrink-0" />
           <span>{statusMessage}</span>
         </div>
       )}

@@ -43,6 +43,7 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => `/disputes/${mockParams.bookingId}`,
   useParams: () => mockParams,
+  notFound: vi.fn(),
 }));
 
 // Mock Authenticated Fixtures
@@ -666,7 +667,7 @@ describe('BW-010 Phase 4: /disputes/[bookingId] Route Integration (ROUTE-001 to 
     // Partial failure must identify the local status update and real-funds boundary
     const syncAlert = await screen.findByRole('alert');
     expect(syncAlert).toHaveTextContent(/local booking status could not be updated/i);
-    expect(syncAlert).toHaveTextContent(/does not change real escrow or payment status/i);
+    expect(syncAlert).toHaveTextContent(/does not change real payment release or payment status/i);
 
     // MUST NOT claim escrow auto-release is paused
     expect(
@@ -800,7 +801,7 @@ describe('BW-010 Phase 4: /disputes/[bookingId] Route Integration (ROUTE-001 to 
 
     // The local completion status is pending and the retry is clearly local
     expect(screen.getByText(/local booking status is not updated/i)).toBeInTheDocument();
-    expect(screen.getByText(/does not change real escrow or payment status/i)).toBeInTheDocument();
+    expect(screen.getByText(/does not change real payment release or payment status/i)).toBeInTheDocument();
     const retryBtn = screen.getByRole('button', { name: /retry local status update/i });
     expect(retryBtn).toBeInTheDocument();
 

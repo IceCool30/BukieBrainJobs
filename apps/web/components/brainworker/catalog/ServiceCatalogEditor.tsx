@@ -253,7 +253,7 @@ export function ServiceCatalogEditor({
             className={
               isSaveDisabled
                 ? 'px-5 py-2.5 rounded-full text-sm font-semibold bg-[var(--tag-bg)] text-[var(--text-muted)] cursor-not-allowed transition-colors'
-                : 'outlier-pill-button px-5 py-2.5 rounded-full text-sm font-bold bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber)]'
+                : 'outlier-pill-button px-5 py-2.5 rounded-full text-sm font-bold bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber)]'
             }
           >
             {isSaving ? 'Saving Changes...' : 'Save Changes'}
@@ -394,7 +394,7 @@ export function ServiceCatalogEditor({
               return (
                 <div
                   key={service.serviceId}
-                  className="p-5 rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] flex flex-col justify-between shadow-sm transition-all"
+                  className="p-5 rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] flex flex-col justify-between shadow-sm transition-[transform,box-shadow,border-color]"
                 >
                   <div>
                     <h4 className="text-sm font-semibold text-[var(--text-main)]">
@@ -417,7 +417,7 @@ export function ServiceCatalogEditor({
                       className={
                         isAdded
                           ? 'px-3.5 py-1.5 text-xs font-semibold rounded-full bg-[var(--tag-bg)] text-[var(--text-muted)] cursor-not-allowed'
-                          : 'outlier-pill-button px-3.5 py-1.5 text-xs font-bold rounded-full bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-all shadow-xs'
+                          : 'outlier-pill-button px-3.5 py-1.5 text-xs font-bold rounded-full bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-colors shadow-xs'
                       }
                     >
                       {isAdded ? 'Added' : `Add ${service.serviceName}`}
@@ -456,7 +456,7 @@ export function ServiceCatalogEditor({
               <div
                 key={item.serviceId}
                 data-testid={`configured-service-card-${item.serviceId}`}
-                className="p-5 rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] shadow-sm space-y-4 transition-all"
+                className="p-5 rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] shadow-sm space-y-4 transition-[transform,box-shadow,border-color]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <div>
@@ -486,15 +486,15 @@ export function ServiceCatalogEditor({
                       onClick={() => handleToggleServiceStatus(item.serviceId)}
                       className={
                         item.status === 'ACTIVE'
-                          ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
-                          : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                          ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--amber)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
+                          : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[var(--rule)] transition-colors duration-200 ease-[var(--ease-ui-out)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2'
                       }
                     >
                       <span
                         className={
                           item.status === 'ACTIVE'
-                            ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
-                            : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-in-out'
+                            ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
+                            : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--card-bg)] shadow ring-0 transition duration-200 ease-[var(--ease-ui-out)]'
                         }
                       />
                     </button>

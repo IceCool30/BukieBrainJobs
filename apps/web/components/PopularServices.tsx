@@ -25,16 +25,16 @@ export default function PopularServices({ onSelectCategory }: PopularServicesPro
               Browse services
             </h2>
             <p className="text-sm text-[var(--text-muted)] max-w-xl">
-              Certified trade technicians dispatched across Nigeria, backed by escrow milestone protection.
+              Certified trade technicians dispatched across Nigeria, backed by milestone payment protection.
             </p>
           </div>
 
           <Link
             href="/services"
-            className="outlier-pill-button inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] hover:border-[#F7803C] text-xs font-bold text-[var(--text-main)] shadow-sm transition-all"
+            className="outlier-pill-button inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] hover:border-[var(--amber)] text-xs font-bold text-[var(--text-main)] shadow-sm transition-colors duration-200 ease-[var(--ease-ui-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
           >
             <span>View all services</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#F7803C]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[var(--amber)]" />
           </Link>
         </div>
 
@@ -44,7 +44,7 @@ export default function PopularServices({ onSelectCategory }: PopularServicesPro
             <button
               key={cat.id}
               onClick={() => onSelectCategory?.(cat)}
-              className="group overflow-hidden rounded-[20px] md:rounded-[24px] border border-[var(--lead)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)] hover:border-[#F7803C]/50 text-left transition-all duration-200 hover:shadow-xl hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col justify-between"
+              className="group overflow-hidden rounded-[20px] md:rounded-[24px] border border-[var(--lead)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)] hover:border-[var(--amber)]/50 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-ui-out)] hover:shadow-xl hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col justify-between"
             >
               <div className="relative aspect-[5/4] w-full overflow-hidden bg-[var(--tag-bg)]">
                 <Image
@@ -58,13 +58,13 @@ export default function PopularServices({ onSelectCategory }: PopularServicesPro
                 <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow-sm">
                   From {cat.startingPrice}
                 </span>
-                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#F7803C] text-[#0B0E13] opacity-0 group-hover:opacity-100 shadow-md transition-all duration-200 group-hover:translate-x-0 translate-x-1" aria-hidden="true">
+                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--amber)] text-[var(--bg)] opacity-0 group-hover:opacity-100 shadow-md transition-[transform,opacity] duration-200 ease-[var(--ease-ui-out)] group-hover:translate-x-0 translate-x-1" aria-hidden="true">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </div>
               <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="block text-sm sm:text-base font-bold leading-snug text-[var(--text-main)] group-hover:text-[#F7803C] transition-colors">
+                  <span className="block text-sm sm:text-base font-bold leading-snug text-[var(--text-main)] group-hover:text-[var(--amber)] transition-colors">
                     {cat.title}
                   </span>
                   <p className="mt-1.5 text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">
@@ -73,7 +73,7 @@ export default function PopularServices({ onSelectCategory }: PopularServicesPro
                 </div>
                 <div className="pt-3 mt-3 border-t border-[var(--lead)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
                   <span>Available in 7 cities</span>
-                  <span className="text-[#2FE896] font-semibold">Instant Dispatch</span>
+                  <span className="text-[var(--brand-green)] font-semibold">Instant Dispatch</span>
                 </div>
               </div>
             </button>

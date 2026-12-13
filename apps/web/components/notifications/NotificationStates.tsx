@@ -11,9 +11,9 @@ import {
   WifiOff,
   AlertCircle,
   RefreshCw,
-  CheckCircle2,
   Lock,
 } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import type { NotificationCategory } from '../../lib/notifications/types';
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -124,7 +124,7 @@ export const FirstRunEmptyState: React.FC<FirstRunEmptyStateProps> = ({ onBrowse
       <button
         type="button"
         onClick={onBrowseServices}
-        className="mt-6 px-5 py-2.5 text-sm font-bold outlier-pill-button rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 min-h-[44px] cursor-pointer"
+        className="mt-6 px-5 py-2.5 text-sm font-bold outlier-pill-button rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] transition-[background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 min-h-[44px] cursor-pointer"
       >
         Browse Services
       </button>
@@ -207,7 +207,7 @@ export const PushOptInBanner: React.FC<PushOptInBannerProps> = ({ onEnable }) =>
         <button
           type="button"
           onClick={onEnable}
-          className="px-5 py-2 text-xs font-bold outlier-pill-button rounded-full bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 min-h-[44px] cursor-pointer"
+          className="px-5 py-2 text-xs font-bold outlier-pill-button rounded-full bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] transition-[background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 min-h-[44px] cursor-pointer"
         >
           Enable Notifications
         </button>
@@ -226,7 +226,7 @@ export const PushStatusGranted: React.FC = () => {
       data-testid="push-status-granted"
       className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)] text-xs font-semibold"
     >
-      <CheckCircle2 className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
+      <AnimatedTick className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
       <span>Browser alerts active</span>
     </div>
   );

@@ -2,12 +2,18 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Star, CheckCircle2, Receipt, ArrowRight, WifiOff } from 'lucide-react';
+import { Star, Receipt, ArrowRight, WifiOff } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import type { CustomerActivityItem } from '@bukiebrainjobs/types';
 import type { ReviewEligibility } from '../../lib/review/types';
 import { getCustomerReviewRepository } from '../../lib/review/repository';
 import { getMockAuthenticatedUser } from '../../lib/auth/storage';
-import { ReviewPromptModal } from './ReviewPromptModal';
+import dynamic from 'next/dynamic';
+import type { ReviewPromptModalProps } from './ReviewPromptModal';
+const ReviewPromptModal = dynamic<ReviewPromptModalProps>(
+  () => import('./ReviewPromptModal').then((mod) => mod.ReviewPromptModal),
+  { ssr: false, loading: () => null }
+);
 
 export interface ReviewPromptCardPaymentContext {
   receiptAvailable?: boolean | undefined;
@@ -107,7 +113,7 @@ export function ReviewPromptCard({
       <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--brand-green-dim)] text-[var(--brand-green)] text-xs font-semibold uppercase tracking-wider">
-            <CheckCircle2 className="w-3.5 h-3.5" />
+            <AnimatedTick className="w-3.5 h-3.5" />
             REVIEW SUBMITTED
           </span>
           <div className="flex items-center gap-1 text-[var(--amber)] font-semibold text-sm">
@@ -190,9 +196,9 @@ export function ReviewPromptCard({
               onClick={handleOpenModal}
               disabled={isOffline}
               aria-label="Leave a review"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--amber)] text-[#001A41] text-sm font-bold hover:bg-[var(--amber-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--amber)] text-[var(--brand-navy)] text-sm font-bold hover:bg-[var(--amber-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
             >
-              <Star className="w-4 h-4 fill-[#001A41]" />
+              <Star className="w-4 h-4 fill-[var(--brand-navy)]" />
               <span>Leave a review</span>
             </button>
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { RefreshCw, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { RefreshCw, MessageSquare } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import type {
   PublicBrainWorkerReview,
   BrainWorkerReputationSummary,
@@ -142,7 +143,7 @@ export function PublicReviewFeed({
                     key={skill}
                     className="flex items-center gap-2.5 rounded-lg border border-[var(--lead)] bg-[var(--tag-bg)] p-3 text-xs sm:text-sm font-semibold text-[var(--text-main)]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)] shrink-0" />
+                    <AnimatedTick className="w-4 h-4 text-[var(--brand-green)] shrink-0" />
                     <span>{skill}</span>
                   </li>
                 ))}

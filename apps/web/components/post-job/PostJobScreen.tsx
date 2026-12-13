@@ -8,16 +8,15 @@ import {
   AlertCircle,
   ArrowLeft,
   Camera,
-  CheckCircle2,
   Edit3,
   Info,
   Loader2,
   Lock,
   Sparkles,
-  UserCheck,
   WifiOff,
   X,
 } from 'lucide-react';
+import { AnimatedTick, AnimatedUserCheck } from '../ui/AnimatedIcons';
 import {
   CustomerJobDraft,
   validateCustomerJobDraft,
@@ -286,7 +285,7 @@ export default function PostJobScreen() {
         <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
           <div className="rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] text-[var(--text-main)] p-6 shadow-xs sm:p-8 text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)]">
-              <CheckCircle2 className="h-10 w-10" aria-hidden="true" />
+              <AnimatedTick className="h-10 w-10" aria-hidden="true" />
             </div>
 
             <h1
@@ -319,7 +318,7 @@ export default function PostJobScreen() {
                   <span className="font-semibold text-[var(--text-main)]">Matching and responses:</span> Automated worker matching, notifications, and worker quote responses are planned backend capabilities not active in this development phase.
                 </li>
                 <li>
-                  <span className="font-semibold text-[var(--text-main)]">No payment has occurred:</span> No payment or escrow transaction has taken place. Payment processing and pricing finalization will connect during backend integration.
+                  <span className="font-semibold text-[var(--text-main)]">No payment has occurred:</span> No payment or fund transfer has taken place. Payment processing and pricing finalization will connect during backend integration.
                 </li>
                 <li>
                   <span className="font-semibold text-[var(--text-main)]">No BrainWorker dispatched yet:</span> Live scheduling, dispatch, and messaging are pending backend connectivity.
@@ -385,7 +384,7 @@ export default function PostJobScreen() {
                   <div className="sm:col-span-2 pt-2 border-t border-[var(--lead)]">
                     <dt className="text-[var(--text-muted)]">Preferred BrainWorker (Preference only)</dt>
                     <dd className="font-semibold text-[var(--text-main)] mt-0.5 flex items-center gap-1.5">
-                      <UserCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" />
+                      <AnimatedUserCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" />
                       {selectedWorker.name} ({selectedWorker.category})
                     </dd>
                   </div>
@@ -397,7 +396,7 @@ export default function PostJobScreen() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
               <Link
                 href={`/dashboard?jobCreated=${encodeURIComponent(submittedReference || 'REQ-72941')}&jobTitle=${encodeURIComponent(formData.title || 'Job Request')}`}
-                className="outlier-pill-button motion-press inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                className="outlier-pill-button motion-press inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] shadow-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
               >
                 View on Dashboard
               </Link>
@@ -458,7 +457,7 @@ export default function PostJobScreen() {
             className="mb-6 flex items-start justify-between rounded-2xl border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-4 shadow-xs sm:p-5"
           >
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--brand-green)] mt-0.5" aria-hidden="true" />
+              <AnimatedTick className="h-5 w-5 shrink-0 text-[var(--brand-green)] mt-0.5" aria-hidden="true" />
               <div>
                 <h2 className="text-sm font-bold text-[var(--text-main)]">
                   Your job request details have been restored
@@ -470,7 +469,7 @@ export default function PostJobScreen() {
             </div>
             <button
               onClick={() => setRestoredBanner(false)}
-              className="motion-press rounded-full p-1 text-[var(--text-muted)] hover:bg-emerald-500/20 hover:text-[var(--text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-green)] cursor-pointer"
+              className="motion-press rounded-full p-1 text-[var(--text-muted)] hover:bg-emerald-500/20 hover:text-[var(--text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer"
               aria-label="Dismiss restored alert"
             >
               <X className="h-4 w-4" />
@@ -514,7 +513,7 @@ export default function PostJobScreen() {
             </span>
             {selectedWorker && (
               <span className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] px-3 py-1 text-xs font-semibold text-[var(--brand-green)]">
-                <UserCheck className="h-3.5 w-3.5" />
+                <AnimatedUserCheck className="h-3.5 w-3.5" />
                 Preferred: {selectedWorker.name}
               </span>
             )}
@@ -532,36 +531,36 @@ export default function PostJobScreen() {
           <button
             type="button"
             onClick={() => scrollToField('section-requirement')}
-            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer"
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[#001A41]">1</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[var(--brand-navy)]">1</span>
             <span>Requirement</span>
           </button>
           <div className="h-0.5 w-3 bg-[var(--lead)]" />
           <button
             type="button"
             onClick={() => scrollToField('section-location')}
-            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer"
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[#001A41]">2</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[var(--brand-navy)]">2</span>
             <span>Location</span>
           </button>
           <div className="h-0.5 w-3 bg-[var(--lead)]" />
           <button
             type="button"
             onClick={() => scrollToField('section-schedule')}
-            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer"
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[#001A41]">3</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[var(--brand-navy)]">3</span>
             <span>Schedule</span>
           </button>
           <div className="h-0.5 w-3 bg-[var(--lead)]" />
           <button
             type="button"
             onClick={() => scrollToField('section-budget')}
-            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] px-3.5 py-1.5 font-semibold text-[var(--text-main)] shadow-xs hover:border-[var(--amber)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer"
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[#001A41]">4</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--amber)] text-[10px] font-bold text-[var(--brand-navy)]">4</span>
             <span>Budget & Review</span>
           </button>
         </nav>
@@ -577,7 +576,7 @@ export default function PostJobScreen() {
                 className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-6 shadow-xs"
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[#001A41]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[var(--brand-navy)]">
                     1
                   </div>
                   <h2 id="heading-requirement" className="font-display text-base font-bold text-[var(--text-main)] sm:text-lg">
@@ -592,7 +591,7 @@ export default function PostJobScreen() {
                   </legend>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <label
-                      className={`cursor-pointer rounded-xl border p-3.5 transition-all flex flex-col justify-between ${
+                      className={`cursor-pointer rounded-xl border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col justify-between ${
                         formData.jobType === 'specific_service'
                           ? 'border-[var(--amber)] bg-[var(--amber)]/10 ring-1 ring-[var(--amber)]'
                           : 'border-[var(--lead)] bg-[var(--bg)] hover:border-[var(--text-muted)]'
@@ -615,7 +614,7 @@ export default function PostJobScreen() {
                     </label>
 
                     <label
-                      className={`cursor-pointer rounded-xl border p-3.5 transition-all flex flex-col justify-between ${
+                      className={`cursor-pointer rounded-xl border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col justify-between ${
                         formData.jobType === 'broader_project'
                           ? 'border-[var(--amber)] bg-[var(--amber)]/10 ring-1 ring-[var(--amber)]'
                           : 'border-[var(--lead)] bg-[var(--bg)] hover:border-[var(--text-muted)]'
@@ -652,7 +651,7 @@ export default function PostJobScreen() {
                     id="post-job-category-select"
                     value={formData.category || ''}
                     onChange={(e) => handleFieldChange('category', e.target.value)}
-                    className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] focus:border-[var(--amber)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20"
+                    className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] focus-visible:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                   >
                     <option value="">Select a category</option>
                     <option value="not_sure">{"I'm not sure (we'll help match it)"}</option>
@@ -689,7 +688,7 @@ export default function PostJobScreen() {
                     placeholder="e.g. 5kVA Generator engine overheating or 3-Bedroom apartment rewiring"
                     aria-invalid={Boolean(errors.title)}
                     aria-describedby={errors.title ? 'post-job-title-error' : undefined}
-                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                       errors.title
                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                         : 'border-[var(--lead)] focus:border-[var(--amber)] focus:ring-[var(--amber)]/20'
@@ -720,7 +719,7 @@ export default function PostJobScreen() {
                     placeholder="Explain what needs to be fixed, installed, or completed. Mention symptoms, brand, or materials if relevant (minimum 20 characters)."
                     aria-invalid={Boolean(errors.description)}
                     aria-describedby={errors.description ? 'post-job-description-error' : undefined}
-                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                       errors.description
                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                         : 'border-[var(--lead)] focus:border-[var(--amber)] focus:ring-[var(--amber)]/20'
@@ -743,7 +742,7 @@ export default function PostJobScreen() {
                 className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-6 shadow-xs"
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[#001A41]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[var(--brand-navy)]">
                     2
                   </div>
                   <h2 id="heading-location" className="font-display text-base font-bold text-[var(--text-main)] sm:text-lg">
@@ -765,7 +764,7 @@ export default function PostJobScreen() {
                     onChange={(e) => handleFieldChange('city', e.target.value)}
                     aria-invalid={Boolean(errors.city)}
                     aria-describedby={errors.city ? 'post-job-city-error' : undefined}
-                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                       errors.city
                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                         : 'border-[var(--lead)] focus:border-[var(--amber)] focus:ring-[var(--amber)]/20'
@@ -807,7 +806,7 @@ export default function PostJobScreen() {
                     placeholder="e.g. 15 Adeola Odeku Street, Victoria Island"
                     aria-invalid={Boolean(errors.streetAddress)}
                     aria-describedby={errors.streetAddress ? 'post-job-streetAddress-error' : undefined}
-                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 ${
+                    className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                       errors.streetAddress
                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                         : 'border-[var(--lead)] focus:border-[var(--amber)] focus:ring-[var(--amber)]/20'
@@ -836,7 +835,7 @@ export default function PostJobScreen() {
                     value={formData.landmark || ''}
                     onChange={(e) => handleFieldChange('landmark', e.target.value)}
                     placeholder="e.g. Opposite Ebeano Supermarket, Near Total Filling Station, Estate Gate 2"
-                    className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--amber)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20"
+                    className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                   />
                   <FieldError id="post-job-landmark-error" message={errors.landmark} />
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
@@ -858,7 +857,7 @@ export default function PostJobScreen() {
                 className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-6 shadow-xs"
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[#001A41]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[var(--brand-navy)]">
                     3
                   </div>
                   <h2 id="heading-schedule" className="font-display text-base font-bold text-[var(--text-main)] sm:text-lg">
@@ -879,7 +878,7 @@ export default function PostJobScreen() {
                     ].map((option) => (
                       <label
                         key={option.id}
-                        className={`cursor-pointer rounded-xl border p-3 text-center transition-all flex flex-col justify-center items-center ${
+                        className={`cursor-pointer rounded-xl border p-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col justify-center items-center ${
                           formData.urgency === option.id
                             ? 'border-[var(--amber)] bg-[var(--amber)]/10 ring-1 ring-[var(--amber)]'
                             : 'border-[var(--lead)] bg-[var(--bg)] hover:border-[var(--text-muted)]'
@@ -894,7 +893,7 @@ export default function PostJobScreen() {
                           className="sr-only"
                         />
                         <span className="text-xs font-bold text-[var(--text-main)]">{option.label}</span>
-                        <span className="text-[11px] text-[var(--text-muted)] mt-0.5">{option.desc}</span>
+                        <span className="text-xs text-[var(--text-muted)] mt-0.5">{option.desc}</span>
                       </label>
                     ))}
                   </div>
@@ -918,7 +917,7 @@ export default function PostJobScreen() {
                       onChange={(e) => handleFieldChange('preferredDate', e.target.value)}
                       aria-invalid={Boolean(errors.preferredDate)}
                       aria-describedby={errors.preferredDate ? 'post-job-preferredDate-error' : undefined}
-                      className={`w-full rounded-lg border px-3.5 py-2 text-sm text-[var(--text-main)] bg-[var(--card-bg)] focus:outline-none focus:ring-2 ${
+                      className={`w-full rounded-lg border px-3.5 py-2 text-sm text-[var(--text-main)] bg-[var(--card-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                         errors.preferredDate
                           ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                           : 'border-[var(--lead)] focus:border-[var(--amber)] focus:ring-[var(--amber)]/20'
@@ -940,7 +939,7 @@ export default function PostJobScreen() {
                     id="post-job-arrivalWindow-select"
                     value={formData.arrivalWindow || 'Any time'}
                     onChange={(e) => handleFieldChange('arrivalWindow', e.target.value as ArrivalWindow)}
-                    className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] focus:border-[var(--amber)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20"
+                    className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] focus-visible:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                   >
                     {ARRIVAL_WINDOWS.map((window) => (
                       <option key={window} value={window}>
@@ -958,7 +957,7 @@ export default function PostJobScreen() {
                 className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-6 shadow-xs"
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[#001A41]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--amber)] text-xs font-bold text-[var(--brand-navy)]">
                     4
                   </div>
                   <h2 id="heading-budget" className="font-display text-base font-bold text-[var(--text-main)] sm:text-lg">
@@ -980,7 +979,7 @@ export default function PostJobScreen() {
                       value={formData.budget || ''}
                       onChange={(e) => handleFieldChange('budget', e.target.value)}
                       placeholder="e.g. ₦25,000 or ₦20,000 - ₦35,000"
-                      className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--amber)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20"
+                      className="w-full rounded-lg border border-[var(--lead)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                     />
                   </div>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
@@ -1032,7 +1031,7 @@ export default function PostJobScreen() {
                 className="rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-6 shadow-xs"
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--amber)] text-xs font-bold text-[#001A41]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--amber)] text-xs font-bold text-[var(--brand-navy)]">
                     5
                   </div>
                   <h2 id="heading-worker" className="font-display text-base font-bold text-[var(--text-main)] sm:text-lg">
@@ -1063,7 +1062,7 @@ export default function PostJobScreen() {
                           handleFieldChange('preferredWorkerId', '');
                           handleFieldChange('preferredWorkerName', '');
                         }}
-                        className="text-xs font-semibold text-[var(--danger)] hover:text-[var(--danger)] cursor-pointer"
+                        className="text-xs font-semibold text-[var(--danger)] hover:text-[var(--danger)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                       >
                         Remove preference
                       </button>
@@ -1100,7 +1099,7 @@ export default function PostJobScreen() {
                   type="submit"
                   disabled={status === 'pending'}
                   aria-busy={status === 'pending'}
-                  className="outlier-pill-button rounded-full inline-flex min-h-12 w-full items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] cursor-pointer shadow-xs"
+                  className="outlier-pill-button rounded-full inline-flex min-h-12 w-full items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] cursor-pointer shadow-xs"
                 >
                   {status === 'pending' ? (
                     <>
@@ -1137,7 +1136,7 @@ export default function PostJobScreen() {
                 <h2 className="font-display text-base font-bold text-[var(--text-main)]">
                   Request Preview
                 </h2>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--brand-green)] bg-[var(--brand-green-dim)] px-2.5 py-0.5 rounded-full border border-[var(--brand-green-border)]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand-green)] bg-[var(--brand-green-dim)] px-2.5 py-0.5 rounded-full border border-[var(--brand-green-border)]">
                   Live summary
                 </span>
               </div>
@@ -1150,7 +1149,7 @@ export default function PostJobScreen() {
                     <p className="font-bold text-[var(--text-main)] mt-0.5">
                       {formData.title || <span className="text-[var(--text-muted)] italic">No title entered</span>}
                     </p>
-                    <p className="text-[var(--text-muted)] text-[11px] mt-0.5">
+                    <p className="text-[var(--text-muted)] text-xs mt-0.5">
                       Type: {formData.jobType === 'specific_service' ? 'Specific Service' : 'Broader Project'}
                       {formData.category && formData.category !== 'not_sure' && (
                         <span> • {SERVICE_CATEGORIES.find((c) => c.id === formData.category)?.title}</span>
@@ -1161,7 +1160,7 @@ export default function PostJobScreen() {
                   <button
                     type="button"
                     onClick={() => scrollToField('post-job-title-input')}
-                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                     aria-label="Edit job details"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
@@ -1176,7 +1175,7 @@ export default function PostJobScreen() {
                     <p className="font-bold text-[var(--text-main)] mt-0.5">
                       {formData.city || 'City unselected'}
                     </p>
-                    <p className="text-[var(--text-muted)] text-[11px] mt-0.5">
+                    <p className="text-[var(--text-muted)] text-xs mt-0.5">
                       {formData.streetAddress || <span className="text-[var(--text-muted)] italic">Address pending</span>}
                       {formData.landmark ? ` (${formData.landmark})` : ''}
                     </p>
@@ -1184,7 +1183,7 @@ export default function PostJobScreen() {
                   <button
                     type="button"
                     onClick={() => scrollToField('post-job-city-select')}
-                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                     aria-label="Edit location"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
@@ -1200,14 +1199,14 @@ export default function PostJobScreen() {
                       {formData.urgency?.replace('_', ' ')}
                       {formData.preferredDate ? ` (${formData.preferredDate})` : ''}
                     </p>
-                    <p className="text-[var(--text-muted)] text-[11px] mt-0.5">
+                    <p className="text-[var(--text-muted)] text-xs mt-0.5">
                       Arrival: {formData.arrivalWindow || 'Any time'}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => scrollToField('section-schedule')}
-                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                     aria-label="Edit schedule"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
@@ -1226,7 +1225,7 @@ export default function PostJobScreen() {
                   <button
                     type="button"
                     onClick={() => scrollToField('post-job-budget-input')}
-                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                     aria-label="Edit budget"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
@@ -1242,14 +1241,14 @@ export default function PostJobScreen() {
                       <p className="font-bold text-[var(--text-main)] mt-0.5">
                         {selectedWorker.name}
                       </p>
-                      <p className="text-[var(--text-muted)] text-[11px]">
+                      <p className="text-[var(--text-muted)] text-xs">
                         Informational preference only
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => scrollToField('section-worker')}
-                      className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[var(--amber)] hover:text-[var(--amber-hover)] flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                       aria-label="Edit preferred worker"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
@@ -1271,7 +1270,7 @@ export default function PostJobScreen() {
                 ) : (
                   <div className="mb-3 rounded-2xl bg-[var(--bg)] border border-[var(--lead)] p-3 text-xs text-[var(--text-muted)]">
                     <p className="font-semibold text-[var(--text-main)]">Guest checkout</p>
-                    <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
                       Your draft is saved automatically before signing in.
                     </p>
                   </div>
@@ -1281,7 +1280,7 @@ export default function PostJobScreen() {
                   type="submit"
                   disabled={status === 'pending'}
                   aria-busy={status === 'pending'}
-                  className="outlier-pill-button rounded-full inline-flex min-h-12 w-full items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] cursor-pointer shadow-xs"
+                  className="outlier-pill-button rounded-full inline-flex min-h-12 w-full items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] cursor-pointer shadow-xs"
                 >
                   {status === 'pending' ? (
                     <>
@@ -1295,7 +1294,7 @@ export default function PostJobScreen() {
                   )}
                 </button>
 
-                <p className="mt-2 text-center text-[11px] text-[var(--text-muted)]">
+                <p className="mt-2 text-center text-xs text-[var(--text-muted)]">
                   No payment required to submit a job post.
                 </p>
               </div>

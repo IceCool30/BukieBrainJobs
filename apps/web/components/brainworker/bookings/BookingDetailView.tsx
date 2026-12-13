@@ -21,13 +21,13 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
+import { AnimatedTick } from '../../ui/AnimatedIcons';
 import {
   ArrowLeft,
   Calendar,
   Clock,
   MapPin,
   AlertTriangle,
-  CheckCircle,
   XCircle,
   MessageSquare,
   Navigation,
@@ -94,8 +94,8 @@ const CANCELLATION_OPTIONS: ReadonlyArray<{
 
 const REFUSAL_RECOVERY_MAP: Record<string, { title: string; step: string }> = {
   ESCROW_NOT_HELD: {
-    title: 'Payment Pending in Escrow',
-    step: 'Payment has not been confirmed in escrow. Do not perform work until payment is secured.',
+    title: 'Payment Pending',
+    step: 'Customer payment has not been confirmed yet. Do not perform work until payment is secured.',
   },
   LOCATION_OUT_OF_RANGE: {
     title: 'Location Out of Range',
@@ -604,7 +604,7 @@ export function BookingDetailView({
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--tag-bg)] text-[var(--text-main)] border border-[var(--lead)] shadow-sm"
             >
               {booking.jobStatus === 'CONFIRMED' && (
-                <CheckCircle className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
+                <AnimatedTick className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
               )}
               {booking.jobStatus === 'IN_PROGRESS' && (
                 <Clock className="w-3.5 h-3.5 text-[var(--amber)]" aria-hidden="true" />
@@ -636,7 +636,7 @@ export function BookingDetailView({
                 </>
               ) : booking.dispatchStatus === 'ARRIVED' ? (
                 <>
-                  <CheckCircle className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
+                  <AnimatedTick className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
                   <span>Arrived</span>
                 </>
               ) : (
@@ -782,7 +782,7 @@ export function BookingDetailView({
                   This booking is confirmed but payment is still pending. The exact address unlocks once payment is held.
                 </p>
                 <p className="text-amber-300/80">
-                  Site details are restricted to the general neighborhood until client escrow deposit is confirmed.
+                  Site details are restricted to the general neighborhood until customer payment is confirmed.
                 </p>
               </div>
             )}
@@ -815,7 +815,7 @@ export function BookingDetailView({
                   type="button"
                   disabled={isOffline || isEnRoute || isArrived || isSubmittingAction}
                   onClick={() => void handleDispatchUpdate('EN_ROUTE')}
-                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-all motion-reduce:transition-none"
+                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-colors motion-reduce:transition-none"
                 >
                   I&apos;m on my way
                 </button>
@@ -824,7 +824,7 @@ export function BookingDetailView({
                   type="button"
                   disabled={isOffline || !isEnRoute || isArrived || isSubmittingAction}
                   onClick={() => void handleDispatchUpdate('ARRIVED')}
-                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 shadow-sm transition-all motion-reduce:transition-none"
+                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 shadow-sm transition-colors motion-reduce:transition-none"
                 >
                   I&apos;ve arrived
                 </button>
@@ -855,7 +855,7 @@ export function BookingDetailView({
                     Payment for this booking is still pending, so check-in is not open yet.
                   </p>
                   <p className="text-amber-300/80">
-                    Do not start work until payment is held in escrow to guarantee disbursement.
+                    Do not start work until payment is held under BukieGuarantee to guarantee disbursement.
                   </p>
                 </div>
               )}
@@ -865,7 +865,7 @@ export function BookingDetailView({
                   type="button"
                   disabled={isOffline || !isArrived || !isEscrowHeld || isCheckedIn || isSubmittingAction}
                   onClick={() => void handleCheckIn()}
-                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-all motion-reduce:transition-none"
+                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-colors motion-reduce:transition-none"
                 >
                   {isCheckedIn ? 'Checked in' : 'Check in on site'}
                 </button>
@@ -1145,7 +1145,7 @@ export function BookingDetailView({
                 <button
                   type="submit"
                   disabled={isSubmittingAction || totalAdditionalDerived <= 0}
-                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:opacity-50 text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-all motion-reduce:transition-none"
+                  className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] disabled:opacity-50 text-[#001A41] font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] shadow-sm transition-colors motion-reduce:transition-none"
                 >
                   Submit Request
                 </button>

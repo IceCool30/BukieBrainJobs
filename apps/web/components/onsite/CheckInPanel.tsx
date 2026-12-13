@@ -59,7 +59,7 @@ export function CheckInPanel({
               : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
           }`}
         >
-          {isEscrowFunded ? 'Escrow Funded' : 'Awaiting Escrow'}
+          {isEscrowFunded ? 'Payment Secured' : 'Awaiting Payment'}
         </span>
       </div>
 
@@ -73,7 +73,7 @@ export function CheckInPanel({
           role="alert"
           className="mb-4 rounded-lg border border-amber-800 bg-amber-950/60 p-3 text-sm text-amber-300"
         >
-          Escrow must be funded before check-in. The customer has not deposited funds yet.
+          Customer payment must be completed before check-in. The customer has not deposited funds yet.
         </div>
       )}
 

@@ -43,7 +43,7 @@ describe('BW-008 Phase 3 RED: On-Site UI Component Contracts', () => {
     const button = screen.getByRole('button', { name: /check in/i });
     expect(button).toBeDisabled();
     expect(
-      screen.getByText(/escrow must be funded|unfunded/i)
+      screen.getByText(/customer payment must be completed before check-in/i)
     ).toBeInTheDocument();
   });
 

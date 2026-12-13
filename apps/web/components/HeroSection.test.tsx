@@ -54,4 +54,19 @@ describe('HeroSection desktop hero component', () => {
     expect(section).toBeInTheDocument();
     expect(section?.className).toContain('bg-[#0B0E13]');
   });
+
+  it('uses the scaled-down typography classes on the desktop hero headline and subtitle', () => {
+    render(<HeroSection />);
+
+    const heading = screen.getByRole('heading', { level: 1 });
+    expect(heading.className).toContain('text-lg');
+    expect(heading.className).toContain('sm:text-2xl');
+    expect(heading.className).toContain('lg:text-3xl');
+    expect(heading.className).not.toContain('lg:text-[2.5rem]');
+
+    const subtitle = screen.getByText(/Find a BrainWorker for the job, or offer your skills/i);
+    expect(subtitle.className).toContain('text-xs');
+    expect(subtitle.className).toContain('sm:text-sm');
+    expect(subtitle.className).not.toContain('sm:text-base');
+  });
 });

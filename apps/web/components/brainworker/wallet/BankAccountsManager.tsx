@@ -175,7 +175,7 @@ export function BankAccountsManager({
             <button
               type="button"
               onClick={() => setIsFormOpen(false)}
-              className="rounded-full border border-[var(--lead)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-all"
+              className="rounded-full border border-[var(--lead)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-colors"
             >
               Cancel
             </button>
@@ -183,7 +183,7 @@ export function BankAccountsManager({
               type="submit"
               data-testid="save-bank-account-button"
               disabled={!canSave}
-              className="outlier-pill-button rounded-full bg-[var(--amber)] px-4 py-1.5 text-xs font-bold text-[#001A41] hover:bg-[var(--amber-hover)] disabled:cursor-not-allowed disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] shadow-sm transition-all"
+              className="outlier-pill-button rounded-full bg-[var(--amber)] px-4 py-1.5 text-xs font-bold text-[#001A41] hover:bg-[var(--amber-hover)] disabled:cursor-not-allowed disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] shadow-sm transition-colors"
             >
               {isSubmitting ? 'Verifying...' : 'Save Account'}
             </button>
@@ -201,7 +201,7 @@ export function BankAccountsManager({
             <div
               key={acc.id}
               data-testid={`bank-account-item-${acc.id}`}
-              className="relative rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-4 shadow-sm transition-all hover:border-[var(--lead-light)]"
+              className="relative rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-4 shadow-sm transition-colors hover:border-[var(--lead-light)]"
             >
               <div className="flex items-start justify-between">
                 <div>

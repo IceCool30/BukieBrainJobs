@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import { AnimatedShieldCheck } from '../../components/ui/AnimatedIcons';
 
 export const metadata: Metadata = {
   title: 'Terms of Service | BukieBrainJobs',
-  description: 'Terms governing booking, service delivery, escrow payments, and marketplace conduct on BukieBrainJobs.',
+  description: 'Terms governing booking, service delivery, protected payments, and marketplace conduct on BukieBrainJobs.',
 };
 
 export default function TermsPage() {
@@ -25,14 +26,14 @@ export default function TermsPage() {
               Back to home
             </Link>
             <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">
-              <ShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
+              <AnimatedShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
               Marketplace Rules & Conditions
             </div>
             <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
               Terms of Service
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-[var(--strip-text)] sm:text-base">
-              These terms govern your use of the BukieBrainJobs platform, service bookings, escrow protection, and marketplace standards.
+              These terms govern your use of the BukieBrainJobs platform, service bookings, payment protection, and marketplace standards.
             </p>
           </div>
         </section>
@@ -48,21 +49,21 @@ export default function TermsPage() {
                 BukieBrainJobs operates an online marketplace connecting customers seeking trade and technical services with verified independent BrainWorkers in Nigeria. By accessing or using the platform, you agree to comply with these terms.
               </p>
               <p>
-                BukieBrainJobs Platform Limited provides verification, booking coordination, and escrow milestone release mechanisms, while independent BrainWorkers perform the contracted trades.
+                BukieBrainJobs Platform Limited provides verification, booking coordination, and milestone payment release mechanisms, while independent BrainWorkers perform the contracted trades.
               </p>
             </div>
 
             <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-6 sm:p-8 space-y-4 shadow-xs">
               <h2 className="text-[var(--text-main)] font-display font-bold text-lg">
-                2. Escrow Protection and Milestone Releases
+                2. Payment Protection and Milestone Releases
               </h2>
               <p>
-                To safeguard both parties, customer payments are held in secure escrow upon booking confirmation. Funds are not disbursed to a BrainWorker until:
+                To safeguard both parties, customer payments are held securely under BukieGuarantee upon booking confirmation. Funds are not disbursed to a BrainWorker until:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-[var(--text-main)]">
                 <li>The BrainWorker completes the agreed job scope at the customer premises.</li>
                 <li>The customer inspects the completed work and confirms satisfaction.</li>
-                <li>In case of a formal dispute, funds remain in escrow pending resolution under the BukieGuarantee guidelines.</li>
+                <li>In case of a formal dispute, funds remain safely on hold pending resolution under the BukieGuarantee guidelines.</li>
               </ul>
             </div>
 
@@ -74,7 +75,7 @@ export default function TermsPage() {
                 <li><strong>Accurate Descriptions:</strong> Customers must supply accurate problem descriptions, physical addresses, and access instructions.</li>
                 <li><strong>Safe Work Environment:</strong> Customers must provide safe access to the work location.</li>
                 <li><strong>Identity and Competence:</strong> BrainWorkers must maintain valid verification credentials and deliver work meeting professional trade standards.</li>
-                <li><strong>Direct Off-Platform Payments:</strong> Off-platform cash transactions void escrow protection and the BukieGuarantee.</li>
+                <li><strong>Direct Off-Platform Payments:</strong> Off-platform cash transactions void payment protection and the BukieGuarantee.</li>
               </ul>
             </div>
 

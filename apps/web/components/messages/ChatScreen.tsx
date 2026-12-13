@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ShieldCheck, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
+import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 import type {
   ChatMessageRecord,
   ClientMessageStatus,
@@ -242,12 +243,12 @@ export function ChatScreen({
       {/* BukieGuarantee Banner */}
       <div
         role="region"
-        aria-label="Escrow protection banner"
+        aria-label="Payment protection banner"
         className="bg-[var(--brand-green-dim)] border-y border-[var(--brand-green-border)] px-4 py-2.5 text-center"
       >
         <p className="text-xs text-[var(--brand-green)] font-semibold">
-          <ShieldCheck className="w-3.5 h-3.5 inline align-middle mr-1.5" />
-          BukieGuarantee: Your payment is escrow-protected until you confirm satisfaction
+          <AnimatedShieldCheck className="w-3.5 h-3.5 inline align-middle mr-1.5" />
+          BukieGuarantee: Your payment is held safely until you confirm satisfaction
         </p>
       </div>
 

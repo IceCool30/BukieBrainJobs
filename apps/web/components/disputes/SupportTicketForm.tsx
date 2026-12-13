@@ -22,7 +22,7 @@ export interface SupportTicketFormProps {
 
 const TICKET_CATEGORIES: string[] = [
   'Disputes & Mediation',
-  'Billing & Escrow',
+  'Billing & Payments',
   'On-Site Safety',
   'Scope Adjustments',
   'Account & Verification',

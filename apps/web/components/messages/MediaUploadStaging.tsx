@@ -193,7 +193,7 @@ export function MediaUploadStaging({
               className="absolute bottom-0 left-0 right-0 h-1.5 bg-[var(--tag-bg)]"
             >
               <div
-                className="h-full bg-[var(--amber)] transition-all duration-200"
+                className="h-full bg-[var(--amber)] transition-[width]"
                 style={{ width: `${progress}%` }}
               />
             </div>

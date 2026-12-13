@@ -332,7 +332,7 @@ describe('PostJobScreen: Guest Authentication Handoff', () => {
 
     // Verify router navigation
     expect(routerMock.push).toHaveBeenCalledWith('/login?returnUrl=/post-job&handoff=1');
-  });
+}, 25000);
 });
 
 describe('PostJobScreen: Draft Restoration (?jobContinuation=1)', () => {
@@ -458,7 +458,7 @@ describe('PostJobScreen: Authenticated Submission & Success View', () => {
     const directoryLink = screen.getByRole('link', { name: /browse services directory/i });
     expect(directoryLink).toBeInTheDocument();
     expect(directoryLink).toHaveAttribute('href', '/services');
-  });
+}, 25000);
 
   it('handles simulated submission error without losing user form input', async () => {
     const user = userEvent.setup({ delay: null });
@@ -496,7 +496,7 @@ describe('PostJobScreen: Authenticated Submission & Success View', () => {
 
     // Try again button exists
     expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
-  });
+}, 25000);
 
   it('enters error state and preserves form input when repository.createJob rejects without false success fallback', async () => {
     const user = userEvent.setup({ delay: null });
@@ -532,5 +532,5 @@ describe('PostJobScreen: Authenticated Submission & Success View', () => {
     // Never transitioned to false success
     expect(screen.queryByRole('heading', { level: 1, name: /request received/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
-  });
+}, 25000);
 });

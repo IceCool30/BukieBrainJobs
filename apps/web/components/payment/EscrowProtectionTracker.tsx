@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck, CheckCircle2, AlertCircle, Clock, AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertCircle, Clock, AlertTriangle, RefreshCw } from 'lucide-react';
 import type { EscrowStatus, SettlementStatus } from '../../lib/payment/types';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 
 interface EscrowProtectionTrackerProps {
   escrowStatus: EscrowStatus;
@@ -24,16 +25,16 @@ export function EscrowProtectionTracker({
     switch (escrowStatus) {
       case 'unfunded':
         return {
-          label: 'Awaiting Escrow Funding',
-          description: 'Payment is not yet funded. Fund escrow to protect your payment and authorize work.',
+          label: 'Awaiting Payment Funding',
+          description: 'Payment is not yet completed. Complete payment to protect your booking and authorize work.',
           icon: Clock,
           colorClass: 'bg-[var(--tag-bg)] text-[var(--text-muted)] border-[var(--lead)]',
         };
       case 'held_in_escrow':
         return {
-          label: 'Funds Protected in Escrow',
+          label: 'Funds Held Safely',
           description: 'Your payment is safely held under BukieGuarantee. Funds will not be released until you inspect and approve the completed work.',
-          icon: ShieldCheck,
+          icon: AnimatedShieldCheck,
           colorClass: 'bg-[var(--brand-green-dim)] text-[var(--brand-green)] border-[var(--brand-green-border)]',
         };
       case 'release_pending':
@@ -53,14 +54,14 @@ export function EscrowProtectionTracker({
       case 'released':
         return {
           label: settlementStatus === 'settled' ? 'Payment Settled & Released' : 'Funds Released to BrainWorker',
-          description: 'Escrow settlement is complete. Payout has been transferred to the verified BrainWorker.',
-          icon: CheckCircle2,
+          description: 'Payment settlement is complete. Payout has been transferred to the verified BrainWorker.',
+          icon: AnimatedTick,
           colorClass: 'bg-[var(--brand-green-dim)] text-[var(--brand-green)] border-[var(--brand-green-border)]',
         };
       case 'disputed':
         return {
-          label: 'Escrow Frozen (Dispute Open)',
-          description: 'A dispute has been submitted. Escrow funds are locked and cannot be released or withdrawn until mediation concludes.',
+          label: 'Payout Paused (Dispute Open)',
+          description: 'A dispute has been submitted. Held funds are locked and cannot be released or withdrawn until mediation concludes.',
           icon: AlertCircle,
           colorClass: 'bg-[var(--amber-dim)] text-[var(--amber)] border-[var(--amber)]/30',
         };
@@ -82,12 +83,12 @@ export function EscrowProtectionTracker({
         return {
           label: 'Refund Completed',
           description: 'Funds have been returned to your original payment account.',
-          icon: CheckCircle2,
+          icon: AnimatedTick,
           colorClass: 'bg-[var(--tag-bg)] text-[var(--text-main)] border-[var(--lead)]',
         };
       default:
         return {
-          label: 'Escrow Status Pending',
+          label: 'Payment Status Pending',
           description: 'Payment status is updating.',
           icon: Clock,
           colorClass: 'bg-[var(--tag-bg)] text-[var(--text-muted)] border-[var(--lead)]',
@@ -115,16 +116,16 @@ export function EscrowProtectionTracker({
     <div
       className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs space-y-4"
       role="region"
-      aria-label="Escrow Protection Tracker"
+      aria-label="Payment Protection Tracker"
     >
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-[var(--tag-bg)] text-[var(--text-main)]">
-            <ShieldCheck className="h-5 w-5 text-[var(--brand-green)]" aria-hidden="true" />
+            <AnimatedShieldCheck className="h-5 w-5 text-[var(--brand-green)]" aria-hidden="true" />
           </div>
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-              BukieGuarantee Escrow Protection
+              BukieGuarantee Payment Protection
             </h3>
             <div className="text-sm font-display font-bold text-[var(--text-main)]">
               Safe Payment Milestone Timeline
@@ -172,7 +173,7 @@ export function EscrowProtectionTracker({
           <li className="space-y-1">
             <div className="flex items-center gap-1.5">
               <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                isStep1Done ? 'bg-[#296A4B] text-white' : 'bg-[var(--tag-bg)] text-[var(--text-muted)]'
+                isStep1Done ? 'bg-[var(--brand-green)] text-[var(--bg)]' : 'bg-[var(--tag-bg)] text-[var(--text-muted)]'
               }`}>
                 1
               </span>
@@ -185,14 +186,14 @@ export function EscrowProtectionTracker({
             <div className="flex items-center gap-1.5">
               <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
                 isStep2Done
-                  ? 'bg-[#296A4B] text-white'
+                  ? 'bg-[var(--brand-green)] text-[var(--bg)]'
                   : isStep2Active
-                  ? 'bg-[var(--amber)] text-[#001A41] animate-pulse'
+                  ? 'bg-[var(--amber)] text-[var(--brand-navy)] animate-pulse'
                   : 'bg-[var(--tag-bg)] text-[var(--text-muted)]'
               }`}>
                 2
               </span>
-              <span className="font-semibold text-[var(--text-main)]">Escrow</span>
+              <span className="font-semibold text-[var(--text-main)]">Protected Hold</span>
             </div>
             <span className="text-[11px] text-[var(--text-muted)] block pl-6.5">
               {isStep2Done ? 'Funded' : 'Awaiting Payment'}
@@ -203,9 +204,9 @@ export function EscrowProtectionTracker({
             <div className="flex items-center gap-1.5">
               <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
                 isStep3Done
-                  ? 'bg-[#296A4B] text-white'
+                  ? 'bg-[var(--brand-green)] text-[var(--bg)]'
                   : isStep3Active
-                  ? 'bg-[var(--amber)] text-[#001A41]'
+                  ? 'bg-[var(--amber)] text-[var(--brand-navy)]'
                   : 'bg-[var(--tag-bg)] text-[var(--text-muted)]'
               }`}>
                 3
@@ -220,7 +221,7 @@ export function EscrowProtectionTracker({
           <li className="space-y-1">
             <div className="flex items-center gap-1.5">
               <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                isStep4Done ? 'bg-[#296A4B] text-white' : 'bg-[var(--tag-bg)] text-[var(--text-muted)]'
+                isStep4Done ? 'bg-[var(--brand-green)] text-[var(--bg)]' : 'bg-[var(--tag-bg)] text-[var(--text-muted)]'
               }`}>
                 4
               </span>

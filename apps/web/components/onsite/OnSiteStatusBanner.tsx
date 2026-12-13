@@ -101,7 +101,7 @@ export function OnSiteStatusBanner({
                 : 'border border-amber-800 bg-amber-950 text-amber-400'
             }`}
           >
-            {isEscrowFunded ? 'Escrow Protected' : 'Escrow Unfunded'}
+            {isEscrowFunded ? 'Payment Protected' : 'Payment Unfunded'}
           </span>
         </div>
       </div>

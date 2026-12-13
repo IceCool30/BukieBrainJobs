@@ -32,7 +32,7 @@ const DEFAULT_CONFIG: EscrowStateConfig = {
   container: 'bg-[#001A41] border-transparent text-white shadow-md',
   pill: 'bg-white/15 text-emerald-300 border border-white/20',
   pillLabel: 'Funds Secured',
-  subtitle: 'Locked safely in Milestone Escrow. Released upon job completion approval.',
+  subtitle: 'Locked safely under Payment Protection. Released upon job completion approval.',
   icon: (
     <svg className="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -98,7 +98,7 @@ export const EscrowShield: React.FC<EscrowProps> = ({
         <span className="w-3.5 h-3.5 flex items-center justify-center shrink-0">
           {config.icon}
         </span>
-        <span>₦{amount.toLocaleString()} Escrow</span>
+        <span>₦{amount.toLocaleString()} Protected</span>
       </span>
     );
   }
@@ -106,7 +106,7 @@ export const EscrowShield: React.FC<EscrowProps> = ({
   return (
     <div className={`flex flex-col items-center p-6 rounded-[32px] text-center gap-3 shadow-sm ${config.container} ${className}`}>
       <div className="flex items-center justify-between w-full mb-1">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider opacity-80 font-body">BukieGuarantee Escrow</span>
+        <span className="text-[11px] font-extrabold uppercase tracking-wider opacity-80 font-body">BukieGuarantee Protection</span>
         <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${config.pill}`}>
           {config.pillLabel}
         </span>

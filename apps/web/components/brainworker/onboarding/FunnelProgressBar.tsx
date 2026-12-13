@@ -8,7 +8,7 @@
 'use client';
 
 import React from 'react';
-import { Check } from 'lucide-react';
+import { AnimatedCheck } from '../../ui/AnimatedIcons';
 import type { OnboardingStep } from '../../../lib/brainworker/types';
 
 export interface FunnelProgressBarProps {
@@ -59,7 +59,7 @@ export function FunnelProgressBar({
       {/* Mobile progress bar track */}
       <div className="h-1.5 w-full bg-[var(--tag-bg)] rounded-full overflow-hidden sm:hidden mb-3">
         <div
-          className="h-full bg-[var(--amber)] transition-all duration-300 rounded-full"
+          className="h-full bg-[var(--amber)] transition-colors duration-300 rounded-full"
           style={{ width: `${(currentStepNumber / 4) * 100}%` }}
         />
       </div>
@@ -103,7 +103,7 @@ export function FunnelProgressBar({
                   }`}
                 >
                   {isCompleted ? (
-                    <Check className="h-4 w-4 stroke-[3]" aria-hidden="true" />
+                    <AnimatedCheck className="h-4 w-4 stroke-[3]" aria-hidden="true" />
                   ) : (
                     <span>{step.stepNumber}</span>
                   )}

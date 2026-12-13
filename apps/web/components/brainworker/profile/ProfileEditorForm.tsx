@@ -88,7 +88,7 @@ export function ProfileEditorForm({
         </div>
         <div className="h-2 w-full rounded-full bg-[var(--tag-bg)] overflow-hidden">
           <div
-            className="h-full bg-[var(--brand-green)] transition-all duration-300"
+            className="h-full bg-[var(--brand-green)] transition-colors duration-300"
             style={{ width: `${completeness.percentage}%` }}
           />
         </div>
@@ -245,7 +245,7 @@ export function ProfileEditorForm({
           type="submit"
           data-testid="profile-save-btn"
           disabled={isSaving}
-          className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-6 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-all focus:outline-none disabled:opacity-50"
+          className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-6 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-colors focus:outline-none disabled:opacity-50"
         >
           {isSaving ? 'Saving Profile...' : 'Save Profile Details'}
         </button>

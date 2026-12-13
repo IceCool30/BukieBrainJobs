@@ -3,10 +3,7 @@
 import React, { useState } from 'react';
 import { 
   Search, 
-  ShieldCheck, 
-  UserCheck, 
   Lock, 
-  CheckCircle2, 
   ArrowRight, 
   MapPin, 
   BadgeCheck,
@@ -15,9 +12,16 @@ import {
   Zap,
   CreditCard
 } from 'lucide-react';
+import {
+  AnimatedShieldCheck,
+  AnimatedTick,
+  AnimatedUserCheck,
+  useReplayOnView,
+} from './ui/AnimatedIcons';
 
 export default function HowItWorks() {
   const [activeTab, setActiveTab] = useState(0);
+  const { ref: sectionRef, viewCycle } = useReplayOnView<HTMLElement>();
 
   const tabs = [
     {
@@ -38,7 +42,10 @@ export default function HowItWorks() {
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2FE896]" />
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="bbj-beacon-ring absolute inset-0 rounded-full bg-[#2FE896]" aria-hidden="true" />
+                <span className="relative h-2.5 w-2.5 rounded-full bg-[#2FE896]" />
+              </span>
               <span className="text-xs text-slate-300 font-semibold">
                 Available in your area
               </span>
@@ -51,7 +58,7 @@ export default function HowItWorks() {
           <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-[#F7803C]" />
+                <Zap className="w-3.5 h-3.5 text-[#F7803C] bbj-icon-settle" />
                 Generator Servicing, Ikeja
               </span>
               <span className="text-[11px] text-[#2FE896] font-semibold">
@@ -89,7 +96,7 @@ export default function HowItWorks() {
       title: 'Choose your next step',
       shortTitle: 'Choose a professional',
       desc: 'Look through verified profiles, compare reviews from previous customers, and choose the right BrainWorker for your job.',
-      icon: UserCheck,
+      icon: AnimatedUserCheck,
       badge: 'Profile verification',
       highlights: [
         'National Identity Number (NIN) and Bank Verification Number (BVN) checks',
@@ -118,7 +125,7 @@ export default function HowItWorks() {
               <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/5 text-xs">
                 <span className="text-slate-300 font-medium">{item.label}</span>
                 <span className="text-[#2FE896] font-bold flex items-center gap-1 text-[11px]">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <AnimatedTick delayMs={idx * 80} className="w-3.5 h-3.5" />
                   {item.status}
                 </span>
               </div>
@@ -132,15 +139,15 @@ export default function HowItWorks() {
       num: '03',
       title: 'Get clear on the details',
       shortTitle: 'Agree and pay',
-      desc: 'Review the scope, price, and schedule before work starts. Your payment stays securely in escrow and is released only when you approve the finished job.',
-      icon: ShieldCheck,
-      badge: 'Escrow protection',
+      desc: 'Review the scope, price, and schedule before work starts. Your payment stays securely protected and is released only when you approve the finished job.',
+      icon: AnimatedShieldCheck,
+      badge: 'Payment protection',
       highlights: [
-        'Your payment is held in escrow and released only after your confirmation',
+        'Your payment is held securely and released only after your confirmation',
         'Milestone releases for jobs that involve multiple stages or materials',
         'Direct dispute support if completed work differs from what was agreed',
       ],
-      previewTitle: 'Payment escrow',
+      previewTitle: 'Payment protection',
       previewComponent: (
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
@@ -148,7 +155,7 @@ export default function HowItWorks() {
               Payment status
             </span>
             <span className="text-xs text-[#F7803C] font-semibold">
-              Held in escrow
+              Held securely
             </span>
           </div>
 
@@ -163,8 +170,8 @@ export default function HowItWorks() {
                 <p className="text-[9px] opacity-80">By customer</p>
               </div>
               <div className="p-2 rounded-lg bg-[#F7803C]/15 border border-[#F7803C]/30 text-[#F7803C]">
-                <p className="font-bold">2. In escrow</p>
-                <p className="text-[9px] opacity-80">Protected</p>
+                <p className="font-bold">2. Protected</p>
+                <p className="text-[9px] opacity-80">Held safely</p>
               </div>
               <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-400">
                 <p className="font-bold">3. Released</p>
@@ -199,14 +206,15 @@ export default function HowItWorks() {
               Arrival update
             </span>
             <span className="flex items-center gap-1.5 text-xs text-[#2FE896] font-semibold">
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-3.5 h-3.5 bbj-clock-pulse" />
               On the way
             </span>
           </div>
 
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#2FE896]/20 border border-[#2FE896] flex items-center justify-center text-[#2FE896] shrink-0 font-bold">
+              <div className="relative w-10 h-10 rounded-full bg-[#2FE896]/20 border border-[#2FE896] flex items-center justify-center text-[#2FE896] shrink-0 font-bold">
+                <span className="bbj-beacon-ring absolute inset-0 rounded-full border border-[#2FE896]/60" aria-hidden="true" />
                 <MapPin className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
@@ -227,7 +235,7 @@ export default function HowItWorks() {
   const currentStep = tabs[activeTab]!;
 
   return (
-    <section id="how-it-works" className="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 bg-[var(--bg)] transition-colors duration-200">
+    <section ref={sectionRef} id="how-it-works" className="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 bg-[var(--bg)] transition-colors duration-200">
       {/* Outlier Fluid Container Banner */}
       <div className="max-w-[1280px] mx-auto rounded-[24px] md:rounded-[48px] bg-[#13171E] border border-white/10 p-6 sm:p-10 md:p-14 shadow-2xl relative overflow-hidden">
         
@@ -259,16 +267,16 @@ export default function HowItWorks() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(idx)}
-                  className={`flex-1 py-3 px-4 rounded-xl md:rounded-full text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 ${
+                  className={`flex-1 py-3 px-4 rounded-xl md:rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-ui-out)] ${
                     isActive
-                      ? 'bg-[#F7803C] text-[#0B0E13] shadow-lg scale-[1.02]'
+                      ? 'bg-[var(--outlier-coral)] text-[var(--brand-navy)] shadow-lg scale-[1.02]'
                       : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <span className={`font-mono text-[10px] uppercase ${isActive ? 'text-[#0B0E13]' : 'text-slate-400'}`}>
+                  <span className={`font-mono text-[10px] uppercase ${isActive ? 'text-[var(--brand-navy)]' : 'text-slate-400'}`}>
                     {tab.num}
                   </span>
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'bbj-icon-settle' : ''}`} />
                   <span className="truncate">{tab.shortTitle}</span>
                 </button>
               );
@@ -293,8 +301,8 @@ export default function HowItWorks() {
 
               <div className="space-y-3 pt-2">
                 {currentStep.highlights.map((highlight, hIdx) => (
-                  <div key={hIdx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#2FE896] shrink-0 mt-0.5" />
+                  <div key={`${currentStep.id}-hl-${hIdx}-${viewCycle}`} className="flex items-start gap-3">
+                    <AnimatedTick delayMs={hIdx * 90} className="w-5 h-5 text-[#2FE896] shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-slate-300">{highlight}</span>
                   </div>
                 ))}
@@ -306,13 +314,13 @@ export default function HowItWorks() {
               <div className="rounded-[20px] md:rounded-[28px] border border-white/15 bg-[#161B24] p-6 shadow-2xl relative">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#2FE896]" />
+                    <AnimatedShieldCheck key={`${currentStep.id}-shield-${viewCycle}`} className="w-4 h-4 text-[#2FE896]" />
                     <span className="text-xs text-slate-200 font-semibold">
                       {currentStep.previewTitle}
                     </span>
                   </div>
                   <span className="text-[11px] text-slate-400">
-                    Protected by escrow
+                    BukieGuarantee protected
                   </span>
                 </div>
 
@@ -332,7 +340,7 @@ export default function HowItWorks() {
                 <div
                   key={s.num}
                   onClick={() => setActiveTab(idx)}
-                  className={`p-5 rounded-2xl border transition-all cursor-pointer ${
+                  className={`p-5 rounded-2xl border cursor-pointer transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[var(--ease-ui-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                     activeTab === idx
                       ? 'border-[#F7803C] bg-white/10 shadow-md scale-[1.02]'
                       : 'border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10'
@@ -342,11 +350,11 @@ export default function HowItWorks() {
                     <span className="font-mono font-bold text-xl text-white">
                       {s.num}
                     </span>
-                    <StepIcon className={`w-5 h-5 ${activeTab === idx ? 'text-[#F7803C]' : 'text-slate-400'}`} />
+                    <StepIcon className={`w-5 h-5 ${activeTab === idx ? 'text-[#F7803C] bbj-icon-settle' : 'text-slate-400'}`} />
                   </div>
-                  <h4 className="font-bold text-sm text-white mb-1">
+                  <h3 className="font-bold text-sm text-white mb-1">
                     {s.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-400 line-clamp-2">
                     {s.desc}
                   </p>

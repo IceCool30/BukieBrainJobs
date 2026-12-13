@@ -7,8 +7,15 @@ import {
   Layers,
   Users,
 } from 'lucide-react';
+import type { Metadata } from 'next';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+
+export const metadata: Metadata = {
+  title: 'BukieBrainJobs for enterprises',
+  description:
+    'Workforce, vendor, and management solutions for growing businesses on BukieBrainJobs.',
+};
 
 const FOCUS_POINTS = [
   {
@@ -45,16 +52,16 @@ export default function EnterprisePage() {
 
           <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between gap-4 pb-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#ABEEC8] backdrop-blur-xs">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-[0.14em] text-[var(--nav-accent)] backdrop-blur-xs">
                 <Building2 className="h-3.5 w-3.5" />
                 Enterprise
               </div>
               <Link
                 href="/services"
-                className="motion-press inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-xs font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                className="motion-press inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-xs font-bold text-white backdrop-blur-xs transition-colors duration-200 ease-[var(--ease-ui-out)] hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 Explore services
-                <ArrowRight className="h-4 w-4 text-[#ABEEC8]" />
+                <ArrowRight className="h-4 w-4 text-[var(--nav-accent)]" />
               </Link>
             </div>
 
@@ -94,7 +101,7 @@ export default function EnterprisePage() {
               key={title}
               className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-[0_12px_30px_rgba(0,26,65,0.05)] sm:p-6"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#ABEEC8]/60 bg-[#EAF7EF] text-[var(--brand-green)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--nav-accent)]/60 bg-[#EAF7EF] text-[var(--brand-green)]">
                 <Icon className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-display text-lg font-bold text-[var(--text-main)]">{title}</h3>
@@ -115,14 +122,14 @@ export default function EnterprisePage() {
           <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
             <Link
               href="/services"
-              className="outlier-pill-button motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ABEEC8] focus-visible:ring-offset-2 hover:scale-[1.02] active:scale-[0.98]"
+              className="outlier-pill-button motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:scale-[1.02] active:scale-[0.98]"
             >
               Browse services
-              <ArrowRight className="h-4 w-4 text-[#001A41]" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-[var(--brand-navy)]" aria-hidden="true" />
             </Link>
             <Link
               href="/"
-              className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-6 text-sm font-bold text-[var(--text-main)] transition-colors hover:border-[var(--rule)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#296A4B] focus-visible:ring-offset-2"
+              className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-6 text-sm font-bold text-[var(--text-main)] transition-colors hover:border-[var(--rule)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to home

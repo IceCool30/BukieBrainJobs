@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 import type { ConversationSummary } from '../../lib/messaging/types';
 
 export interface ConversationCardProps {
@@ -88,7 +88,7 @@ export function ConversationCard({
   return (
     <article
       role="article"
-      className={`group relative flex items-start gap-3.5 p-4 rounded-2xl border transition-all ${
+      className={`group relative flex items-start gap-3.5 p-4 rounded-2xl border transition-[color,background-color,border-color] ${
         isActive
           ? 'bg-[var(--card-hover)] border-[var(--amber)] shadow-xs'
           : 'bg-[var(--card-bg)] border-[var(--lead)] hover:border-[var(--amber)] hover:bg-[var(--card-hover)] shadow-xs'
@@ -117,7 +117,7 @@ export function ConversationCard({
             aria-label="Verified BrainWorker"
             title="Verified BrainWorker"
           >
-            <ShieldCheck className="w-2.5 h-2.5" />
+            <AnimatedShieldCheck className="w-2.5 h-2.5" />
           </span>
         )}
       </div>

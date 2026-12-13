@@ -125,7 +125,7 @@ export function DashboardLiveView({
         <button
           type="button"
           onClick={() => onNavigate?.('/brainworker/bookings')}
-          className="flex items-center justify-between rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-4 text-left shadow-xs transition-all hover:border-[var(--rule)] hover:bg-[var(--card-hover)]"
+          className="flex items-center justify-between rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-4 text-left shadow-xs transition-colors hover:border-[var(--rule)] hover:bg-[var(--card-hover)]"
         >
           <div>
             <h3 className="text-sm font-semibold text-[var(--text-main)]">
@@ -143,7 +143,7 @@ export function DashboardLiveView({
         <button
           type="button"
           onClick={() => onNavigate?.('/brainworker/leads')}
-          className="flex items-center justify-between rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-4 text-left shadow-xs transition-all hover:border-[var(--rule)] hover:bg-[var(--card-hover)]"
+          className="flex items-center justify-between rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-4 text-left shadow-xs transition-colors hover:border-[var(--rule)] hover:bg-[var(--card-hover)]"
         >
           <div>
             <h3 className="text-sm font-semibold text-[var(--text-main)]">

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, Lock, Eye, FileText } from 'lucide-react';
+import { ArrowLeft, Lock, Eye, FileText } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import { AnimatedShieldCheck } from '../../components/ui/AnimatedIcons';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | BukieBrainJobs',
@@ -25,7 +26,7 @@ export default function PrivacyPage() {
               Back to home
             </Link>
             <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">
-              <ShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
+              <AnimatedShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
               Data Protection & Privacy
             </div>
             <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
@@ -53,7 +54,7 @@ export default function PrivacyPage() {
                 <li>Service addresses and location landmarks necessary to dispatch local BrainWorkers.</li>
                 <li>Job problem descriptions, photos, and scheduling requirements.</li>
                 <li>For BrainWorkers: government identity documents (NIN or BVN) used strictly to verify your trade credentials and identity.</li>
-                <li>Payment transaction references for work completed and held in escrow.</li>
+                <li>Payment transaction references for work completed and held under payment protection.</li>
               </ul>
             </div>
 

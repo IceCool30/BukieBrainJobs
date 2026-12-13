@@ -4,13 +4,12 @@ import React, { useState } from 'react';
 import {
   Smartphone,
   Mail,
-  ShieldCheck,
-  CheckCircle2,
   AlertCircle,
   Loader2,
   Globe,
   Laptop,
 } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 import { ActiveSession, UpdatePasswordInput } from '../../lib/profile/types';
 
 interface SecuritySectionProps {
@@ -133,7 +132,7 @@ export function SecuritySection({
             role="status"
             className="p-3.5 rounded-xl bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)] text-xs flex items-center gap-2.5"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <AnimatedTick className="h-4 w-4 shrink-0" />
             <span>{passwordSuccess}</span>
           </div>
         )}
@@ -228,7 +227,7 @@ export function SecuritySection({
               </div>
             </div>
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--brand-green-dim)] text-[var(--brand-green)] text-[10px] font-bold border border-[var(--brand-green-border)]">
-              <ShieldCheck className="h-3 w-3" />
+              <AnimatedShieldCheck className="h-3 w-3" />
               Active
             </span>
           </div>
@@ -244,7 +243,7 @@ export function SecuritySection({
               </div>
             </div>
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--brand-green-dim)] text-[var(--brand-green)] text-[10px] font-bold border border-[var(--brand-green-border)]">
-              <ShieldCheck className="h-3 w-3" />
+              <AnimatedShieldCheck className="h-3 w-3" />
               Active
             </span>
           </div>
@@ -293,7 +292,7 @@ export function SecuritySection({
             role="status"
             className="p-3.5 rounded-xl bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)] text-xs flex items-center gap-2"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <AnimatedTick className="h-4 w-4 shrink-0" />
             <span>{sessionSuccess}</span>
           </div>
         )}

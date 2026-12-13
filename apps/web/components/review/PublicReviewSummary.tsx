@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Star, ShieldCheck } from 'lucide-react';
+import { Star } from 'lucide-react';
+import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 import type { BrainWorkerReputationSummary } from '../../lib/review/types';
 
 export interface PublicReviewSummaryProps {
@@ -56,7 +57,7 @@ export function PublicReviewSummary({ summary }: PublicReviewSummaryProps) {
           </div>
           <div className="pt-1">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)] text-[11px] font-semibold">
-              <ShieldCheck className="w-3 h-3" />
+              <AnimatedShieldCheck className="w-3 h-3" />
               <span>Verified bookings only</span>
             </span>
           </div>
@@ -81,7 +82,7 @@ export function PublicReviewSummary({ summary }: PublicReviewSummaryProps) {
                 </span>
                 <div className="flex-1 h-2 rounded-md bg-[var(--tag-bg)] border border-[var(--lead)] overflow-hidden">
                   <div
-                    className="h-full rounded-md bg-[var(--brand-green)] transition-all"
+                    className="h-full rounded-md bg-[var(--brand-green)] transition-[width]"
                     style={{ width: `${Math.min(100, Math.max(0, (value / 5) * 100))}%` }}
                   />
                 </div>
@@ -107,7 +108,7 @@ export function PublicReviewSummary({ summary }: PublicReviewSummaryProps) {
                 </span>
                 <div className="flex-1 h-2 rounded-md bg-[var(--tag-bg)] border border-[var(--lead)] overflow-hidden">
                   <div
-                    className="h-full rounded-md bg-[var(--amber)] transition-all"
+                    className="h-full rounded-md bg-[var(--amber)] transition-[width]"
                     style={{ width: `${pct}%` }}
                   />
                 </div>

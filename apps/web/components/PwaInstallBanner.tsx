@@ -93,7 +93,7 @@ export default function PwaInstallBanner() {
         <button
           type="button"
           onClick={handleInstallClick}
-          className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+          className="outlier-pill-button px-4 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex items-center gap-1.5 shadow-sm cursor-pointer"
         >
           {isIos ? <Smartphone className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
           <span>{isIos ? 'Install' : 'Get App'}</span>
@@ -101,7 +101,7 @@ export default function PwaInstallBanner() {
         <button
           type="button"
           onClick={handleDismiss}
-          className="p-1.5 text-slate-400 hover:text-white rounded-lg transition-colors"
+          className="p-1.5 text-slate-400 hover:text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
           aria-label="Dismiss app banner"
         >
           <X className="w-4 h-4" />

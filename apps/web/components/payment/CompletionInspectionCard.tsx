@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ShieldCheck, CheckCircle2, AlertCircle, RefreshCw, Star, X } from 'lucide-react';
+import { AlertCircle, RefreshCw, Star, X } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 
 interface CompletionInspectionCardProps {
   bookingId: string;
@@ -54,7 +55,7 @@ export function CompletionInspectionCard({
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="p-1 rounded bg-[#296A4B] text-white">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              <AnimatedTick className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand-green)]">
               Action Required • Inspection
@@ -64,7 +65,7 @@ export function CompletionInspectionCard({
             {workerName} Marked This Job as Complete
           </h3>
           <p className="text-xs text-[var(--text-muted)]">
-            {serviceTitle} • Funds of ₦{amountNaira.toLocaleString()} remain locked in escrow until your approval.
+            {serviceTitle} • Funds of ₦{amountNaira.toLocaleString()} remain protected until your approval.
           </p>
         </div>
       </div>
@@ -85,7 +86,7 @@ export function CompletionInspectionCard({
           disabled={isOffline}
           className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#296A4B] hover:bg-[#20543B] text-white font-semibold text-xs transition inline-flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
         >
-          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          <AnimatedShieldCheck className="h-4 w-4" aria-hidden="true" />
           <span>Inspect & Release Funds</span>
         </button>
 
@@ -102,7 +103,7 @@ export function CompletionInspectionCard({
 
       {isOffline && (
         <p className="text-[11px] text-[var(--amber)] font-medium">
-          You are offline. Releasing escrow or filing disputes requires an active connection.
+          You are offline. Releasing payment or filing disputes requires an active connection.
         </p>
       )}
 
@@ -118,7 +119,7 @@ export function CompletionInspectionCard({
             <div className="flex items-start justify-between">
               <div>
                 <h4 id="release-modal-title" className="text-base font-display font-bold text-[var(--text-main)]">
-                  Authorize Escrow Release
+                  Authorize Payment Release
                 </h4>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   Confirm payout of <span className="font-mono font-semibold">₦{amountNaira.toLocaleString()}</span> to {workerName}.
@@ -139,7 +140,7 @@ export function CompletionInspectionCard({
               <div className="rounded-xl bg-[var(--bg)] p-3.5 border border-[var(--lead)] space-y-1 text-[var(--text-muted)]">
                 <p className="font-semibold text-[var(--text-main)]">Final Settlement Notice</p>
                 <p>
-                  Releasing escrow authorizes an irrevocable payout to the BrainWorker and closes the job as completed.
+                  Releasing payment authorizes an irrevocable payout to the BrainWorker and closes the job as completed.
                 </p>
               </div>
 

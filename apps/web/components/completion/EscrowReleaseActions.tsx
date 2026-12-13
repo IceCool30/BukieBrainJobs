@@ -37,7 +37,7 @@ export function EscrowReleaseActions({
     >
       <div>
         <h3 className="text-base font-semibold text-zinc-100">
-          Customer Satisfaction and Escrow Release
+          Customer Satisfaction and Payment Release
         </h3>
         <p className="mt-1 text-sm text-zinc-400">
           Review delivered results and authorize payout to the artisan, or raise a dispute if unsatisfied.
@@ -60,7 +60,7 @@ export function EscrowReleaseActions({
           disabled={!isEligible || isSubmitting}
           className="flex min-h-[48px] items-center justify-center outlier-pill-button rounded-full bg-[var(--amber)] px-6 text-sm font-semibold text-[#001A41] shadow-lg transition hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
         >
-          {isSubmitting ? 'Releasing Escrow...' : 'Inspect & Release Escrow'}
+          {isSubmitting ? 'Releasing Payment...' : 'Inspect & Release Payment'}
         </button>
       </div>
     </div>

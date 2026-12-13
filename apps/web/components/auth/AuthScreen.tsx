@@ -8,7 +8,6 @@ import {
   AlertCircle,
   ArrowLeft,
   Briefcase,
-  CheckCircle2,
   Clock,
   HelpCircle,
   Loader2,
@@ -17,8 +16,8 @@ import {
   MapPin,
   Phone,
   RotateCcw,
-  ShieldCheck,
 } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 import {
   normalizeNigerianPhone,
   validateEmailAddress,
@@ -456,7 +455,7 @@ export default function AuthScreen({
         <div className="mx-auto max-w-md px-4 py-12 sm:px-6 sm:py-16">
           <section className="rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] p-6 text-center shadow-xs sm:p-8">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-lg bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] text-[var(--brand-green)]">
-              <CheckCircle2 className="h-8 w-8 text-[var(--brand-green)]" aria-hidden="true" />
+              <AnimatedTick className="h-8 w-8 text-[var(--brand-green)]" aria-hidden="true" />
             </div>
 
             <h1
@@ -512,7 +511,7 @@ export default function AuthScreen({
                       ? `${validatedReturnUrl}${validatedReturnUrl.includes('?') ? '&' : '?'}jobContinuation=1`
                       : validatedReturnUrl
                 }
-                className="outlier-pill-button inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer"
+                className="outlier-pill-button inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer"
               >
                 Continue immediately
               </Link>
@@ -564,7 +563,7 @@ export default function AuthScreen({
             className="mb-6 rounded-lg border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-4 shadow-xs sm:p-5"
           >
             <div className="flex items-start gap-3">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+              <AnimatedShieldCheck className="h-5 w-5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
               <div>
                 <h2 className="text-sm font-bold font-display text-[var(--text-main)]">
                   Sign in or create an account to post your job request
@@ -607,7 +606,7 @@ export default function AuthScreen({
             className="mb-6 rounded-lg border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-4 shadow-xs sm:p-5"
           >
             <div className="flex items-start gap-3">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+              <AnimatedShieldCheck className="h-5 w-5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
               <div>
                 <h2 className="text-sm font-bold font-display text-[var(--text-main)]">
                   Sign in or create an account to continue with your service request
@@ -705,7 +704,7 @@ export default function AuthScreen({
                 role="tab"
                 aria-selected={mode === 'signin'}
                 onClick={() => handleModeSwitch('signin')}
-                className={`motion-press flex-1 min-h-[44px] rounded-full text-sm font-bold transition-all cursor-pointer ${
+                className={`motion-press flex-1 min-h-[44px] rounded-full text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer ${
                   mode === 'signin'
                     ? 'bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--lead)] shadow-xs'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -718,7 +717,7 @@ export default function AuthScreen({
                 role="tab"
                 aria-selected={mode === 'register'}
                 onClick={() => handleModeSwitch('register')}
-                className={`motion-press flex-1 min-h-[44px] rounded-full text-sm font-bold transition-all cursor-pointer ${
+                className={`motion-press flex-1 min-h-[44px] rounded-full text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer ${
                   mode === 'register'
                     ? 'bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--lead)] shadow-xs'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -746,7 +745,7 @@ export default function AuthScreen({
               role="alert"
               className="mt-5 flex items-start gap-2.5 rounded-lg border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-3.5 text-xs font-semibold text-[var(--brand-green)]"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+              <AnimatedTick className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
               <div>
                 <p>{successMessage}</p>
                 <button
@@ -817,7 +816,7 @@ export default function AuthScreen({
                     setAuthMethod('phone');
                     setFieldErrors({});
                   }}
-                  className={`motion-press flex min-h-[44px] items-center justify-center gap-2 rounded-md border px-3 text-xs font-bold transition-all cursor-pointer ${
+                  className={`motion-press flex min-h-[44px] items-center justify-center gap-2 rounded-md border px-3 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer ${
                     authMethod === 'phone'
                       ? 'border-[var(--amber)] bg-[var(--amber)]/10 text-[var(--text-main)]'
                       : 'border-[var(--lead)] bg-[var(--tag-bg)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'
@@ -833,7 +832,7 @@ export default function AuthScreen({
                     setAuthMethod('email');
                     setFieldErrors({});
                   }}
-                  className={`motion-press flex min-h-[44px] items-center justify-center gap-2 rounded-md border px-3 text-xs font-bold transition-all cursor-pointer ${
+                  className={`motion-press flex min-h-[44px] items-center justify-center gap-2 rounded-md border px-3 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 cursor-pointer ${
                     authMethod === 'email'
                       ? 'border-[var(--amber)] bg-[var(--amber)]/10 text-[var(--text-main)]'
                       : 'border-[var(--lead)] bg-[var(--tag-bg)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'
@@ -882,7 +881,7 @@ export default function AuthScreen({
                       placeholder="e.g. 0801 234 5678 or +234..."
                       aria-invalid={Boolean(fieldErrors.phone)}
                       aria-describedby={fieldErrors.phone ? 'phone-error' : 'phone-hint'}
-                      className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20 ${
+                      className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                         fieldErrors.phone
                           ? 'border-red-500 focus:border-red-500'
                           : 'border-[var(--lead)] focus:border-[var(--amber)]'
@@ -902,7 +901,7 @@ export default function AuthScreen({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+                  className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span className="inline-flex items-center gap-2">
@@ -940,7 +939,7 @@ export default function AuthScreen({
                   placeholder="123456"
                   aria-invalid={Boolean(fieldErrors.otp)}
                   aria-describedby={fieldErrors.otp ? 'otp-error' : undefined}
-                  className={`mt-1.5 block w-full min-h-[52px] rounded-lg border text-center font-mono text-2xl font-bold tracking-widest bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20 ${
+                  className={`mt-1.5 block w-full min-h-[52px] rounded-lg border text-center font-mono text-2xl font-bold tracking-widest bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                     fieldErrors.otp
                       ? 'border-red-500 focus:border-red-500'
                       : 'border-[var(--lead)] focus:border-[var(--amber)]'
@@ -973,7 +972,7 @@ export default function AuthScreen({
                       setResendCooldown(45);
                     }
                   }}
-                  className={`inline-flex items-center gap-1 font-bold ${
+                  className={`inline-flex items-center gap-1 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                     resendCooldown > 0
                       ? 'text-[var(--text-muted)] cursor-not-allowed'
                       : 'text-[var(--amber)] hover:underline cursor-pointer'
@@ -987,7 +986,7 @@ export default function AuthScreen({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="outlier-pill-button mt-2 flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+                className="outlier-pill-button mt-2 flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="inline-flex items-center gap-2">
@@ -1041,7 +1040,7 @@ export default function AuthScreen({
                     placeholder="you@example.com"
                     aria-invalid={Boolean(fieldErrors.email)}
                     aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-                    className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20 ${
+                    className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                       fieldErrors.email
                         ? 'border-red-500 focus:border-red-500'
                         : 'border-[var(--lead)] focus:border-[var(--amber)]'
@@ -1090,7 +1089,7 @@ export default function AuthScreen({
                     placeholder="••••••••"
                     aria-invalid={Boolean(fieldErrors.password)}
                     aria-describedby={fieldErrors.password ? 'password-error' : undefined}
-                    className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20 ${
+                    className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                       fieldErrors.password
                         ? 'border-red-500 focus:border-red-500'
                         : 'border-[var(--lead)] focus:border-[var(--amber)]'
@@ -1107,7 +1106,7 @@ export default function AuthScreen({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+                className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="inline-flex items-center gap-2">
@@ -1148,7 +1147,7 @@ export default function AuthScreen({
                     placeholder="you@example.com"
                     aria-invalid={Boolean(fieldErrors.email)}
                     aria-describedby={fieldErrors.email ? 'forgot-email-error' : undefined}
-                    className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20 ${
+                    className={`block w-full min-h-[48px] rounded-lg border pl-10 pr-4 text-sm bg-[var(--card-bg)] text-[var(--text-main)] transition-colors placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
                       fieldErrors.email
                         ? 'border-red-500 focus:border-red-500'
                         : 'border-[var(--lead)] focus:border-[var(--amber)]'
@@ -1165,7 +1164,7 @@ export default function AuthScreen({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+                className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="inline-flex items-center gap-2">
@@ -1181,7 +1180,7 @@ export default function AuthScreen({
                 <button
                   type="button"
                   onClick={() => handleModeSwitch('signin')}
-                  className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] underline cursor-pointer"
+                  className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
                   Back to Sign In
                 </button>
@@ -1209,7 +1208,7 @@ export default function AuthScreen({
                   }}
                   placeholder="At least 8 characters"
                   aria-invalid={Boolean(fieldErrors.password)}
-                  className="mt-1.5 block w-full min-h-[48px] rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-4 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--amber)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20"
+                  className="mt-1.5 block w-full min-h-[48px] rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-4 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 />
                 {fieldErrors.password && (
                   <p role="alert" className="mt-1.5 text-xs font-semibold text-[var(--danger)]">
@@ -1235,7 +1234,7 @@ export default function AuthScreen({
                   }}
                   placeholder="Repeat new password"
                   aria-invalid={Boolean(fieldErrors.confirmPassword)}
-                  className="mt-1.5 block w-full min-h-[48px] rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-4 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--amber)] focus:outline-none focus:ring-2 focus:ring-[var(--amber)]/20"
+                  className="mt-1.5 block w-full min-h-[48px] rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-4 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 />
                 {fieldErrors.confirmPassword && (
                   <p role="alert" className="mt-1.5 text-xs font-semibold text-[var(--danger)]">
@@ -1247,7 +1246,7 @@ export default function AuthScreen({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
+                className="outlier-pill-button flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="inline-flex items-center gap-2">
@@ -1263,7 +1262,7 @@ export default function AuthScreen({
                 <button
                   type="button"
                   onClick={() => handleModeSwitch('signin')}
-                  className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] underline cursor-pointer"
+                  className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
                   Back to Sign In
                 </button>
@@ -1309,7 +1308,7 @@ function RoleSelectionSelector({
         {/* Customer Option */}
         <label
           htmlFor="role-customer"
-          className={`motion-press flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-all ${
+          className={`motion-press flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
             role === 'customer'
               ? 'border-[var(--amber)] bg-[var(--amber)]/10 ring-1 ring-[var(--amber)]'
               : 'border-[var(--lead)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)]'
@@ -1335,7 +1334,7 @@ function RoleSelectionSelector({
         {/* BrainWorker Option */}
         <label
           htmlFor="role-brainworker"
-          className={`motion-press flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-all ${
+          className={`motion-press flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
             role === 'brainworker'
               ? 'border-[var(--amber)] bg-[var(--amber)]/10 ring-1 ring-[var(--amber)]'
               : 'border-[var(--lead)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)]'

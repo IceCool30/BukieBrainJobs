@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useCallback } from "react";
-import { MapPin, X, Check } from "lucide-react";
+import { MapPin, X } from "lucide-react";
+import { AnimatedCheck } from "../ui/AnimatedIcons";
 
 export interface LocationShareModalProps {
   isOpen: boolean;
@@ -119,9 +120,9 @@ export function LocationShareModal({
             type="button"
             onClick={handleConfirm}
             aria-label="Confirm"
-            className="flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-[#001A41] bg-[var(--amber)] hover:bg-[var(--amber-hover)] rounded-lg transition-colors shadow-xs cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-[var(--brand-navy)] bg-[var(--amber)] hover:bg-[var(--amber-hover)] rounded-lg transition-colors shadow-xs cursor-pointer"
           >
-            <Check className="w-4 h-4" />
+            <AnimatedCheck className="w-4 h-4" />
             <span>Confirm Location</span>
           </button>
         </div>

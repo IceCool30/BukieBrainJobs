@@ -22,7 +22,7 @@ export function WalletSummaryCards({
         {/* Available Balance */}
         <div
           data-testid="card-available-balance"
-          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-all hover:border-[var(--rule)]"
+          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors hover:border-[var(--rule)]"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
@@ -41,11 +41,11 @@ export function WalletSummaryCards({
         {/* Pending Escrow */}
         <div
           data-testid="card-pending-escrow"
-          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-all hover:border-[var(--rule)]"
+          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors hover:border-[var(--rule)]"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-              Pending Escrow
+              Pending Clearance
             </span>
             <span className="inline-flex h-2 w-2 rounded-full bg-[var(--amber)]" />
           </div>
@@ -53,14 +53,14 @@ export function WalletSummaryCards({
             ₦{summary.pendingEscrowNaira.toLocaleString('en-US')}
           </div>
           <p className="mt-1 text-xs text-[var(--text-muted)]">
-            Held in escrow for ongoing bookings
+            Held safely for ongoing bookings
           </p>
         </div>
 
         {/* Lifetime Earnings */}
         <div
           data-testid="card-lifetime-earnings"
-          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-all hover:border-[var(--rule)]"
+          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors hover:border-[var(--rule)]"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
@@ -79,7 +79,7 @@ export function WalletSummaryCards({
         {/* Total Withdrawn */}
         <div
           data-testid="card-total-withdrawn"
-          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-all hover:border-[var(--rule)]"
+          className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors hover:border-[var(--rule)]"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
@@ -125,7 +125,7 @@ export function WalletSummaryCards({
             type="button"
             data-testid="summary-add-bank-account-button"
             onClick={onAddBankAccountClick}
-            className="inline-flex items-center justify-center rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-4 py-2 text-xs font-semibold text-[var(--text-main)] transition-all hover:bg-[var(--card-hover)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--rule)]"
+            className="inline-flex items-center justify-center rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] px-4 py-2 text-xs font-semibold text-[var(--text-main)] transition-colors hover:bg-[var(--card-hover)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--rule)]"
           >
             Add Bank Account
           </button>
@@ -134,7 +134,7 @@ export function WalletSummaryCards({
             data-testid="request-payout-button"
             disabled={!canRequestPayout}
             onClick={onRequestPayoutClick}
-            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2 text-xs font-bold text-[#001A41] transition-all hover:bg-[var(--amber-hover)] disabled:cursor-not-allowed disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber-dim)]"
+            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2 text-xs font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] disabled:cursor-not-allowed disabled:bg-[var(--tag-bg)] disabled:text-[var(--text-muted)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--amber-dim)]"
           >
             Request Payout
           </button>

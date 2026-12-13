@@ -174,7 +174,7 @@ describe('BW-009 Post-Job Completion & Escrow Release Route Contracts (ROUTE-001
         screen.getByTestId('auto-release-countdown-card')
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: /inspect & release escrow/i })
+        screen.getByRole('button', { name: /inspect & release payment/i })
       ).toBeInTheDocument();
     });
   });
@@ -196,12 +196,12 @@ describe('BW-009 Post-Job Completion & Escrow Release Route Contracts (ROUTE-001
         screen.getByTestId('auto-release-countdown-card')
       ).toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: /inspect & release escrow/i })
+        screen.queryByRole('button', { name: /inspect & release payment/i })
       ).not.toBeInTheDocument();
     });
   });
 
-  it('ROUTE-007: customer clicking "Inspect & Release Escrow" triggers confirmation and transitions display to completed state', async () => {
+  it('ROUTE-007: customer clicking "Inspect & Release Payment" triggers confirmation and transitions display to completed state', async () => {
     vi.spyOn(authStorage, 'getMockAuthenticatedUser').mockReturnValue(
       mockCustomer
     );
@@ -211,12 +211,12 @@ describe('BW-009 Post-Job Completion & Escrow Release Route Contracts (ROUTE-001
     render(<CompletionPage params={defaultParams} />);
 
     const releaseButton = await screen.findByRole('button', {
-      name: /inspect & release escrow/i,
+      name: /inspect & release payment/i,
     });
     fireEvent.click(releaseButton);
 
     await waitFor(() => {
-      expect(screen.getByText(/completed|escrow released/i)).toBeInTheDocument();
+      expect(screen.getByText(/completed|payment released/i)).toBeInTheDocument();
     });
   });
 
@@ -371,7 +371,7 @@ describe('BW-009 Post-Job Completion & Escrow Release Route Contracts (ROUTE-001
     });
 
     const releaseButton = screen.getByRole('button', {
-      name: /inspect & release escrow/i,
+      name: /inspect & release payment/i,
     });
     expect(releaseButton).toBeDisabled();
 

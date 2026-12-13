@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { X, Printer, Download, ShieldCheck, CheckCircle2, Clock } from 'lucide-react';
+import { X, Printer, Download, Clock } from 'lucide-react';
 import type { PaymentReceipt } from '../../lib/payment/types';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 
 interface ReceiptModalProps {
   isOpen: boolean;
@@ -35,7 +36,7 @@ export function ReceiptModal({ isOpen, onClose, receipt }: ReceiptModalProps) {
         return {
           label: 'Payment Settled & Released',
           color: 'bg-[var(--brand-green-dim)] text-[var(--brand-green)] border-[var(--brand-green-border)]',
-          icon: CheckCircle2,
+          icon: AnimatedTick,
           date: receipt.settlementDate ? `Released on ${new Date(receipt.settlementDate).toLocaleDateString()}` : undefined,
         };
       case 'release_pending':
@@ -48,9 +49,9 @@ export function ReceiptModal({ isOpen, onClose, receipt }: ReceiptModalProps) {
       case 'funded':
       default:
         return {
-          label: 'Funds Secured in Escrow',
+          label: 'Funds Held Safely',
           color: 'bg-[var(--tag-bg)] text-[var(--amber)] border-[var(--lead)]',
-          icon: ShieldCheck,
+          icon: AnimatedShieldCheck,
           date: 'Held safely under BukieGuarantee until completion approval',
         };
     }
@@ -64,7 +65,7 @@ export function ReceiptModal({ isOpen, onClose, receipt }: ReceiptModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg)] p-4 sm:p-6 overflow-y-auto backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Payment & Escrow Receipt"
+      aria-label="Payment & Protection Receipt"
     >
       <div className="relative w-full max-w-xl rounded-2xl bg-[var(--card-bg)] p-6 sm:p-8 shadow-2xl border border-[var(--lead)] overflow-hidden my-8">
         {/* Actions bar (Hidden when printing) */}
@@ -108,7 +109,7 @@ export function ReceiptModal({ isOpen, onClose, receipt }: ReceiptModalProps) {
                   BukieBrain<span className="text-[var(--brand-green)]">Jobs</span>
                 </span>
                 <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--tag-bg)] text-[var(--text-muted)] border border-[var(--lead)]">
-                  Escrow Receipt
+                  Payment Receipt
                 </span>
               </div>
               <p className="text-xs text-[var(--text-muted)] mt-1">BukieBrainJobs Technologies Limited • Lagos, Nigeria</p>
@@ -182,7 +183,7 @@ export function ReceiptModal({ isOpen, onClose, receipt }: ReceiptModalProps) {
                 <span className="font-mono font-semibold">₦{receipt.pricing.platformServiceFeeNaira.toLocaleString()}</span>
               </div>
               <div className="p-3 flex justify-between">
-                <span>BukieGuarantee Escrow Protection Fee</span>
+                <span>BukieGuarantee Protection Fee</span>
                 <span className="font-mono font-semibold">₦{receipt.pricing.escrowProtectionFeeNaira.toLocaleString()}</span>
               </div>
               <div className="p-3 flex justify-between">

@@ -5,11 +5,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { BankAccountsManager } from './BankAccountsManager';
-import { PayoutRequestModal } from './PayoutRequestModal';
 import { WalletLedgerTable } from './WalletLedgerTable';
 import { WalletSummaryCards } from './WalletSummaryCards';
 import type { WalletManagementWorkspaceProps } from './types';
+
+const PayoutRequestModal = dynamic(
+  () => import('./PayoutRequestModal').then((mod) => mod.PayoutRequestModal),
+  { ssr: false, loading: () => null }
+);
 
 export function WalletManagementWorkspace({
   summary,
@@ -44,7 +49,7 @@ export function WalletManagementWorkspace({
           Earnings & Wallet
         </h1>
         <p className="mt-1 text-xs text-[var(--text-muted)] sm:text-sm">
-          Track escrow payments, manage verified Nigerian payout accounts, and execute withdrawals with zero transfer fees.
+          Track protected job payments, manage verified Nigerian payout accounts, and execute withdrawals with zero transfer fees.
         </p>
       </div>
 

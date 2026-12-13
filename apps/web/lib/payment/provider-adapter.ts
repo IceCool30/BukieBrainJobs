@@ -28,9 +28,9 @@ export class SandboxPaymentProviderAdapter implements IPaymentProviderAdapter {
     expiry?: string | undefined
   ): Promise<VirtualAccountDetails> {
     return {
-      bankName: 'Wema Bank (BukiePay Escrow)',
+      bankName: 'Wema Bank (BukiePay Protection)',
       accountNumber: `012${Math.floor(1000000 + Math.random() * 9000000)}`,
-      accountName: `BukieBrainJobs Escrow (${bookingId})`,
+      accountName: `BukieBrainJobs Payment Protection (${bookingId})`,
       expiresAt: expiry,
       reconciliationNotes: 'Transfer exact amount. Verification reconciles automatically upon settlement.',
     };

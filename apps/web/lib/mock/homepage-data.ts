@@ -69,7 +69,7 @@ export interface FAQItem {
   id: string;
   question: string;
   answer: string;
-  category: 'General' | 'Payments & Escrow' | 'Verification & Trust';
+  category: 'General' | 'Payments & Protection' | 'Verification & Trust';
 }
 
 export const NIGERIAN_LOCATIONS: NigerianLocation[] = [
@@ -301,7 +301,7 @@ export const MOCK_TESTIMONIALS: CustomerTestimonial[] = [
     location: 'Victoria Island, Lagos',
     service: 'AC Repair & Inverter Solar Setup',
     rating: 5,
-    quote: "We had been let down before. This time, the BrainWorker arrived at 10am, showed their ID before touching anything, and I could see my payment sitting in escrow. When the AC finally blew cold air, I approved it myself.",
+    quote: "We had been let down before. This time, the BrainWorker arrived at 10am, showed their ID before touching anything, and I could see my payment safely held until completion. When the AC finally blew cold air, I approved it myself.",
     verifiedBooking: true,
   },
   {
@@ -331,7 +331,7 @@ export const MOCK_TESTIMONIALS: CustomerTestimonial[] = [
     location: 'Lekki Phase 1, Lagos',
     service: 'Generator Servicing & Repair',
     rating: 5,
-    quote: "Emeka serviced our Mikano generator in the morning and explained every step as he worked. My payment stayed in escrow until I tested the changeover myself. That is the first time a generator man has ever shown up and stayed.",
+    quote: "Emeka serviced our Mikano generator in the morning and explained every step as he worked. My payment stayed protected until I tested the changeover myself. That is the first time a generator man has ever shown up and stayed.",
     verifiedBooking: true,
   },
   {
@@ -361,7 +361,7 @@ export const MOCK_FAQS: FAQItem[] = [
     id: 'faq-1',
     question: 'What should I check before I book?',
     answer: 'Take a moment to check the service, the work you need done, the starting price, location, and timing.',
-    category: 'Payments & Escrow',
+    category: 'Payments & Protection',
   },
   {
     id: 'faq-2',

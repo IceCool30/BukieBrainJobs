@@ -264,22 +264,43 @@ describe('BW-004 Phase 8: BrainWorker Bookings Route Integration & Security Cont
   // ===========================================================================
   // INT-009: Physical Testing Boundary & Component Integration
   // ===========================================================================
-  it('INT-009: production route source files preserve physical testing boundary and integrate production components', () => {
+  it('INT-009: production route files preserve physical testing boundary and integrate production BookingsListView and BookingDetailView', () => {
     const bookingsPagePath = path.join(__dirname, 'bookings', 'page.tsx');
+    const bookingsScreenPath = path.join(__dirname, 'bookings', 'BookingsScreen.tsx');
     const detailPagePath = path.join(__dirname, 'bookings', '[bookingId]', 'page.tsx');
+    const detailScreenPath = path.join(
+      __dirname,
+      'bookings',
+      '[bookingId]',
+      'BookingDetailScreen.tsx'
+    );
 
-    const listSource = fs.readFileSync(bookingsPagePath, 'utf8');
-    const detailSource = fs.readFileSync(detailPagePath, 'utf8');
+    const listPageSource = fs.readFileSync(bookingsPagePath, 'utf8');
+    const bookingsScreenSource = fs.readFileSync(bookingsScreenPath, 'utf8');
+    const detailPageSource = fs.readFileSync(detailPagePath, 'utf8');
+    const detailScreenSource = fs.readFileSync(detailScreenPath, 'utf8');
 
-    // Physical testing boundary
-    expect(listSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
-    expect(listSource).not.toMatch(/test fixtures/i);
-    expect(detailSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
-    expect(detailSource).not.toMatch(/test fixtures/i);
+    // page.tsx delegates to the production screen components.
+    expect(listPageSource).toMatch(/import BookingsScreen from '\.\/BookingsScreen'/);
+    expect(listPageSource).toMatch(/<BookingsScreen \/>/);
+    expect(detailPageSource).toMatch(/import BookingDetailScreen from '\.\/BookingDetailScreen'/);
+    expect(detailPageSource).toMatch(/<BookingDetailScreen /);
 
-    // Component integration
-    expect(listSource).toMatch(/BookingsListView/);
-    expect(detailSource).toMatch(/BookingDetailView/);
+    // The screen files integrate the production views.
+    expect(bookingsScreenSource).toMatch(/import \{ BookingsListView \}/);
+    expect(bookingsScreenSource).toMatch(/<BookingsListView\b/);
+    expect(detailScreenSource).toMatch(/import \{ BookingDetailView \}/);
+    expect(detailScreenSource).toMatch(/<BookingDetailView\b/);
+
+    // Physical testing boundary across all four production files.
+    expect(listPageSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
+    expect(listPageSource).not.toMatch(/test fixtures/i);
+    expect(bookingsScreenSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
+    expect(bookingsScreenSource).not.toMatch(/test fixtures/i);
+    expect(detailPageSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
+    expect(detailPageSource).not.toMatch(/test fixtures/i);
+    expect(detailScreenSource).not.toMatch(/from ['"][^'"]*testing[^'"]*['"]/);
+    expect(detailScreenSource).not.toMatch(/test fixtures/i);
   });
 
   // ===========================================================================

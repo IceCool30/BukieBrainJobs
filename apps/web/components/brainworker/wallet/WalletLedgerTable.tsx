@@ -36,7 +36,7 @@ export function WalletLedgerTable({
             Earnings & Payout Ledger
           </h2>
           <p className="text-xs text-[var(--text-muted)]">
-            Audit history of cleared escrow job earnings and bank payout withdrawals
+            Audit history of cleared job payments and bank payout withdrawals
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export function WalletLedgerTable({
             type="button"
             data-testid="filter-all-button"
             onClick={() => setFilter('all')}
-            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
               filter === 'all'
                 ? 'bg-[var(--text-main)] text-[var(--bg)] shadow-sm'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -58,19 +58,19 @@ export function WalletLedgerTable({
             type="button"
             data-testid="filter-credits-button"
             onClick={() => setFilter('credits')}
-            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
               filter === 'credits'
                 ? 'bg-[var(--text-main)] text-[var(--bg)] shadow-sm'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
             }`}
           >
-            Escrow Credits
+            Job Credits
           </button>
           <button
             type="button"
             data-testid="filter-withdrawals-button"
             onClick={() => setFilter('withdrawals')}
-            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
               filter === 'withdrawals'
                 ? 'bg-[var(--text-main)] text-[var(--bg)] shadow-sm'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -119,7 +119,7 @@ export function WalletLedgerTable({
                     <td className="px-4 py-3 whitespace-nowrap">
                       {isCredit && (
                         <span className="inline-flex items-center rounded-full bg-[var(--brand-green-dim)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--brand-green)] border border-[var(--brand-green-border)]">
-                          Escrow Credit / Job Payment
+                          Job Payment Credit
                         </span>
                       )}
                       {isWithdrawal && (

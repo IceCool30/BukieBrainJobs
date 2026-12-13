@@ -3,8 +3,9 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, MapPin, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, MapPin, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getPublicBrainWorkers, PublicBrainWorker } from '../lib/mock/homepage-data';
+import { AnimatedBadgeCheck } from './ui/AnimatedIcons';
 
 interface FeaturedBrainWorkersProps {
   profileCity?: string;
@@ -20,7 +21,7 @@ function WorkerCard({ worker, profileCity }: { worker: PublicBrainWorker; profil
   return (
     <Link
       href={href}
-      className="group flex flex-col justify-between overflow-hidden rounded-[20px] md:rounded-[24px] border border-[var(--lead)] bg-[var(--card-bg)] text-[var(--text-main)] hover:bg-[var(--card-hover)] hover:border-[#F7803C]/50 text-left transition-all duration-200 hover:shadow-xl hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 shrink-0 w-[260px] sm:w-auto snap-start"
+      className="group flex flex-col justify-between overflow-hidden rounded-[20px] md:rounded-[24px] border border-[var(--lead)] bg-[var(--card-bg)] text-[var(--text-main)] hover:bg-[var(--card-hover)] hover:border-[var(--outlier-coral)]/50 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-ui-out)] hover:shadow-xl hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 shrink-0 w-[260px] sm:w-auto snap-start"
       aria-label={`View ${worker.name}'s profile`}
     >
       <div>
@@ -35,22 +36,22 @@ function WorkerCard({ worker, profileCity }: { worker: PublicBrainWorker; profil
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           
           {/* Outlier Verified Pill Badge */}
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#2FE896]/30 bg-black/60 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#2FE896] shadow-xs">
-            <BadgeCheck className="h-3.5 w-3.5 text-[#2FE896]" aria-hidden="true" />
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--brand-green)]/30 bg-black/60 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--brand-green)] shadow-xs">
+            <AnimatedBadgeCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" aria-hidden="true" />
             Verified Pro
           </span>
 
-          <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#F7803C] text-[#0B0E13] opacity-0 group-hover:opacity-100 shadow-md transition-all duration-200 group-hover:translate-x-0 translate-x-1" aria-hidden="true">
+          <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--outlier-coral)] text-[#0B0E13] opacity-0 group-hover:opacity-100 shadow-md transition-[transform,opacity] duration-200 ease-[var(--ease-ui-out)] group-hover:translate-x-0 translate-x-1" aria-hidden="true">
             <ArrowRight className="h-4 w-4" />
           </span>
         </div>
 
         <div className="p-4 sm:p-5 space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold leading-snug text-[var(--text-main)] transition-colors group-hover:text-[#F7803C] truncate">
+            <h3 className="text-base font-bold leading-snug text-[var(--text-main)] transition-colors group-hover:text-[var(--outlier-coral)] truncate">
               {worker.name}
             </h3>
-            <span className="flex items-center gap-1 font-mono text-xs font-bold text-[#F7803C]">
+            <span className="flex items-center gap-1 font-mono text-xs font-bold text-[var(--outlier-coral)]">
               <Star className="w-3 h-3 fill-current" />
               5.0
             </span>
@@ -69,7 +70,7 @@ function WorkerCard({ worker, profileCity }: { worker: PublicBrainWorker; profil
 
       <div className="flex items-center justify-between border-t border-[var(--lead)] px-4 py-3 text-xs bg-[var(--tag-bg)]/40">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2FE896] animate-pulse" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-green)] animate-pulse" aria-hidden="true" />
           Available today
         </span>
         <span className="shrink-0 font-mono text-xs font-extrabold text-[var(--text-main)]">
@@ -97,15 +98,9 @@ export default function FeaturedBrainWorkers({ profileCity }: FeaturedBrainWorke
         
         {/* Header with Navigation Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-
-            <h2 className="font-display tracking-tight text-2xl sm:text-4xl font-extrabold text-[var(--text-main)]">
-              Meet the featured BrainWorkers
-            </h2>
-            <p className="text-sm text-[var(--text-muted)] max-w-xl">
-              Strictly vetted through NIN/BVN biometric screening and practical workshop trade tests.
-            </p>
-          </div>
+          <h2 className="font-display tracking-tight text-2xl sm:text-4xl font-extrabold text-[var(--text-main)]">
+            Featured BrainWorkers
+          </h2>
 
           {/* Carousel Arrows on Mobile/Desktop */}
           <div className="flex items-center gap-2">

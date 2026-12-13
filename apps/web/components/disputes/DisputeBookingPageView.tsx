@@ -257,7 +257,7 @@ export function DisputeBookingPageView({
       const errorMsg =
         err instanceof Error ? err.message : 'Local completion record could not be updated';
       setCompletionSyncError(
-        `Dispute was recorded, but local booking status could not be updated: ${errorMsg}. This preview does not change real escrow or payment status.`
+        `Dispute was recorded, but local booking status could not be updated: ${errorMsg}. This preview does not change real payment release or payment status.`
       );
     }
   };
@@ -290,7 +290,7 @@ export function DisputeBookingPageView({
       const errorMsg =
         err instanceof Error ? err.message : 'Local completion record update failed.';
       setCompletionSyncError(
-        `Local booking status update retry failed: ${errorMsg}. This preview does not change real escrow or payment status.`
+        `Local booking status update retry failed: ${errorMsg}. This preview does not change real payment release or payment status.`
       );
     } finally {
       if (activeBookingIdRef.current === targetBookingId) {
@@ -468,8 +468,8 @@ export function DisputeBookingPageView({
 
         <p className="text-xs leading-relaxed text-[var(--text-muted)]">
           {isSyncUnconfirmed
-            ? 'This is a local preview workspace and does not manage real escrow, funds, payment or release timers. Local booking record synchronization is unconfirmed.'
-            : 'This is a local preview workspace and does not manage real escrow, funds, payment or release timers. In this local preview, simulated auto-release timer is paused and does not hold or move real funds.'}
+            ? 'This is a local preview workspace and does not manage real held funds, payment, or release timers. Local booking record synchronization is unconfirmed.'
+            : 'This is a local preview workspace and does not manage real held funds, payment, or release timers. In this local preview, simulated auto-release timer is paused and does not hold or move real funds.'}
         </p>
 
         {isSyncUnconfirmed && (
@@ -481,7 +481,7 @@ export function DisputeBookingPageView({
               <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--danger)]" aria-hidden="true" />
               <span>
                 {completionSyncError ||
-                  'Dispute was recorded, but local booking status is not updated in completion records. This preview does not change real escrow or payment status.'}
+                  'Dispute was recorded, but local booking status is not updated in completion records. This preview does not change real payment release or payment status.'}
               </span>
             </div>
             <button
@@ -539,7 +539,7 @@ export function DisputeBookingPageView({
               File a Booking Dispute
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
-              This local prototype allows recording a simulated dispute on this booking for interface review. Real escrow and payments are not affected.
+              This local prototype allows recording a simulated dispute on this booking for interface review. Real protected funds and payments are not affected.
             </p>
           </div>
           <button

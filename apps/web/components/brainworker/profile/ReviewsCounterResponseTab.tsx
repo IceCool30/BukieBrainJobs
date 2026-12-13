@@ -154,7 +154,7 @@ export function ReviewsCounterResponseTab({
                         type="button"
                         data-testid={`open-counter-response-btn-${review.id}`}
                         onClick={() => handleOpenForm(review.id)}
-                        className="rounded-full bg-[var(--card-bg)] border border-[var(--lead)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-green)] hover:bg-[var(--card-hover)] shadow-sm transition-all"
+                        className="rounded-full bg-[var(--card-bg)] border border-[var(--lead)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-green)] hover:bg-[var(--card-hover)] shadow-sm transition-colors"
                       >
                         Respond to Client
                       </button>
@@ -191,14 +191,14 @@ export function ReviewsCounterResponseTab({
                           <button
                             type="button"
                             onClick={handleCancelForm}
-                            className="rounded-lg border border-[var(--lead)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-all"
+                            className="rounded-lg border border-[var(--lead)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--card-hover)] transition-colors"
                           >
                             Cancel
                           </button>
                           <button
                             type="submit"
                             data-testid="submit-counter-response-btn"
-                            className="outlier-pill-button rounded-full bg-[var(--amber)] px-4 py-1.5 text-xs font-bold text-[#001A41] hover:bg-[var(--amber-hover)] shadow-sm transition-all"
+                            className="outlier-pill-button rounded-full bg-[var(--amber)] px-4 py-1.5 text-xs font-bold text-[#001A41] hover:bg-[var(--amber-hover)] shadow-sm transition-colors"
                           >
                             Submit Response
                           </button>

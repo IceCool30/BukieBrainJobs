@@ -2,14 +2,13 @@
 
 import React from 'react';
 import {
-  ShieldCheck,
   Star,
   MapPin,
   Briefcase,
   Calendar,
   DollarSign,
-  CheckCircle2,
 } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../ui/AnimatedIcons';
 import type { MatchCandidate, MatchExplanationTag } from '@bukiebrainjobs/types';
 import { getExplanationLabel } from '../../lib/matching/explanations';
 
@@ -18,7 +17,7 @@ import { getExplanationLabel } from '../../lib/matching/explanations';
 function ExplanationChip({ tag }: { tag: MatchExplanationTag }) {
   return (
     <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--brand-green-dim)] border border-[var(--brand-green)] text-[var(--brand-green)] text-xs font-mono font-medium leading-snug">
-      <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+      <AnimatedTick className="h-3 w-3 shrink-0" aria-hidden="true" />
       {getExplanationLabel(tag)}
     </span>
   );
@@ -138,7 +137,7 @@ export function MatchCard({
                   className="inline-flex items-center gap-0.5 text-[var(--brand-green)] bg-[var(--brand-green-dim)] border border-[var(--brand-green)] rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
                   aria-label="Identity verified"
                 >
-                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                  <AnimatedShieldCheck className="h-3 w-3" aria-hidden="true" />
                   Verified
                 </span>
               )}

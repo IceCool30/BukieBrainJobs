@@ -8,18 +8,20 @@ import {
   ArrowLeft,
   Building2,
   Calendar,
-  CheckCircle2,
   Clock,
   CreditCard,
   FileText,
   HelpCircle,
   Info,
   MapPin,
-  ShieldCheck,
   Smartphone,
-  UserCheck,
   WifiOff,
 } from 'lucide-react';
+import {
+  AnimatedShieldCheck,
+  AnimatedTick,
+  AnimatedUserCheck,
+} from './ui/AnimatedIcons';
 import {
   getPrototypeSubmissionOutcome,
   validateBookingDraft,
@@ -340,7 +342,7 @@ export default function BookingScreen() {
             <div className="mt-6">
               <Link
                 href="/services"
-                className="outlier-pill-button rounded-full inline-flex min-h-12 items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+                className="outlier-pill-button rounded-full inline-flex min-h-12 items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 Browse services
               </Link>
@@ -371,7 +373,7 @@ export default function BookingScreen() {
             <div className="mt-6">
               <Link
                 href="/services"
-                className="outlier-pill-button rounded-full inline-flex min-h-12 items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+                className="outlier-pill-button rounded-full inline-flex min-h-12 items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 Browse services
               </Link>
@@ -393,7 +395,7 @@ export default function BookingScreen() {
           <section className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-6 shadow-xs sm:p-8">
             <div className="text-center">
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] text-[var(--brand-green)]">
-                <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+                <AnimatedTick className="h-8 w-8" aria-hidden="true" />
               </span>
               <h1
                 ref={confirmationRef}
@@ -501,7 +503,7 @@ export default function BookingScreen() {
                     ? `/dashboard?jobCreated=${encodeURIComponent(submittedReference)}&jobTitle=${encodeURIComponent(service.title)}`
                     : '/dashboard'
                 }
-                className="outlier-pill-button rounded-full inline-flex min-h-12 items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+                className="outlier-pill-button rounded-full inline-flex min-h-12 items-center justify-center bg-[var(--amber)] px-6 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 View on Dashboard
               </Link>
@@ -551,7 +553,7 @@ export default function BookingScreen() {
             role="status"
             className="mt-6 flex items-start gap-3 rounded-2xl border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-4 text-sm leading-5 text-[var(--text-main)] shadow-xs"
           >
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+            <AnimatedTick className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
             <div>
               <p className="font-bold text-[var(--text-main)]">Your booking details have been restored</p>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -626,7 +628,7 @@ export default function BookingScreen() {
 
                 {context.worker && (
                   <div className="mt-4 flex items-center gap-2 rounded-xl border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-3 text-xs text-[var(--text-main)]">
-                    <UserCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+                    <AnimatedUserCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
                     <div>
                       <span className="font-bold">Preferred BrainWorker: </span>
                       {context.worker}
@@ -638,7 +640,7 @@ export default function BookingScreen() {
                 )}
 
                 <p className="mt-4 flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+                  <AnimatedShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
                   Starting price only. Final pricing is confirmed with your BrainWorker before work begins.
                 </p>
               </section>
@@ -751,7 +753,7 @@ export default function BookingScreen() {
                           aria-pressed={active}
                           className={`motion-press min-h-12 rounded-md border px-3 text-center text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
                             active
-                              ? 'border-[var(--amber)] bg-[var(--amber)] text-[#001A41] shadow-xs'
+                              ? 'border-[var(--amber)] bg-[var(--amber)] text-[var(--brand-navy)] shadow-xs'
                               : 'border-[var(--lead)] bg-[var(--tag-bg)] text-[var(--text-muted)] hover:border-[var(--rule)] hover:text-[var(--text-main)]'
                           }`}
                         >
@@ -898,11 +900,11 @@ export default function BookingScreen() {
                   })}
                 </div>
 
-                {/* BukieGuarantee Escrow Assurance */}
+                {/* BukieGuarantee Payment Protection Assurance */}
                 <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] p-3 text-xs text-[var(--brand-green)]">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)] mt-0.5" aria-hidden="true" />
+                  <AnimatedShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-green)] mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="font-bold">BukieGuarantee Escrow Protection:</span>
+                    <span className="font-bold">BukieGuarantee Payment Protection:</span>
                     <span className="ml-1 text-[var(--text-muted)]">Your funds stay secure and are only released after you confirm the work is completed satisfactorily.</span>
                   </div>
                 </div>
@@ -980,7 +982,7 @@ export default function BookingScreen() {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="outlier-pill-button rounded-full mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[var(--amber)] px-5 text-sm font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] disabled:cursor-wait disabled:opacity-75 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+                  className="outlier-pill-button rounded-full mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[var(--amber)] px-5 text-sm font-bold text-[var(--brand-navy)] transition-colors hover:bg-[var(--amber-hover)] disabled:cursor-wait disabled:opacity-75 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
                   {isPending ? 'Submitting request...' : 'Submit service request'}
                 </button>

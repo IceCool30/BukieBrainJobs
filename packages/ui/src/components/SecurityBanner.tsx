@@ -19,7 +19,7 @@ export const SecurityBanner: React.FC<SecurityBannerProps> = ({
 
       <div className="space-y-1 text-xs font-body">
         <div className="font-display font-bold text-white flex items-center gap-2">
-          <span>BukieGuarantee & Escrow Protected</span>
+          <span>BukieGuarantee Payment Protection</span>
           {maskedPhone && (
             <span className="bg-white/10 text-emerald-300 text-[10px] px-2 py-0.5 rounded-full font-mono">
               Phone: {maskedPhone}
@@ -27,7 +27,7 @@ export const SecurityBanner: React.FC<SecurityBannerProps> = ({
           )}
         </div>
         <p className="text-slate-300 leading-relaxed text-[11px]">
-          Always complete bookings and payments in-app. Off-platform cash/WhatsApp arrangements void ₦500k BukieGuarantee protection and bypass escrow safety.
+          Always complete bookings and payments in-app. Off-platform cash/WhatsApp arrangements void ₦500k BukieGuarantee coverage and bypass payment protection.
         </p>
       </div>
     </div>

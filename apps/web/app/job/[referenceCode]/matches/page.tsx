@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import MatchResultsScreen from '../../../../components/matching/MatchResultsScreen';
 
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function MatchResultsPage({ params }: Props) {
   const { referenceCode } = await params;
+  if (!referenceCode) notFound();
 
   return (
     <Suspense

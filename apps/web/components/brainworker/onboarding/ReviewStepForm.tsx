@@ -10,14 +10,13 @@
 import React, { useState, useId, useMemo } from 'react';
 import {
   ArrowLeft,
-  CheckCircle2,
   FileText,
   Pencil,
-  ShieldCheck,
   User,
   Wrench,
   FileCheck,
 } from 'lucide-react';
+import { AnimatedShieldCheck, AnimatedTick } from '../../ui/AnimatedIcons';
 import type {
   OnboardingIdentityData,
   OnboardingTradeData,
@@ -347,7 +346,7 @@ export function ReviewStepForm({
                 </div>
 
                 <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-green-dim)] px-2.5 py-1 text-xs font-medium text-[var(--brand-green)] border border-[var(--brand-green-border)]">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <AnimatedTick className="h-3.5 w-3.5" />
                   <span>Staged</span>
                 </span>
               </div>
@@ -359,7 +358,7 @@ export function ReviewStepForm({
       {/* 4. Legal Truthfulness Declaration & Acknowledgements (REV-005) */}
       <div className="rounded-xl border-2 border-[var(--card-border)] bg-[var(--bg)] p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2.5 text-[var(--text-main)]">
-          <ShieldCheck className="h-5 w-5 shrink-0" />
+          <AnimatedShieldCheck className="h-5 w-5 shrink-0" />
           <h4 className="text-sm font-bold uppercase tracking-wider">
             Applicant Declaration & Agreement
           </h4>
@@ -408,7 +407,7 @@ export function ReviewStepForm({
         <button
           type="submit"
           disabled={!canSubmit}
-          className={`outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
+          className={`outlier-pill-button inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-colors duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
             !canSubmit ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
           }`}
         >

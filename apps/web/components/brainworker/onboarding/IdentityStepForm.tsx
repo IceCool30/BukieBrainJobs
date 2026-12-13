@@ -8,7 +8,8 @@
 'use client';
 
 import React, { useState, useId, useMemo } from 'react';
-import { Shield, CheckCircle2, Edit2 } from 'lucide-react';
+import { Shield, Edit2 } from 'lucide-react';
+import { AnimatedTick } from '../../ui/AnimatedIcons';
 import type {
   OnboardingIdentityData,
   IdentityIdentifierType,
@@ -269,6 +270,7 @@ export function IdentityStepForm({
               onFocus={() => markTouched('firstName')}
               onBlur={() => markTouched('firstName')}
               placeholder="e.g. Amina"
+              aria-describedby={`${formId}-first-name-error`}
               className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] transition focus:outline-none focus:ring-2 ${
                 firstNameError
                   ? 'border-[var(--danger-border)] focus:ring-red-400 bg-[var(--danger-dim)]'
@@ -276,7 +278,11 @@ export function IdentityStepForm({
               }`}
             />
             {firstNameError && (
-              <p role="alert" className="mt-1 text-xs text-[var(--danger)] font-medium">
+              <p
+                role="alert"
+                id={`${formId}-first-name-error`}
+                className="mt-1 text-xs text-[var(--danger)] font-medium"
+              >
                 {firstNameError}
               </p>
             )}
@@ -314,6 +320,7 @@ export function IdentityStepForm({
               onFocus={() => markTouched('lastName')}
               onBlur={() => markTouched('lastName')}
               placeholder="e.g. Okonkwo"
+              aria-describedby={`${formId}-last-name-error`}
               className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] transition focus:outline-none focus:ring-2 ${
                 lastNameError
                   ? 'border-[var(--danger-border)] focus:ring-red-400 bg-[var(--danger-dim)]'
@@ -321,7 +328,11 @@ export function IdentityStepForm({
               }`}
             />
             {lastNameError && (
-              <p role="alert" className="mt-1 text-xs text-[var(--danger)] font-medium">
+              <p
+                role="alert"
+                id={`${formId}-last-name-error`}
+                className="mt-1 text-xs text-[var(--danger)] font-medium"
+              >
                 {lastNameError}
               </p>
             )}
@@ -350,9 +361,14 @@ export function IdentityStepForm({
                 ? 'border-[var(--danger-border)] focus:ring-red-400 bg-[var(--danger-dim)]'
                 : 'border-[var(--card-border)] focus:border-[var(--amber)] focus:ring-[var(--amber-dim)]'
             }`}
+            aria-describedby={`${formId}-dob-error`}
           />
           {dobError && (
-            <p role="alert" className="mt-1 text-xs text-[var(--danger)] font-medium">
+            <p
+              role="alert"
+              id={`${formId}-dob-error`}
+              className="mt-1 text-xs text-[var(--danger)] font-medium"
+            >
               {dobError}
             </p>
           )}
@@ -438,6 +454,7 @@ export function IdentityStepForm({
               onFocus={() => markTouched('identifierNumber')}
               onBlur={handleIdentifierBlur}
               placeholder="Enter 11 numeric digits"
+              aria-describedby={`${formId}-identifier-error`}
               className={`w-full rounded-lg border px-3.5 py-2.5 font-mono text-sm text-[var(--text-main)] bg-[var(--bg)] transition focus:outline-none focus:ring-2 ${
                 identifierError
                   ? 'border-[var(--danger-border)] focus:ring-red-400 bg-[var(--danger-dim)]'
@@ -447,14 +464,18 @@ export function IdentityStepForm({
           )}
 
           {identifierError && (
-            <p role="alert" className="mt-1 text-xs text-[var(--danger)] font-medium">
+            <p
+              role="alert"
+              id={`${formId}-identifier-error`}
+              className="mt-1 text-xs text-[var(--danger)] font-medium"
+            >
               {identifierError}
             </p>
           )}
 
           {isIdentifierValid && (
             <p className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-[var(--brand-green)]">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+              <AnimatedTick className="h-3.5 w-3.5" />
               <span>✓ 11-digit format valid</span>
             </p>
           )}
@@ -490,6 +511,7 @@ export function IdentityStepForm({
               onFocus={() => markTouched('street')}
               onBlur={() => markTouched('street')}
               placeholder="e.g. 14 Commercial Avenue"
+              aria-describedby={`${formId}-street-error`}
               className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] transition focus:outline-none focus:ring-2 ${
                 streetError
                   ? 'border-[var(--danger-border)] focus:ring-red-400 bg-[var(--danger-dim)]'
@@ -497,7 +519,11 @@ export function IdentityStepForm({
               }`}
             />
             {streetError && (
-              <p role="alert" className="mt-1 text-xs text-[var(--danger)] font-medium">
+              <p
+                role="alert"
+                id={`${formId}-street-error`}
+                className="mt-1 text-xs text-[var(--danger)] font-medium"
+              >
                 {streetError}
               </p>
             )}
@@ -521,7 +547,8 @@ export function IdentityStepForm({
                   ? 'border-[var(--danger-border)] focus:ring-red-400 bg-[var(--danger-dim)]'
                   : 'border-[var(--card-border)] focus:border-[var(--amber)] focus:ring-[var(--amber-dim)]'
               }`}
-            >
+            aria-describedby={`${formId}-state-error`}
+          >
               <option value="">Select State</option>
               {NIGERIAN_STATES.map((s) => (
                 <option key={s} value={s}>
@@ -530,7 +557,11 @@ export function IdentityStepForm({
               ))}
             </select>
             {stateError && (
-              <p role="alert" className="mt-1 text-xs text-[var(--danger)] font-medium">
+              <p
+                role="alert"
+                id={`${formId}-state-error`}
+                className="mt-1 text-xs text-[var(--danger)] font-medium"
+              >
                 {stateError}
               </p>
             )}
@@ -551,6 +582,7 @@ export function IdentityStepForm({
               onFocus={() => markTouched('city')}
               onBlur={() => markTouched('city')}
               placeholder="e.g. Yaba"
+              aria-describedby={`${formId}-city-error`}
               className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--text-main)] bg-[var(--bg)] placeholder:text-[var(--text-muted)] transition focus:outline-none focus:ring-2 ${
                 cityError
                   ? 'border-[var(--danger-border)] focus:ring-red-400 bg-[var(--danger-dim)]'
@@ -558,7 +590,11 @@ export function IdentityStepForm({
               }`}
             />
             {cityError && (
-              <p role="alert" className="mt-1 text-xs text-[var(--danger)] font-medium">
+              <p
+                role="alert"
+                id={`${formId}-city-error`}
+                className="mt-1 text-xs text-[var(--danger)] font-medium"
+              >
                 {cityError}
               </p>
             )}
@@ -571,7 +607,7 @@ export function IdentityStepForm({
         <button
           type="submit"
           disabled={!isFormValid || isSubmitting}
-          className={`outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
+          className={`outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-bold text-[#001A41] shadow-xs transition-colors duration-200 hover:scale-[1.02] active:scale-[0.98] hover:bg-[var(--amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 ${
             !isFormValid || isSubmitting
               ? 'opacity-50 cursor-not-allowed'
               : 'cursor-pointer'

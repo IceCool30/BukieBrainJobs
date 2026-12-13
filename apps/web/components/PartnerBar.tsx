@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { BadgeCheck, Star, ShieldCheck, MapPin } from 'lucide-react';
+import { Star, MapPin } from 'lucide-react';
+import { AnimatedBadgeCheck, AnimatedShieldCheck } from './ui/AnimatedIcons';
 
 interface PartnerBarProps {
   compact?: boolean;
@@ -16,7 +17,7 @@ const TICKER_ARTISANS = [
     rating: '5.0',
     jobs: '218 jobs',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-    accentColor: '#F7803C',
+    accentColor: 'var(--amber)',
   },
   {
     name: 'Chioma Nwachukwu',
@@ -25,7 +26,7 @@ const TICKER_ARTISANS = [
     rating: '4.98',
     jobs: '164 jobs',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
-    accentColor: '#2FE896',
+    accentColor: 'var(--brand-green)',
   },
   {
     name: 'Emeka Obi',
@@ -34,7 +35,7 @@ const TICKER_ARTISANS = [
     rating: '4.95',
     jobs: '192 jobs',
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
-    accentColor: '#F7803C',
+    accentColor: 'var(--amber)',
   },
   {
     name: 'Yusuf Ibrahim',
@@ -43,7 +44,7 @@ const TICKER_ARTISANS = [
     rating: '4.92',
     jobs: '135 jobs',
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
-    accentColor: '#2FE896',
+    accentColor: 'var(--brand-green)',
   },
   {
     name: 'David Okon',
@@ -52,7 +53,7 @@ const TICKER_ARTISANS = [
     rating: '4.97',
     jobs: '110 jobs',
     avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80',
-    accentColor: '#F7803C',
+    accentColor: 'var(--amber)',
   },
   {
     name: 'Folake Balogun',
@@ -61,13 +62,13 @@ const TICKER_ARTISANS = [
     rating: '5.0',
     jobs: '87 jobs',
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
-    accentColor: '#2FE896',
+    accentColor: 'var(--brand-green)',
   },
 ];
 
 const TICKER_METRICS = [
   { value: '99.4%', label: 'On-Time Arrival', sub: 'GPS-tracked dispatch' },
-  { value: '₦24.8M', label: 'Escrow Secured', sub: 'Zero contractor risk' },
+  { value: '₦24.8M', label: 'Protected Payments', sub: 'Zero contractor risk' },
   { value: '4,200+', label: 'Vetted Artisans', sub: 'NIN & BVN verified' },
   { value: '15 Mins', label: 'Average Match Time', sub: 'Instant booking SLA' },
 ];
@@ -117,7 +118,7 @@ export default function PartnerBar({ compact = false }: PartnerBarProps) {
           return (
             <React.Fragment key={`ticker-${artisan.name}-${index}`}>
               {/* Profile Card */}
-              <div className="w-[200px] sm:w-[230px] rounded-2xl border border-[var(--lead)] bg-[var(--bg)] p-3 flex items-center gap-3 shrink-0 shadow-sm hover:border-[#F7803C]/50 transition-colors">
+              <div className="w-[200px] sm:w-[230px] rounded-2xl border border-[var(--lead)] bg-[var(--bg)] p-3 flex items-center gap-3 shrink-0 shadow-sm hover:border-[var(--amber)]/50 transition-colors">
                 <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-[var(--tag-bg)]">
                   <Image
                     src={artisan.avatar}
@@ -126,20 +127,20 @@ export default function PartnerBar({ compact = false }: PartnerBarProps) {
                     sizes="44px"
                     className="object-cover"
                   />
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#2FE896] rounded-full border-2 border-[var(--bg)]" />
+                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-[var(--brand-green)] rounded-full border-2 border-[var(--bg)]" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1">
                     <p className="text-xs font-bold text-[var(--text-main)] truncate">
                       {artisan.name}
                     </p>
-                    <BadgeCheck className="w-3.5 h-3.5 text-[#2FE896] shrink-0" />
+                    <AnimatedBadgeCheck className="w-3.5 h-3.5 text-[var(--brand-green)] shrink-0" />
                   </div>
                   <p className="text-[11px] text-[var(--text-muted)] truncate">
                     {artisan.trade}
                   </p>
                   <div className="flex items-center gap-2 pt-0.5 text-[10px] text-[var(--text-muted)] font-mono">
-                    <span className="flex items-center gap-0.5 text-[#F7803C] font-semibold">
+                    <span className="flex items-center gap-0.5 text-[var(--amber)] font-semibold">
                       <Star className="w-2.5 h-2.5 fill-current" />
                       {artisan.rating}
                     </span>
@@ -156,7 +157,7 @@ export default function PartnerBar({ compact = false }: PartnerBarProps) {
                     <span className="font-mono text-base font-extrabold text-[var(--text-main)] tracking-tight">
                       {metric.value}
                     </span>
-                    <ShieldCheck className="w-4 h-4 text-[#2FE896]" />
+                    <AnimatedShieldCheck className="w-4 h-4 text-[var(--brand-green)]" />
                   </div>
                   <p className="text-[11px] font-semibold text-[var(--text-main)] truncate">
                     {metric.label}

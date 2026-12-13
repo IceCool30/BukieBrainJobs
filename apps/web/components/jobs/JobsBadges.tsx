@@ -6,9 +6,9 @@ import {
   FileText,
   Clock,
   Calendar,
-  CheckCircle2,
   X,
 } from 'lucide-react';
+import { AnimatedTick } from '../ui/AnimatedIcons';
 import {
   CustomerActivityType,
   CustomerActivityStatus,
@@ -66,14 +66,14 @@ export function StatusBadge({ status, label }: StatusBadgeProps) {
     case 'request_received':
       return (
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
-          <CheckCircle2 className="h-3 w-3 text-teal-500" />
+          <AnimatedTick className="h-3 w-3 text-teal-500" />
           {label}
         </span>
       );
     case 'completed':
       return (
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)]">
-          <CheckCircle2 className="h-3 w-3 text-[var(--brand-green)]" />
+          <AnimatedTick className="h-3 w-3 text-[var(--brand-green)]" />
           {label}
         </span>
       );
