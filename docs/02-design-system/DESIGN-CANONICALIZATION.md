@@ -14,6 +14,8 @@ For website and PWA appearance, use `.agents/skills/bukiebrainjobs-outlier-desig
 
 Use `docs/specs/THEME-001-light-dark-toggle.md` for theme behavior. The site remains dark by default, supports light mode, stores the selection under `bbj_theme_mode`, and keeps the already approved toggle placements. THEME-001 does not replace the Outlier visual skill.
 
+Use `.agents/skills/gemini-frontend-design/SKILL.md` for craft: composition, opening-screen format, typographic discipline, imagery direction, motion calibration, copy hygiene, and the pre-delivery visual critique. It runs inside the Outlier tokens. It does not authorize a new palette, typeface, radius, or surface treatment. When its guidance and the brand tokens disagree, the brand tokens win and the craft rule is applied another way.
+
 Use approved product and feature specifications for routes, language, task flows, states, validation, and acceptance criteria. Use `docs/02-design-system/LIVE-EXPERIENCE-STANDARD.md` and its bundled skill for task clarity, accessibility, content density, motion, and interaction quality.
 
 Native screen restyling is deferred. Do not apply the web/PWA Outlier treatment to native screens without a separate approved scope.
