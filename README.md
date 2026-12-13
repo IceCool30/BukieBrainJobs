@@ -36,7 +36,7 @@ Shared business rules, trust model, booking model, and design system stay one so
 - `services/socket-server`: Real-time messaging service
 - `docs/`: Governance, product roadmap, design system, master checklist, and build specifications
 
-The current product baseline includes BW-010 Dispute Handling & Support Interface (Item 3.4, PR #67 merged at `abeb9a4`). BW-005 is Profile & Portfolio Management, not the wallet feature. The mandatory skill gate includes all nine skills, with `human-production-engineering` installed from its upstream repository at `4fba725`. The Phase 4 native preview slices were verified and merged at `17e11d3`, then removed from the repository per CEO direction, so the native application is deferred to a future build. Track progress in [docs/master-checklist.md](docs/master-checklist.md) and [docs/scope.md](docs/scope.md).
+The current product baseline includes BW-010 Dispute Handling & Support Interface (Item 3.4, PR #67 merged at `abeb9a4`). BW-005 is Profile & Portfolio Management, not the wallet feature. The mandatory skill gate includes all ten skills, with `human-production-engineering` and `gemini-frontend-design` installed from their upstream repositories. The Phase 4 native preview slices were verified and merged at `17e11d3`, then removed from the repository per CEO direction, so the native application is deferred to a future build. Track progress in [docs/master-checklist.md](docs/master-checklist.md) and [docs/scope.md](docs/scope.md).
 
 ## Current web/PWA visual system
 

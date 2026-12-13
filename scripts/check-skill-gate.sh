@@ -35,6 +35,7 @@ REQUIRED=(
   "agent-skills-test-driven-development"
   "reverse-engineer-anything"
   "human-production-engineering"
+  "gemini-frontend-design"
 )
 
 check_file() {
@@ -95,5 +96,5 @@ if [ "$fail" -ne 0 ]; then
   exit 1
 fi
 
-echo "PASS: gate present in all required files, all nine skills named."
+echo "PASS: gate present in all required files, all ten skills named."
 echo "Every agent must print the SKILL GATE block before its first edit."

@@ -62,5 +62,6 @@ scripts/free-ports.cjs
 !.agents/skills/bukiebrainjobs-outlier-design-system/
 !.agents/skills/reverse-engineer-anything/
 !.agents/skills/human-production-engineering/
+!.agents/skills/gemini-frontend-design/
 .agents/skills/bukiebrainjobs-trades-design-system/references/images/
 .env*
