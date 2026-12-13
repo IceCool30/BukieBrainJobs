@@ -1,19 +1,20 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+/* Fonts are self-hosted via next/font/local in layout.tsx. The legacy Google,
+   fontshare, and Material Symbols imports are gone. This map points every
+   semantic font token at the two local families. */
+
 @import "tailwindcss";
 
 /* Tailwind v4 defaults `dark:` to the OS media query. The app theme lives on
    <html data-theme>, so without this every dark: utility ignored the toggle. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-@theme {
-  --font-display: "Cabinet Grotesk", "Hanken Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-headline: "Cabinet Grotesk", "Hanken Grotesk", system-ui, sans-serif;
-  --font-label: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+@theme inline {
+  --font-display: var(--font-display, var(--font-body));
+  --font-sans: var(--font-body);
+  --font-body: var(--font-body);
+  --font-headline: var(--font-display);
+  --font-label: var(--font-body);
+  --font-mono: var(--font-body);
 
   /* Legacy M3 compatibility colors. Current web/PWA appearance follows the Outlier skill. */
   --color-surface: #f8f9ff;
@@ -164,6 +165,7 @@
   --muted: var(--text-muted);
   --amber: #C2410C;
   --amber-hover: #9A3412;
+  --amber-text: #FFFFFF;
   --amber-dim: rgba(194, 65, 12, 0.08);
   --brand-green: #296A4B;
   --brand-green-dim: rgba(41, 106, 75, 0.1);
@@ -288,15 +290,23 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, fill 0.25s ease !important;
 }
 
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-}
-.material-symbols-outlined.fill {
-  font-variation-settings: 'FILL' 1;
-}
+/* Reduced motion: no theme-switch cross fade, no card hover shift. */
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
+  }
 
-.card-hover {
-  transition: transform 180ms var(--ease-ui-out), box-shadow 180ms var(--ease-ui-out);
+  .card-hover {
+    transition: none;
+  }
+
+  .card-hover:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
 }
 
 .motion-press {
@@ -324,6 +334,12 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-popover {
+    animation: none;
   }
 }
 
@@ -356,6 +372,110 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 
   .motion-popover-mobile {
     animation-duration: 220ms;
+  }
+
+  .bbj-tick-circle {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: bbj-tick-circle-pop 340ms var(--ease-spring) both;
+  }
+
+  .bbj-tick-path {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: bbj-tick-draw 360ms var(--ease-ui-out) 80ms both;
+  }
+
+  .bbj-tick-path-delay {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: bbj-tick-draw 360ms var(--ease-ui-out) 160ms both;
+  }
+
+  .bbj-icon-settle {
+    transform-origin: center;
+    animation: bbj-icon-settle-in 300ms var(--ease-spring) both;
+  }
+
+  .bbj-beacon-ring {
+    animation: bbj-beacon-ping 2.2s var(--ease-ui-out) infinite;
+  }
+
+  .bbj-clock-pulse {
+    animation: bbj-clock-soft-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes bbj-tick-circle-pop {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bbj-tick-draw {
+  0% {
+    stroke-dashoffset: 28;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bbj-icon-settle-in {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bbj-beacon-ping {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes bbj-clock-soft-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bbj-tick-circle,
+  .bbj-tick-path,
+  .bbj-tick-path-delay,
+  .bbj-icon-settle,
+  .bbj-beacon-ring,
+  .bbj-clock-pulse {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 
@@ -559,12 +679,32 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   animation-play-state: paused;
 }
 
-/* Amber stays deep for readable text and badges, so primary pill fills use coral in light mode. */
-:root[data-theme='light'] .outlier-pill-button[class~='bg-[var(--amber)]'][class~='text-[#001A41]'] {
+/* The marquee ticker is decorative motion. People who ask for less get a still strip. */
+@media (prefers-reduced-motion: reduce) {
+  .outlier-ticker-track,
+  .outlier-ticker-track-reverse {
+    animation: none;
+  }
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
+
+/* Amber stays deep for readable text and badges, so amber fills paired with navy text use coral in light mode.
+   Covers pill buttons, plain controls, both navy spellings, and direct-child labels or icons. */
+:root[data-theme='light'] .outlier-pill-button[class~='bg-[var(--amber)]'][class~='text-[var(--brand-navy)]'],
+:root[data-theme='light'] .outlier-pill-button[class~='bg-[var(--amber)]'][class~='text-[#001A41]'],
+:root[data-theme='light'] [class~='bg-[var(--amber)]']:is([class~='text-[var(--brand-navy)]'], [class~='text-[#001A41]']),
+:root[data-theme='light'] [class~='bg-[var(--amber)]']:has(> [class~='text-[var(--brand-navy)]']),
+:root[data-theme='light'] [class~='bg-[var(--amber)]']:has(> [class~='text-[#001A41]']) {
   background-color: var(--outlier-coral);
 }
 
-:root[data-theme='light'] .outlier-pill-button[class~='bg-[var(--amber)]'][class~='text-[#001A41]']:is(:hover, :active) {
+:root[data-theme='light'] .outlier-pill-button[class~='bg-[var(--amber)]'][class~='text-[var(--brand-navy)]']:is(:hover, :active),
+:root[data-theme='light'] .outlier-pill-button[class~='bg-[var(--amber)]'][class~='text-[#001A41]']:is(:hover, :active),
+:root[data-theme='light'] [class~='bg-[var(--amber)]']:is([class~='text-[var(--brand-navy)]'], [class~='text-[#001A41]']):is(:hover, :active),
+:root[data-theme='light'] [class~='bg-[var(--amber)]']:has(> [class~='text-[var(--brand-navy)]']):is(:hover, :active),
+:root[data-theme='light'] [class~='bg-[var(--amber)]']:has(> [class~='text-[#001A41]']):is(:hover, :active) {
   background-color: var(--outlier-coral-hover);
 }
 
