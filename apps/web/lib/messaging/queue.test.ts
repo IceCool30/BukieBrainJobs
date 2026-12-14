@@ -9,10 +9,6 @@
 // Environment: jsdom (navigator.onLine is available via globalThis.navigator)
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import type {
-  OfflineQueuedMessage,
-  LocationPayload,
-} from './types';
 import { MediaUploadError } from './types';
 // ┌─────────────────────────────────────────────────────────────────────────────┐
 // │ RED MARKER — The import below causes the entire suite to fail in Phase 2.   │
@@ -26,13 +22,7 @@ import {
   FIXTURE_CUSTOMER_ID_A,
   FIXTURE_CUSTOMER_ID_B,
   FIXTURE_BOOKING_CONFIRMED,
-  FIXTURE_BOOKING_COMPLETED,
-  FIXTURE_BOOKING_CANCELLED,
   FIXTURE_BOOKING_OTHER_CUSTOMER,
-  FIXTURE_OFFLINE_MESSAGE_A,
-  FIXTURE_OFFLINE_MESSAGE_B,
-  FIXTURE_OFFLINE_MESSAGE_C,
-  FIXTURE_LOCATION_PAYLOAD,
 } from './testing';
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

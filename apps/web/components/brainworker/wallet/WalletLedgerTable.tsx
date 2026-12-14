@@ -12,7 +12,6 @@ type FilterType = 'all' | 'credits' | 'withdrawals';
 
 export function WalletLedgerTable({
   transactions,
-  payoutRequests = [],
   isLoading = false,
 }: WalletLedgerTableProps): React.JSX.Element {
   const [filter, setFilter] = useState<FilterType>('all');

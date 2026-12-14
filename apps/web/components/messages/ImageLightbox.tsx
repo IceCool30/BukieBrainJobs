@@ -104,6 +104,7 @@ export function ImageLightbox({ src, alt, onClose }: ImageLightboxProps) {
         </button>
 
         {/* Image */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
           alt={alt}

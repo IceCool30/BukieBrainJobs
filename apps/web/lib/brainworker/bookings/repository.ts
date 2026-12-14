@@ -242,6 +242,7 @@ export class BrainWorkerBookingsRepository implements IBrainWorkerBookingsReposi
     bookingId: string,
     _snapshot: LocationSnapshot
   ): Promise<BookingMutationResult> {
+    void _snapshot;
     this.assertAuthorizedTenant(brainWorkerId);
     await this.assertCompleteProfile(brainWorkerId);
     this.assertOnline();

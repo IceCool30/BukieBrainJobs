@@ -3,7 +3,7 @@
 // Phase 3 GREEN: Portfolio grid, before/after toggle, cap indicator, add & delete modals
 
 import React, { useState, type JSX } from 'react';
-import { MAX_PORTFOLIO_ITEMS, type PortfolioItem } from '../../../lib/brainworker/profile/types';
+import { MAX_PORTFOLIO_ITEMS } from '../../../lib/brainworker/profile/types';
 import type { PortfolioGalleryManagerProps } from './types';
 
 export function PortfolioGalleryManager({
@@ -142,6 +142,7 @@ export function PortfolioGalleryManager({
               >
                 {/* Image Container */}
                 <div className="relative aspect-video w-full bg-[var(--bg)] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={displayImageUrl}
                     alt={item.title}

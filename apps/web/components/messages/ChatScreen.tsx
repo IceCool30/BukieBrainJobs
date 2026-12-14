@@ -82,7 +82,6 @@ export function ChatScreen({
   messages: initialMessages,
   transportState,
   onSendMessage,
-  onRetryFailedMessage,
 }: ChatScreenProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);

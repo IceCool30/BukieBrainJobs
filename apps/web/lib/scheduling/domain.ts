@@ -143,6 +143,7 @@ export function evaluateRescheduleResponse(
   newAgreedWindow?: ArrivalWindow;
   error?: string;
 } {
+  void _now;
   // Only PENDING requests can be responded to
   if (current.status !== 'PENDING') {
     return {

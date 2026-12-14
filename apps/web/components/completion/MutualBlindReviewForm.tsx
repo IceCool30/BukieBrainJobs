@@ -29,7 +29,6 @@ const CRITERIA = [
 ] as const;
 
 export function MutualBlindReviewForm({
-  role: _role,
   reviewStatus,
   currentUserSubmitted,
   customerReview,

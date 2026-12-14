@@ -30,14 +30,12 @@ import {
 } from '../../../lib/brainworker/bookings/testing/harness';
 import {
   FIXTURE_APPROVED_BRAINWORKER_A,
-  FIXTURE_APPROVED_BRAINWORKER_B,
   bookingOwnedByA,
   mockApprovedWorkerA,
 } from '../../../lib/brainworker/bookings/testing/fixtures';
 import type {
   IBrainWorkerBookingsRepository,
   BookingPage,
-  ProviderBookingDetail,
 } from '../../../lib/brainworker/bookings/types';
 import * as authStorage from '../../../lib/auth/storage';
 

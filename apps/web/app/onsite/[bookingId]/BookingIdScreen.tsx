@@ -101,6 +101,7 @@ export default function BookingIdScreen({
 
     setCurrentUser(user);
     void loadState(bookingId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- effect is keyed by bookingId only; router identity is not stable across renders in every runtime
   }, [bookingId]);
 
   // Technician Check-In

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { LayoutDashboard, Mail, RefreshCw } from 'lucide-react';
 import LoadingShell from '../components/loading/LoadingShell';
 
@@ -17,7 +16,6 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }>) {
-  const router = useRouter();
   const [retrying, setRetrying] = useState(false);
 
   useEffect(() => {

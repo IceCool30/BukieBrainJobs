@@ -4,13 +4,9 @@ import React, { useState } from 'react';
 import { 
   Search, 
   Lock, 
-  ArrowRight, 
   MapPin, 
-  BadgeCheck,
   Clock,
-  Sparkles,
-  Zap,
-  CreditCard
+  Zap
 } from 'lucide-react';
 import {
   AnimatedShieldCheck,

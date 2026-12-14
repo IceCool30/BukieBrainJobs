@@ -97,6 +97,7 @@ export function CompletionInspectionSummary({
                 key={url}
                 className="group relative aspect-video overflow-hidden rounded-md border border-zinc-800 bg-zinc-900"
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={url}
                   alt={`Completion photo proof ${index + 1}`}

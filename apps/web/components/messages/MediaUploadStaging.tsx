@@ -178,6 +178,7 @@ export function MediaUploadStaging({
       {stagedFile && !uploadedUrl && (
         <div className="relative flex flex-col gap-2">
           <div className="relative w-40 h-40 overflow-hidden rounded-lg border border-[var(--lead)] bg-[var(--card-bg)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={previewUrl || "mock-preview-url"}
               alt="Preview"
@@ -217,6 +218,7 @@ export function MediaUploadStaging({
 
       {uploadedUrl && (
         <div className="relative aspect-square max-w-xs overflow-hidden rounded-lg border border-[var(--lead)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={uploadedUrl}
             alt="Photo"

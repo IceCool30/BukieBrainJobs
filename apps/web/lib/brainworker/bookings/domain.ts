@@ -2,26 +2,16 @@
 // BW-004 Phase 1: Domain Contracts and Projection (BOOK-001 to BOOK-017)
 // Governed by: BW-004-ARCH v0.2, BW-004-PROD v0.2
 
-import { JOB_STATUS_TRANSITIONS, canTransition } from '@bukiebrainjobs/api-types';
+import { JOB_STATUS_TRANSITIONS } from '@bukiebrainjobs/api-types';
 import type { EscrowStatus } from '../../payment/types';
 import type {
   AddressUnlockInputs,
   AddressUnlockResult,
-  DispatchStatus,
   ProviderBookingAction,
   ProviderBookingDetail,
   ProviderBookingSummary,
   RawBookingRecord,
-  ScopeAdjustmentDraft,
 } from './types';
-
-const PROVIDER_CANCELLATION_REASONS: ReadonlySet<string> = new Set([
-  'SCHEDULE_CONFLICT',
-  'UNABLE_TO_REACH_SITE',
-  'SCOPE_MISMATCH',
-  'CUSTOMER_UNRESPONSIVE',
-  'OTHER',
-]);
 
 const TERMINAL_JOB_STATUSES: ReadonlySet<string> = new Set([
   'PENDING_COMPLETION',
@@ -41,13 +31,6 @@ const READ_ONLY_JOB_STATUSES: ReadonlySet<string> = new Set([
   'EXPIRED',
   'DISPUTED',
   'RESOLVED',
-]);
-
-const FULFILMENT_ACTIONS: ReadonlySet<ProviderBookingAction> = new Set([
-  'MARK_EN_ROUTE',
-  'MARK_ARRIVED',
-  'CHECK_IN',
-  'CANCEL_BOOKING',
 ]);
 
 const MASKED_STATUSES: ReadonlySet<string> = new Set([
@@ -217,7 +200,7 @@ export function computeAllowedActions(
     'jobStatus' | 'dispatchStatus' | 'escrowStatus' | 'scopeAdjustments' | 'cancellationReason'
   >
 ): ProviderBookingAction[] {
-  const { jobStatus, dispatchStatus, escrowStatus, scopeAdjustments, cancellationReason } = booking;
+  const { jobStatus, dispatchStatus, escrowStatus, scopeAdjustments } = booking;
 
   const actions: ProviderBookingAction[] = [];
 

@@ -43,7 +43,7 @@ import BrainWorkerLeadsPage from './leads/page';
 import { LeadsInboxView } from '../../components/brainworker/leads/LeadsInboxView';
 
 // Mock Types
-import type { IBrainWorkerLeadsRepository, LeadPage, WorkerQuote, DeclineReason } from '../../lib/brainworker/leads/types';
+import type { IBrainWorkerLeadsRepository, DeclineReason } from '../../lib/brainworker/leads/types';
 import type { IBrainWorkerOperationsRepository } from '../../lib/brainworker/catalog/types';
 import type { ProviderProjectedLead, RawLeadData } from '../../lib/brainworker/leads/domain';
 
@@ -54,8 +54,6 @@ import {
   mockUnapprovedWorker,
   mockIncompleteWorker,
   leadOwnedByA,
-  respondedLeadOwnedByA,
-  leadOwnedByB,
   CANONICAL_DECLINE_REASONS,
 } from '../../lib/brainworker/leads/testing';
 import { FIXTURE_OPERATIONAL_PROFILE_A } from '../../lib/brainworker/catalog/testing/fixtures';

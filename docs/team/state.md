@@ -92,13 +92,13 @@ Every completed run report under `docs/team/runs/` is listed here.
 
 Status comes from `docs/team/issues.md`.
 
-1. `BBJ-AUD-134`: P2, partial. Windows-built `public/sw.js` still has 39 backslash asset URLs in a 54,875 byte file with 172 precache entries. Needs a Linux rebuild and a runtime offline check.
-2. `BBJ-AUD-H4`: P2, open. Inter preloads about 1.87 MB across six `.ttf` weights. Convert to `.woff2` and trim the preloaded weights.
-3. Maintenance: `guarantee/page.tsx.bak` awaiting user deletion approval, dead `useIsPwa` hook and test, and 73 pre-existing ESLint warnings with 0 errors.
+1. `BBJ-AUD-134`: closed 14 Dec 2026. On-PC rebuild produced a 54,999 byte `public/sw.js` with zero backslash path strings and the `/offline` entry present.
+2. `BBJ-AUD-H4`: closed 14 Dec 2026. Fonts total 617,304 bytes.
+3. Maintenance: `guarantee/page.tsx.bak` deleted, `useIsPwa` hook and test retired, ESLint at zero warnings.
 
 ## Next actions
 
 - Push record: the owner approved a direct push to `main` on 13 Dec 2026. The launch hardening tree (skills and gate, team docs, shell and fonts, route splits, token, motion, accessibility, and BukieGuarantee copy remediation) is committed in slices and pushed from this Windows machine. Vercel builds production from the push.
-- Run `gsync` and `gbuild` on Google Cloud Shell for BBJ-AUD-134, then confirm forward-slash URLs and the `/offline` precache entry in the regenerated `public/sw.js` and check offline navigation in a browser.
-- Schedule the BBJ-AUD-H4 font optimization as a follow-up slice.
-- `apps/web/app/guarantee/page.tsx.bak` deleted with owner approval on 13 Dec 2026. Retire `useIsPwa.ts` and `useIsPwa.test.ts`, and clear the 73 ESLint warnings during a cleanup slice.
+- Run `gsync` and `gbuild` on Google Cloud Shell for BBJ-AUD-134, then confirm forward-slash URLs and the `/offline` precache entry in the regenerated `public/sw.js` and check offline navigation in a browser. Superseded 14 Dec 2026: the owner retired Cloud Shell and Linux builds. BBJ-AUD-134 closed after an on-PC rebuild (54,999 byte `sw.js`, 0 backslash paths, `/offline` present, HTTP 200).
+- BBJ-AUD-H4 closed 14 Dec 2026: Inter is now five woff2 weights, total font payload 617,304 bytes.
+- `apps/web/app/guarantee/page.tsx.bak` deleted with owner approval on 13 Dec 2026. `useIsPwa.ts` and its test retired 14 Dec 2026 with owner approval. ESLint warnings cleared to zero on 14 Dec 2026.

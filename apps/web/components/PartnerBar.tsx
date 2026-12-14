@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Star, MapPin } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { AnimatedBadgeCheck, AnimatedShieldCheck } from './ui/AnimatedIcons';
 
 interface PartnerBarProps {
@@ -73,7 +73,7 @@ const TICKER_METRICS = [
   { value: '15 Mins', label: 'Average Match Time', sub: 'Instant booking SLA' },
 ];
 
-export default function PartnerBar({ compact = false }: PartnerBarProps) {
+export default function PartnerBar({}: PartnerBarProps) {
   return (
     <section 
       aria-label="Payment and identity partners"

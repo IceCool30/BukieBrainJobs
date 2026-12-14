@@ -32,10 +32,7 @@ import {
   bookingOwnedByA,
   mockApprovedWorkerA,
 } from './testing';
-import {
-  ForbiddenTenantAccessError,
-  type ProviderCancellationReason,
-} from './types';
+import { ForbiddenTenantAccessError } from './types';
 
 const sourceOf = (file: string): string =>
   readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');

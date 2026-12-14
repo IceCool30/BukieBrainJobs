@@ -128,7 +128,6 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
   const drawerOnly = hideOnPwa && mobileMenuOpen;
   // Only the home hero runs full-bleed under the header; other pages start below it, so a fade would wash out on light backgrounds.
   const overHero = pathname === '/';
-  const noop = () => {};
   const doPostJob = onPostJobClick ?? (() => navigateTo('/post-job'));
   const doBecomeWorker = onBecomeWorkerClick;
 

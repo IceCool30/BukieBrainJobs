@@ -126,14 +126,12 @@ export default function TradesRequisitionBoard() {
         {/* Station Toolbar: Discipline Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 mb-6 pb-2 border-b border-[var(--lead)]">
           {DISCIPLINES.map((discipline) => {
-            const isActive = activeDiscipline === discipline;
             return (
               <button
                 key={discipline}
                 type="button"
                 onClick={() => setActiveDiscipline(discipline)}
-                className={`motion-press px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] $:
-                  isActive
+                className={`motion-press px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${activeDiscipline === discipline
                     ? 'bg-[var(--text-main)] text-[var(--bg)] font-bold shadow-xs'
                     : 'bg-[var(--card-bg)] text-[var(--text-muted)] border border-[var(--lead)] hover:border-[var(--rule)] hover:text-[var(--text-main)]'
                 }`}

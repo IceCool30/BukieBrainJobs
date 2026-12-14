@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 import type { ConversationSummary } from '../../lib/messaging/types';
 
@@ -97,9 +98,11 @@ export function ConversationCard({
       {/* Avatar Container with Verification Badge */}
       <div className="relative flex-shrink-0">
         {participant.avatarUrl ? (
-          <img
+          <Image
             src={participant.avatarUrl}
             alt={participant.name}
+            width={48}
+            height={48}
             className="w-12 h-12 rounded-xl object-cover border border-[var(--lead)]"
           />
         ) : (

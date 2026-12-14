@@ -19,7 +19,6 @@ import { CustomerActivityCustomer } from '@bukiebrainjobs/types';
 export function JobsSidebar({
   customer,
   onSignOut,
-  onOpenNoticeDialog: _onOpenNoticeDialog,
 }: {
   customer: CustomerActivityCustomer | null;
   onSignOut: () => void;
@@ -135,9 +134,7 @@ export function JobsSidebar({
   );
 }
 
-export function JobsMobileBottomNav({
-  onOpenNoticeDialog: _onOpenNoticeDialog,
-}: {
+export function JobsMobileBottomNav({}: {
   onOpenNoticeDialog?: ((dialog: 'messages') => void) | undefined;
 }) {
   const router = useRouter();

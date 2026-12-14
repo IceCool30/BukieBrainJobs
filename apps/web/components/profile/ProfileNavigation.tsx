@@ -19,7 +19,6 @@ export function ProfileSidebar({
   customerName,
   customerEmail,
   onSignOut,
-  onOpenNoticeDialog: _onOpenNoticeDialog,
 }: {
   customerName: string;
   customerEmail: string;
@@ -137,9 +136,7 @@ export function ProfileSidebar({
   );
 }
 
-export function ProfileMobileBottomNav({
-  onOpenNoticeDialog: _onOpenNoticeDialog,
-}: {
+export function ProfileMobileBottomNav({}: {
   onOpenNoticeDialog?: ((dialog: 'messages') => void) | undefined;
 }) {
   const router = useRouter();

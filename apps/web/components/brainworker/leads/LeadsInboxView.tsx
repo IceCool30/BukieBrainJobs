@@ -254,6 +254,7 @@ export function LeadsInboxView({
                   key={`${ref}-${idx}`}
                   className="relative aspect-video rounded-xl overflow-hidden border border-[var(--lead)] bg-[var(--tag-bg)]"
                 >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={ref}
                     alt={`Attachment preview ${idx + 1}`}

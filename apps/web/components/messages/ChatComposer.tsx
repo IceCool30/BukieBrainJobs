@@ -17,7 +17,6 @@ const MAX_CHARACTERS = 2000;
 const CHAR_COUNTER_THRESHOLD = 1500;
 
 export function ChatComposer({
-  currentUserId,
   bookingStatus,
   transportState,
   isReadOnly,

@@ -18,7 +18,6 @@ export interface AutoReleaseCountdownCardProps {
 }
 
 export function AutoReleaseCountdownCard({
-  submittedAt: _submittedAt,
   autoReleaseDeadline,
   isDisputed = false,
   escrowStatus,

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import type { ChatMessageRecord, ClientMessageStatus } from '../../lib/messaging/types';
 import { DeliveryStatusIcon } from './DeliveryStatusIcon';
 
@@ -89,9 +90,11 @@ export function MessageBubble({
         {!isCurrentUser && (
           <div className="flex-shrink-0 self-end pb-1">
             {message.senderAvatar ? (
-              <img
+              <Image
                 src={message.senderAvatar}
                 alt={message.senderName}
+                width={32}
+                height={32}
                 className="w-8 h-8 rounded-lg object-cover border border-[var(--lead)]"
               />
             ) : (

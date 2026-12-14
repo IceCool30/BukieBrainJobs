@@ -3,7 +3,6 @@
 // Phase 3 GREEN: Reviews list, star ratings, artisan response cards, counter-response form
 
 import React, { useState, type JSX } from 'react';
-import type { CustomerReview } from '../../../lib/brainworker/profile/types';
 import type { ReviewsCounterResponseTabProps } from './types';
 
 export function ReviewsCounterResponseTab({

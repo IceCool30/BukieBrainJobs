@@ -18,12 +18,11 @@ const cabinetGrotesk = localFont({
 
 const inter = localFont({
   src: [
-    { path: '../fonts/inter-w1.ttf', weight: '300' },
-    { path: '../fonts/inter-w2.ttf', weight: '400' },
-    { path: '../fonts/inter-w3.ttf', weight: '500' },
-    { path: '../fonts/inter-w4.ttf', weight: '600' },
-    { path: '../fonts/inter-w5.ttf', weight: '700' },
-    { path: '../fonts/inter-w6.ttf', weight: '800' },
+    { path: '../fonts/inter-400.woff2', weight: '400' },
+    { path: '../fonts/inter-500.woff2', weight: '500' },
+    { path: '../fonts/inter-600.woff2', weight: '600' },
+    { path: '../fonts/inter-700.woff2', weight: '700' },
+    { path: '../fonts/inter-800.woff2', weight: '800' },
   ],
   display: 'swap',
   variable: '--font-body',

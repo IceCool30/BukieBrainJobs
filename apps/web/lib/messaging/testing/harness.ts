@@ -16,7 +16,6 @@ import type {
   IMessagingRepository,
   ChatMessageRecord,
   ConversationSummary,
-  LocationPayload,
   OfflineQueuedMessage,
   SendMessageInput,
   GetMessagesResult,
@@ -33,7 +32,6 @@ import {
   isReadOnlyBookingStatus,
 } from '../types';
 import {
-  validateImageAttachment,
   ALLOWED_IMAGE_MIME_TYPES,
   MAX_ATTACHMENT_BYTES,
 } from '../validation';

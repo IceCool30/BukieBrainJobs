@@ -121,6 +121,7 @@ export function ProfileEditorForm({
             className="h-16 w-16 overflow-hidden rounded-full border border-[var(--lead)] bg-[var(--tag-bg)] flex items-center justify-center text-[var(--text-muted)] text-xs font-medium"
           >
             {avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={avatarUrl}
                 alt="Profile Avatar Preview"

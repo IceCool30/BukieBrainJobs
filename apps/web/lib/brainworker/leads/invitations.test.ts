@@ -11,7 +11,6 @@ import {
   createLeadsTestHarness,
   resetLeadsRepository,
   FIXTURE_APPROVED_BRAINWORKER_A,
-  FIXTURE_APPROVED_BRAINWORKER_B,
   mockApprovedWorkerA,
   mockApprovedWorkerB,
   leadOwnedByA,

@@ -5,7 +5,6 @@
 
 import type {
   ChatMessageRecord,
-  ConversationSummary,
   LocationPayload,
   OfflineQueuedMessage,
   MessagingBookingStatus,

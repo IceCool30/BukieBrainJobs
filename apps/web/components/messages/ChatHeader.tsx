@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { AnimatedShieldCheck } from '../ui/AnimatedIcons';
 
 export interface ChatHeaderProps {
@@ -49,9 +50,11 @@ export function ChatHeader({
         {/* Avatar */}
         <div className="relative flex-shrink-0">
           {participantAvatar ? (
-            <img
+            <Image
               src={participantAvatar}
               alt={`Worker ${participantName}`}
+              width={40}
+              height={40}
               className="w-10 h-10 rounded-lg object-cover border border-[var(--lead)]"
             />
           ) : (

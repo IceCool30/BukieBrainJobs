@@ -10,7 +10,6 @@ import {
 } from './domain';
 import type {
   ArrivalWindow,
-  DispatchStatus,
   JobStatus,
   ProposeRescheduleInput,
   RescheduleRequest,
