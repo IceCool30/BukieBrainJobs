@@ -50,11 +50,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Business and Support */}
+          {/* Column 3: Support */}
           <div>
-            <h3 className="font-display font-semibold text-white dark:text-[var(--text-main)] text-sm mb-4">Business and support</h3>
+            <h3 className="font-display font-semibold text-white dark:text-[var(--text-main)] text-sm mb-4">Support</h3>
             <ul className="space-y-2.5 text-xs text-[var(--strip-text)]">
-              <li><Link href="/enterprise" className="hover:text-white dark:hover:text-[var(--text-main)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2">For business</Link></li>
               <li><a href="mailto:support@bukiebrainjobs.ng" className="hover:text-white dark:hover:text-[var(--text-main)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2">Contact support</a></li>
               <li className="flex items-center gap-1.5 pt-1 text-[var(--strip-text)]">
                 <PhoneCall className="w-3.5 h-3.5 text-[var(--brand-green)]" />

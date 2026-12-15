@@ -42,7 +42,6 @@ describe('Route Integrity & Navigation Verification', () => {
       'page.tsx',
       'book/page.tsx',
       'dashboard/page.tsx',
-      'enterprise/page.tsx',
       'guarantee/page.tsx',
       'jobs/page.tsx',
       'login/page.tsx',

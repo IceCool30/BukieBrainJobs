@@ -26,7 +26,6 @@ const NAV_LINKS = [
   { href: '/services', label: 'Services', icon: Search },
   { href: '/guarantee', label: 'BukieGuarantee', icon: AnimatedShieldCheck },
   { href: '/guarantee#verification', label: 'Verification', icon: AnimatedUserCheck },
-  { href: '/enterprise', label: 'For Business', icon: null },
 ];
 
 const DRAWER_LINKS = [
@@ -34,7 +33,6 @@ const DRAWER_LINKS = [
   { href: '/guarantee', label: 'BukieGuarantee', icon: AnimatedShieldCheck },
   { href: '/#how-it-works', label: 'How It Works', icon: Briefcase },
   { href: '/guarantee#verification', label: 'Verification', icon: AnimatedUserCheck },
-  { href: '/enterprise', label: 'For Business', icon: Briefcase },
   { href: '/login', label: 'Sign In', icon: AnimatedUserCheck },
 ];
 

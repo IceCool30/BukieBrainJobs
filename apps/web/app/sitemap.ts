@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/jobs',
     '/services',
     '/book',
-    '/enterprise',
     '/guarantee',
     '/privacy',
     '/terms',
