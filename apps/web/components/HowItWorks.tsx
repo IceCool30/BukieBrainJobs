@@ -27,7 +27,6 @@ export default function HowItWorks() {
       shortTitle: 'Find a service',
       desc: 'Choose the service and location that fit what you need done. Browse available BrainWorkers in your area or post a job.',
       icon: Search,
-      badge: 'Pick your service',
       highlights: [
         'Browse over 20 trade categories across Nigeria',
         'Filter by location in Lagos, Abuja, and Port Harcourt',
@@ -38,10 +37,7 @@ export default function HowItWorks() {
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="bbj-beacon-ring absolute inset-0 rounded-full bg-[#2FE896]" aria-hidden="true" />
-                <span className="relative h-2.5 w-2.5 rounded-full bg-[#2FE896]" />
-              </span>
+              <span className="h-2.5 w-2.5 rounded-full bg-[#2FE896]" aria-hidden="true" />
               <span className="text-xs text-slate-300 font-semibold">
                 Available in your area
               </span>
@@ -93,7 +89,6 @@ export default function HowItWorks() {
       shortTitle: 'Choose a professional',
       desc: 'Look through verified profiles, compare reviews from previous customers, and choose the right BrainWorker for your job.',
       icon: AnimatedUserCheck,
-      badge: 'Profile verification',
       highlights: [
         'National Identity Number (NIN) and Bank Verification Number (BVN) checks',
         'Practical trade experience and workshop background confirmation',
@@ -137,7 +132,6 @@ export default function HowItWorks() {
       shortTitle: 'Agree and pay',
       desc: 'Review the scope, price, and schedule before work starts. Your payment stays securely protected and is released only when you approve the finished job.',
       icon: AnimatedShieldCheck,
-      badge: 'Payment protection',
       highlights: [
         'Your payment is held securely and released only after your confirmation',
         'Milestone releases for jobs that involve multiple stages or materials',
@@ -188,7 +182,6 @@ export default function HowItWorks() {
       shortTitle: 'Track and sign off',
       desc: 'Use the booking page to see arrival updates, communicate directly with your BrainWorker, and confirm job completion.',
       icon: Lock,
-      badge: 'Job completion',
       highlights: [
         'Arrival window notifications when your BrainWorker is on the way',
         'Direct messaging to keep instructions and updates in one place',
@@ -202,7 +195,7 @@ export default function HowItWorks() {
               Arrival update
             </span>
             <span className="flex items-center gap-1.5 text-xs text-[#2FE896] font-semibold">
-              <Clock className="w-3.5 h-3.5 bbj-clock-pulse" />
+              <Clock className="w-3.5 h-3.5" />
               On the way
             </span>
           </div>
@@ -210,7 +203,6 @@ export default function HowItWorks() {
           <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-3">
             <div className="flex items-center gap-3">
               <div className="relative w-10 h-10 rounded-full bg-[#2FE896]/20 border border-[#2FE896] flex items-center justify-center text-[#2FE896] shrink-0 font-bold">
-                <span className="bbj-beacon-ring absolute inset-0 rounded-full border border-[#2FE896]/60" aria-hidden="true" />
                 <MapPin className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
@@ -234,17 +226,9 @@ export default function HowItWorks() {
     <section ref={sectionRef} id="how-it-works" className="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 bg-[var(--bg)] transition-colors duration-200">
       {/* Outlier Fluid Container Banner */}
       <div className="max-w-[1280px] mx-auto rounded-[24px] md:rounded-[48px] bg-[#13171E] border border-white/10 p-6 sm:p-10 md:p-14 shadow-2xl relative overflow-hidden">
-        
-        {/* Ambient Top Glow */}
-        <div 
-          className="absolute -top-24 right-1/4 w-[500px] h-[300px] pointer-events-none opacity-20 blur-3xl rounded-full"
-          style={{ background: 'radial-gradient(circle, #F7803C 0%, transparent 70%)' }}
-        />
-
         <div className="relative z-10 space-y-8 md:space-y-12">
           {/* Section Header with Required Keyword "Before you book" for tests */}
           <div className="text-center max-w-2xl mx-auto space-y-3">
-
             <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-white">
               Before you book
             </h2>
@@ -283,10 +267,6 @@ export default function HowItWorks() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Left Column: Detailed Step Explanation & Highlights */}
             <div className="lg:col-span-6 space-y-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7803C]/15 border border-[#F7803C]/30 text-[#F7803C] text-xs font-bold">
-                Step {currentStep.num}: {currentStep.badge}
-              </span>
-
               <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 {currentStep.title}
               </h3>

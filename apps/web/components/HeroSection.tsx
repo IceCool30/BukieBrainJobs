@@ -315,12 +315,6 @@ export default function HeroSection({
     <section className="relative pt-20 sm:pt-24 pb-8 sm:pb-10 px-3 sm:px-6 lg:px-8 overflow-visible bg-[#0B0E13]">
       {/* Outlier High-Curvature Fluid Container Banner */}
       <div className="relative max-w-[1240px] mx-auto rounded-[24px] md:rounded-[40px] bg-gradient-to-b from-[#161B24] via-[#0E1218] to-[#0B0E13] border border-white/10 p-6 sm:p-8 md:p-10 lg:p-12 overflow-hidden shadow-2xl">
-        {/* Ambient Warm Coral Radial Glow */}
-        <div 
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[350px] pointer-events-none opacity-20 blur-3xl rounded-full"
-          style={{ background: 'radial-gradient(circle, var(--amber) 0%, rgba(247, 128, 60, 0) 70%)' }}
-        />
-
         {/* Hero portrait backdrop subtle blend */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <picture className="relative block h-full w-full">
@@ -460,7 +454,7 @@ export default function HeroSection({
               {/* Outlier Warm Coral Pill Action Button */}
               <button
                 type="submit"
-                className="outlier-pill-button flex h-11 sm:h-12 w-full sm:w-auto min-w-32 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 text-xs sm:text-sm font-bold text-[var(--brand-navy)] shadow-md hover:bg-[var(--amber-hover)] transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-ui-out)] font-mono uppercase tracking-wider shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+                className="outlier-pill-button flex h-11 sm:h-12 w-full sm:w-auto min-w-32 items-center justify-center gap-2 rounded-full bg-[var(--amber)] px-6 text-xs sm:text-sm font-bold text-[var(--brand-navy)] shadow-md hover:bg-[var(--amber-hover)] transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-ui-out)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
               >
                 <span>Search</span>
                 <ArrowRight className="w-4 h-4 text-[var(--brand-navy)]" />

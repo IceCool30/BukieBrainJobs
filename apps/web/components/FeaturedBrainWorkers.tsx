@@ -3,9 +3,8 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, MapPin, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getPublicBrainWorkers, PublicBrainWorker } from '../lib/mock/homepage-data';
-import { AnimatedBadgeCheck } from './ui/AnimatedIcons';
 
 interface FeaturedBrainWorkersProps {
   profileCity?: string;
@@ -34,12 +33,6 @@ function WorkerCard({ worker, profileCity }: { worker: PublicBrainWorker; profil
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          
-          {/* Outlier Verified Pill Badge */}
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--brand-green)]/30 bg-black/60 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--brand-green)] shadow-xs">
-            <AnimatedBadgeCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" aria-hidden="true" />
-            Verified Pro
-          </span>
 
           <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--outlier-coral)] text-[#0B0E13] opacity-0 group-hover:opacity-100 shadow-md transition-[transform,opacity] duration-200 ease-[var(--ease-ui-out)] group-hover:translate-x-0 translate-x-1" aria-hidden="true">
             <ArrowRight className="h-4 w-4" />
@@ -47,15 +40,9 @@ function WorkerCard({ worker, profileCity }: { worker: PublicBrainWorker; profil
         </div>
 
         <div className="p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold leading-snug text-[var(--text-main)] transition-colors group-hover:text-[var(--outlier-coral)] truncate">
-              {worker.name}
-            </h3>
-            <span className="flex items-center gap-1 font-mono text-xs font-bold text-[var(--outlier-coral)]">
-              <Star className="w-3 h-3 fill-current" />
-              5.0
-            </span>
-          </div>
+          <h3 className="text-base font-bold leading-snug text-[var(--text-main)] transition-colors group-hover:text-[var(--outlier-coral)] truncate">
+            {worker.name}
+          </h3>
 
           <p className="line-clamp-1 text-xs text-[var(--text-muted)] font-medium">
             {worker.title}
@@ -70,7 +57,7 @@ function WorkerCard({ worker, profileCity }: { worker: PublicBrainWorker; profil
 
       <div className="flex items-center justify-between border-t border-[var(--lead)] px-4 py-3 text-xs bg-[var(--tag-bg)]/40">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-green)] animate-pulse" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-green)]" aria-hidden="true" />
           Available today
         </span>
         <span className="shrink-0 font-mono text-xs font-extrabold text-[var(--text-main)]">
@@ -107,7 +94,7 @@ export default function FeaturedBrainWorkers({ profileCity }: FeaturedBrainWorke
             <button
               type="button"
               onClick={scrollLeft}
-              aria-label="Previous artisans"
+              aria-label="Previous BrainWorkers"
               className="outlier-pill-button w-10 h-10 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)] flex items-center justify-center text-[var(--text-main)] transition-colors shadow-sm"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -115,7 +102,7 @@ export default function FeaturedBrainWorkers({ profileCity }: FeaturedBrainWorke
             <button
               type="button"
               onClick={scrollRight}
-              aria-label="Next artisans"
+              aria-label="Next BrainWorkers"
               className="outlier-pill-button w-10 h-10 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)] flex items-center justify-center text-[var(--text-main)] transition-colors shadow-sm"
             >
               <ChevronRight className="w-4 h-4" />

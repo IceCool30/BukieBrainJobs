@@ -71,10 +71,6 @@ export default function PopularServices({ onSelectCategory }: PopularServicesPro
                     {cat.popularServices.slice(0, 2).join(' • ')}
                   </p>
                 </div>
-                <div className="pt-3 mt-3 border-t border-[var(--lead)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-                  <span>Available in 7 cities</span>
-                  <span className="text-[var(--brand-green)] font-semibold">Instant Dispatch</span>
-                </div>
               </div>
             </button>
           ))}

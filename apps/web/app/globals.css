@@ -187,8 +187,6 @@
   --danger: #C4302B;
   --danger-dim: rgba(196, 48, 43, 0.08);
   --danger-border: rgba(196, 48, 43, 0.3);
-  --shimmer-a: #EEF2F7;
-  --shimmer-b: #E2E8F0;
   color-scheme: light;
 }
 
@@ -229,8 +227,6 @@
   --danger: #FF6B6B;
   --danger-dim: rgba(255, 107, 107, 0.1);
   --danger-border: rgba(255, 107, 107, 0.3);
-  --shimmer-a: #151A22;
-  --shimmer-b: #1D2430;
   color-scheme: dark;
 }
 
@@ -502,34 +498,6 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 }
 
 @layer utilities {
-  .text-gradient {
-    background: linear-gradient(to right, var(--color-primary-container), var(--color-secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .brush-underline {
-    position: relative;
-    display: inline-block;
-  }
-  .brush-underline::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 100%;
-    height: 8px;
-    background-color: var(--color-secondary);
-    opacity: 0.85;
-    border-radius: 4px;
-    transform: rotate(-1deg);
-    z-index: -1;
-  }
-  .skeleton-shimmer {
-    background: linear-gradient(90deg, var(--shimmer-a) 0%, var(--shimmer-b) 50%, var(--shimmer-a) 100%);
-    background-size: 200% 100%;
-    animation: bbj-shimmer 1.8s ease-in-out infinite;
-  }
   .bbj-card-interactive {
     box-shadow: var(--shadow-card);
     transition: transform 180ms var(--ease-spring), box-shadow 180ms var(--ease-spring), border-color 180ms ease;
@@ -537,15 +505,6 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   .bbj-card-interactive:hover {
     box-shadow: var(--shadow-card-hover);
     transform: translateY(-2px);
-  }
-}
-
-@keyframes bbj-shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
   }
 }
 
@@ -606,7 +565,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: all 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .theme-toggle-btn.active {
@@ -649,44 +608,6 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     --outlier-radius-banner: 24px;
     --outlier-radius-sub-banner: 20px;
     --outlier-radius-card: 16px;
-  }
-}
-
-@keyframes outlier-ticker {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.outlier-ticker-track {
-  display: flex;
-  width: max-content;
-  animation: outlier-ticker 35s linear infinite;
-  will-change: transform;
-}
-
-.outlier-ticker-track:hover {
-  animation-play-state: paused;
-}
-
-.outlier-ticker-track-reverse {
-  display: flex;
-  width: max-content;
-  animation: outlier-ticker 40s linear infinite reverse;
-  will-change: transform;
-}
-
-.outlier-ticker-track-reverse:hover {
-  animation-play-state: paused;
-}
-
-/* The marquee ticker is decorative motion. People who ask for less get a still strip. */
-@media (prefers-reduced-motion: reduce) {
-  .outlier-ticker-track,
-  .outlier-ticker-track-reverse {
-    animation: none;
-  }
-  .skeleton-shimmer {
-    animation: none;
   }
 }
 

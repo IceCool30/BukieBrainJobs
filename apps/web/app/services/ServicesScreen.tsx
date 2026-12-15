@@ -65,7 +65,7 @@ function ServiceCard({
         <span className="absolute left-3.5 top-3.5 inline-flex items-center rounded-full border border-[var(--tag-border)] bg-[var(--card-bg)]/95 dark:bg-[var(--card-bg)]/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-main)] shadow-xs backdrop-blur-xs">
           From {category.startingPrice}
         </span>
-        <span className="absolute right-3.5 top-3.5 rounded-full border border-white/10 bg-[var(--brand-navy)]/90 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nav-accent)] dark:text-[var(--brand-green)] backdrop-blur-xs">
+        <span className="absolute right-3.5 top-3.5 rounded-full border border-white/10 bg-[var(--brand-navy)]/90 px-2.5 py-0.5 text-[11px] font-bold text-[var(--nav-accent)] dark:text-[var(--brand-green)] backdrop-blur-xs">
           {category.group}
         </span>
       </div>
@@ -569,7 +569,7 @@ function ServicesDirectory() {
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--lead)] pt-3 text-xs">
               <span className="font-semibold text-[var(--text-muted)]">Active filters:</span>
               {selectedCategory !== "All" && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tag-border)] bg-[var(--brand-green-dim)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--brand-green)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tag-border)] bg-[var(--brand-green-dim)] px-3 py-1 text-[11px] font-semibold text-[var(--brand-green)]">
                   {TASK_LABELS[selectedCategory] ?? selectedCategory}
                   <button
                     type="button"
@@ -582,7 +582,7 @@ function ServicesDirectory() {
                 </span>
               )}
               {selectedCity && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tag-border)] bg-[var(--brand-green-dim)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--brand-green)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tag-border)] bg-[var(--brand-green-dim)] px-3 py-1 text-[11px] font-semibold text-[var(--brand-green)]">
                   <MapPin className="h-3 w-3" />
                   {selectedCity}
                   <button
@@ -596,7 +596,7 @@ function ServicesDirectory() {
                 </span>
               )}
               {searchQuery && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tag-border)] bg-[var(--tag-bg)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--text-main)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tag-border)] bg-[var(--tag-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--text-main)]">
                   &quot;{searchQuery}&quot;
                   <button
                     type="button"
@@ -651,10 +651,7 @@ function ServicesDirectory() {
         {/* Trust Notice Aside */}
         <aside className="mt-10 flex flex-col gap-4 rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">
-              Before you continue
-            </p>
-            <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-main)]">
               Get clear on the job details.
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--text-muted)]">

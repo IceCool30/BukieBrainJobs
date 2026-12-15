@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe('GuaranteePage', () => {
-  it('renders page heading, brand kicker, and back link', () => {
+  it('renders page heading, BukieGuarantee lockup, and back link', () => {
     render(<GuaranteePage />);
 
     expect(screen.getByRole('heading', { level: 1, name: /review the details before you move ahead/i })).toBeInTheDocument();

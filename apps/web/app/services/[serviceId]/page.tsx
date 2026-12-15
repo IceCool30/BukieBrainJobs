@@ -100,7 +100,7 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
           </Link>
 
           <div className="mt-10 max-w-2xl pb-8 sm:mt-14 sm:pb-12">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--nav-accent)] dark:text-[var(--brand-green)]">{service.group}</p>
+            <p className="text-sm font-semibold text-[var(--nav-accent)] dark:text-[var(--brand-green)]">{service.group}</p>
             <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white">
               {service.title}
             </h1>
@@ -120,8 +120,7 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
       <section className="mx-auto grid max-w-[1280px] gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10 lg:px-8">
         <div className="space-y-8">
           <section className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-7">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">What this service can cover</p>
-            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text-main)]">
               Common jobs to discuss before you book.
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -140,8 +139,7 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
                 <MapPin className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">Locations shown</p>
-                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-main)]">Choose the location for your job.</h2>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text-main)]">Choose the location for your job.</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--text-muted)]">
                   You can confirm the job location when you continue to booking preparation.
                 </p>
@@ -149,7 +147,7 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
             </div>
             <div className="mt-6 flex flex-wrap gap-2" aria-label="Available locations">
               {locations.map((location) => (
-                <span key={location.id} className="rounded-full border border-[var(--tag-border)] bg-[var(--tag-bg)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--text-main)]">
+                <span key={location.id} className="rounded-full border border-[var(--tag-border)] bg-[var(--tag-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text-main)]">
                   {location.name}
                 </span>
               ))}
@@ -158,8 +156,7 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
         </div>
 
         <aside className="h-fit rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-6 lg:sticky lg:top-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">Next step</p>
-          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--text-main)]">Prepare the details for your booking.</h2>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text-main)]">Prepare the details for your booking.</h2>
           <p className="mt-3 text-sm leading-6 text-[var(--text-muted)]">
             Add the job location, timing, and details so you can review what you need before you continue.
           </p>

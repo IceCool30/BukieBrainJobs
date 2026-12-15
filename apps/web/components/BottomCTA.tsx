@@ -11,15 +11,6 @@ export default function BottomCTA() {
   return (
     <section ref={ref} className="py-14 sm:py-24 px-3 sm:px-6 lg:px-8 bg-[var(--bg)] transition-colors duration-200">
       <div className="max-w-[1280px] mx-auto rounded-[24px] sm:rounded-[36px] md:rounded-[48px] bg-gradient-to-br from-[#161B24] via-[#11161F] to-[#0B0E13] border border-white/10 p-8 sm:p-12 md:p-20 flex flex-col items-center text-center justify-center gap-6 sm:gap-8 shadow-2xl relative overflow-hidden">
-        
-        {/* Outlier Ambient Horizon Glow */}
-        <div 
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] pointer-events-none opacity-20 blur-3xl rounded-full"
-          style={{ background: 'radial-gradient(circle, #F7803C 0%, #2FE896 60%, transparent 100%)' }}
-          aria-hidden="true"
-        />
-
-
         {/* Headline */}
         <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-[-0.035em] leading-[1.1] max-w-2xl relative z-10">
           Ready to book a trusted professional for your job?

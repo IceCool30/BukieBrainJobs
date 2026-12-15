@@ -1,12 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  Layers,
-  Users,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -19,17 +13,14 @@ export const metadata: Metadata = {
 
 const FOCUS_POINTS = [
   {
-    icon: Building2,
     title: 'Estates and facilities',
     description: 'For recurring work across buildings, units, and shared spaces.',
   },
   {
-    icon: Users,
     title: 'Teams and BrainWorkers',
     description: 'For teams that need a clearer way to coordinate service work with BrainWorkers.',
   },
   {
-    icon: Layers,
     title: 'Clearer oversight',
     description: 'A simpler view of requests, costs, and completed work as the service grows.',
   },
@@ -52,10 +43,6 @@ export default function EnterprisePage() {
 
           <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between gap-4 pb-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-[0.14em] text-[var(--nav-accent)] backdrop-blur-xs">
-                <Building2 className="h-3.5 w-3.5" />
-                Enterprise
-              </div>
               <Link
                 href="/services"
                 className="motion-press inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-xs font-bold text-white backdrop-blur-xs transition-colors duration-200 ease-[var(--ease-ui-out)] hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
@@ -67,11 +54,7 @@ export default function EnterprisePage() {
 
           <div className="flex min-h-[408px] items-end py-8 sm:min-h-[508px] sm:py-14">
             <div className="max-w-xl rounded-2xl border border-white/20 bg-black/60 backdrop-blur-xs p-6 shadow-lg sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--nav-accent)]">
-                <Building2 className="h-3.5 w-3.5" />
-                BukieBrainJobs for business
-              </div>
-              <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                 Business services for recurring work.
               </h1>
               <p className="mt-5 max-w-lg text-base leading-7 text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] sm:text-lg">
@@ -85,8 +68,7 @@ export default function EnterprisePage() {
       <section className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end lg:gap-16">
           <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">Built for recurring work</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-main)] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-main)] sm:text-4xl">
               A simpler way to manage recurring work.
             </h2>
           </div>
@@ -96,15 +78,12 @@ export default function EnterprisePage() {
         </div>
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {FOCUS_POINTS.map(({ icon: Icon, title, description }) => (
+          {FOCUS_POINTS.map(({ title, description }) => (
             <article
               key={title}
               className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-[0_12px_30px_rgba(0,26,65,0.05)] sm:p-6"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--nav-accent)]/60 bg-[#EAF7EF] text-[var(--brand-green)]">
-                <Icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-[var(--text-main)]">{title}</h3>
+              <h3 className="font-display text-lg font-bold text-[var(--text-main)]">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">{description}</p>
             </article>
           ))}

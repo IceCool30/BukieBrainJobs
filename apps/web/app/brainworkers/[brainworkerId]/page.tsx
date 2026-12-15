@@ -84,11 +84,10 @@ export default async function PublicBrainWorkerProfilePage({ params, searchParam
           </Link>
 
           <div className="mt-12 max-w-2xl pb-8 sm:mt-16 sm:pb-14">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--nav-accent)]">BrainWorker profile</p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white">{profile.name}</h1>
+            <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white">{profile.name}</h1>
             <p className="mt-4 text-lg font-semibold text-white/85 sm:text-xl">{profile.title}</p>
             <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-semibold text-white">
-              <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-mono">{profile.category}</span>
+              <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">{profile.category}</span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
                 <MapPin className="h-3.5 w-3.5 text-[var(--nav-accent)]" aria-hidden="true" />
                 {profile.location}
@@ -109,12 +108,11 @@ export default async function PublicBrainWorkerProfilePage({ params, searchParam
           />
 
           <section className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-7 shadow-xs">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">Location context</p>
-            <h2 className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-main)]">Choose an active city for your job</h2>
+            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-main)]">Choose an active city for your job</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">The city you confirm will be carried into booking preparation.</p>
             <div className="mt-5 flex flex-wrap gap-2" aria-label="Active cities">
               {activeLocations.map((location) => (
-                <span key={location.id} className="rounded-full border border-[var(--lead)] bg-[var(--tag-bg)] px-3.5 py-1 font-mono text-xs font-semibold text-[var(--text-main)]">{location.name}</span>
+                <span key={location.id} className="rounded-full border border-[var(--lead)] bg-[var(--tag-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--text-main)]">{location.name}</span>
               ))}
             </div>
           </section>

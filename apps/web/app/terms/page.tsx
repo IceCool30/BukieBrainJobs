@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
-import { AnimatedShieldCheck } from '../../components/ui/AnimatedIcons';
 
 export const metadata: Metadata = {
   title: 'Terms of Service | BukieBrainJobs',
@@ -25,10 +24,6 @@ export default function TermsPage() {
               <ArrowLeft className="h-4 w-4 text-[var(--amber)]" aria-hidden="true" />
               Back to home
             </Link>
-            <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">
-              <AnimatedShieldCheck className="h-4 w-4 text-[var(--brand-green)]" />
-              Marketplace Rules & Conditions
-            </div>
             <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
               Terms of Service
             </h1>

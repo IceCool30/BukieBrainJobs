@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { MOCK_FAQS } from '../lib/mock/homepage-data';
 
 export default function FAQSection() {
@@ -39,10 +39,7 @@ export default function FAQSection() {
                   aria-expanded={isOpen}
                   className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm sm:text-base font-bold text-[var(--text-main)] transition-colors hover:text-[var(--amber)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
                 >
-                  <span className="flex items-center gap-3">
-                    <HelpCircle className={`w-4 h-4 shrink-0 ${isOpen ? 'text-[var(--amber)]' : 'text-[var(--text-muted)]'}`} />
-                    <span>{faq.question}</span>
-                  </span>
+                  <span>{faq.question}</span>
                   <ChevronDown
                     className={`w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-[var(--amber)]' : ''

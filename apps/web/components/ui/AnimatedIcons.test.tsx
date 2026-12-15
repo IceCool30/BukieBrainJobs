@@ -51,12 +51,14 @@ describe('AnimatedIcons', () => {
     expect(user.container.querySelector('path.bbj-tick-path')).toBeInTheDocument();
   });
 
-  it('renders staggered animated ticks and shield icons in HowItWorks', () => {
+  it('renders staggered animated ticks and shield icons in HowItWorks without fake live pulses', () => {
     const { container } = render(<HowItWorks />);
 
-    const tickPaths = container.querySelectorAll('circle.bbj-tick-circle');
-    expect(tickPaths.length).toBeGreaterThanOrEqual(3);
-    expect(container.querySelector('.bbj-beacon-ring')).toBeInTheDocument();
+    const tickCircles = container.querySelectorAll('circle.bbj-tick-circle');
+    expect(tickCircles.length).toBeGreaterThanOrEqual(3);
+    // Static marketing previews no longer fake a live arrival pulse.
+    expect(container.querySelector('.bbj-beacon-ring')).not.toBeInTheDocument();
+    expect(container.querySelector('.bbj-clock-pulse')).not.toBeInTheDocument();
   });
 
   it('uses the animated circle tick for read messages and animated checks for sent and delivered', () => {

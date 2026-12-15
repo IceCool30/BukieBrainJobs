@@ -9,11 +9,11 @@ afterEach(() => {
 });
 
 describe('EnterprisePage', () => {
-  it('renders page heading, kicker, and brand logo link', () => {
+  it('renders page heading and brand logo link without decorative hero chips', () => {
     render(<EnterprisePage />);
 
     expect(screen.getByRole('heading', { level: 1, name: /business services for recurring work/i })).toBeInTheDocument();
-    expect(screen.getByText(/bukiebrainjobs for business/i)).toBeInTheDocument();
+    expect(screen.queryByText(/bukiebrainjobs for business/i)).not.toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /bukiebrainjobs/i })[0]).toHaveAttribute('href', '/');
   });
 
