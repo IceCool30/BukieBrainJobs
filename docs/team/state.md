@@ -98,6 +98,9 @@ Status comes from `docs/team/issues.md`.
 
 ## Next actions
 
+- Security slice 15 Dec 2026: all 5 open Dependabot alerts closed and verified on GitHub (0 open). `cross-spawn` 7.1.2, `ws` 8.23.0, `minimatch` 11.0.13, `glob` 14.0.6, and `flat-cache` override to ^4.0.1 removed the vulnerable `glob@7.2.3` chain from ESLint 8 caching. `@testing-library/dom` pinned in apps/web to satisfy the testing-library peer. Verified: `npm audit` 0 vulnerabilities, lint 0 warnings, type-check pass, 128 files and 1890 tests pass, production build pass. Commit `3fa5b28`, Vercel success.
+
+
 - Push record: the owner approved a direct push to `main` on 13 Dec 2026. The launch hardening tree (skills and gate, team docs, shell and fonts, route splits, token, motion, accessibility, and BukieGuarantee copy remediation) is committed in slices and pushed from this Windows machine. Vercel builds production from the push.
 - Run `gsync` and `gbuild` on Google Cloud Shell for BBJ-AUD-134, then confirm forward-slash URLs and the `/offline` precache entry in the regenerated `public/sw.js` and check offline navigation in a browser. Superseded 14 Dec 2026: the owner retired Cloud Shell and Linux builds. BBJ-AUD-134 closed after an on-PC rebuild (54,999 byte `sw.js`, 0 backslash paths, `/offline` present, HTTP 200).
 - BBJ-AUD-H4 closed 14 Dec 2026: Inter is now five woff2 weights, total font payload 617,304 bytes.
