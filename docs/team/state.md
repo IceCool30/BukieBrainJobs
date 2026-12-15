@@ -98,7 +98,7 @@ Status comes from `docs/team/issues.md`.
 
 ## Next actions
 
-- Preview access slice 15 Dec 2026: external fetch confirmed the production deployment is healthy and globally reachable. The `*.vercel.app` addresses time out from Nigerian networks, including `example.vercel.app`, so re-importing the Vercel project would not help and was not done. A Cloudflare quick tunnel (`trycloudflare.com`) was verified serving HTML, a JS chunk, and an image with 200s for same-day testers. Permanent free fix prepared at `tools/preview-proxy/`: a Cloudflare Worker on `workers.dev` that proxies the production deployment, deployable by the owner with `npx wrangler login` then `npx wrangler deploy` after creating a free Cloudflare account.
+- Preview access note 15 Dec 2026: external fetch confirmed the production deployment is healthy and globally reachable. The `*.vercel.app` addresses time out from Nigerian networks, including `example.vercel.app`. The owner has set aside the Cloudflare worker and tunnel approach for now and prefers to wait for Vercel access to recover. `tools/preview-proxy/` and the quick tunnel were removed on 15 Dec 2026 per that direction. Localhost preview at `http://localhost:3000/` remains the working preview.
 
 
 - Security slice 15 Dec 2026: all 5 open Dependabot alerts closed and verified on GitHub (0 open). `cross-spawn` 7.1.2, `ws` 8.23.0, `minimatch` 11.0.13, `glob` 14.0.6, and `flat-cache` override to ^4.0.1 removed the vulnerable `glob@7.2.3` chain from ESLint 8 caching. `@testing-library/dom` pinned in apps/web to satisfy the testing-library peer. Verified: `npm audit` 0 vulnerabilities, lint 0 warnings, type-check pass, 128 files and 1890 tests pass, production build pass. Commit `3fa5b28`, Vercel success.

@@ -3,7 +3,7 @@
 **Document ID:** PROD-002  
 **Version:** 2.0  
 **Status:** Active Product Baseline  
-**Last Updated:** 2026-11-13
+**Last Updated:** 2026-12-15
 
 **Master Checklist:** See [docs/master-checklist.md](../master-checklist.md) for the complete, sequential engineering execution order.
 
@@ -16,10 +16,10 @@ Work in this repository is executed sequentially to maintain platform coherence:
 1. **Phase 1: Customer Web Platform Completion** (Profile, Payments UX, Reviews, Messaging, Notifications)
 2. **Phase 2: BrainWorker Web Platform** (Onboarding, Verification, Lead Feed, Availability, Earnings)
 3. **Phase 3: Two-Sided Marketplace Lifecycle** (Real-time worker response, Scheduling, Check-in, Disputes)
-4. **Phase 4: Mobile Application** (`apps/mobile` native Expo reconstruction)
+4. **Phase 4: Mobile Application** (`apps/mobile` native Expo reconstruction), deferred to a future build under FOUND-011
 5. **Phase 5: Backend & Database Integration** (PostgreSQL, Prisma persistence, Paystack/Flutterwave, Webhooks)
 6. **Phase 6: Production Hardening & Quality Assurance** (E2E tests, Accessibility sign-off, Security audits, Core Web Vitals)
-7. **Phase 7: Launch Readiness** (App Store / Play Store releases, Operations readiness)
+7. **Phase 7: Launch Readiness** (web production checks and Operations readiness; App Store / Play Store releases deferred under FOUND-011)
 
 ---
 
@@ -83,8 +83,8 @@ Work in this repository is executed sequentially to maintain platform coherence:
 - `BW-010`: Dispute resolution workflow, evidence upload, and customer support center. **(Complete & Verified, PR #67 merged at `abeb9a4`)**
 - Real escrow payment hold, ledger mutations, and bank settlement webhooks remain in Phase 5 backend integration.
 
-### Milestone 6b: Mobile Application (`apps/mobile`)
-**Status: Preview Complete (Phase 4 Native UI Preview Baseline Merged in PR #68 at `17e11d3`)**
+### Milestone 6b: Mobile Application (`apps/mobile`) (Deferred under FOUND-011)
+**Status: Deferred under FOUND-011 (Phase 4 Native UI Preview Baseline Merged in PR #68 at `17e11d3` and later removed)**
 - `MOB-001`: Native Public Discovery & Category Catalog (`/services`, `/services/[id]`). **(Complete & Verified)**
 - `MOB-BOOK-001`: Native Booking Preparation (`/book`). **(Complete & Verified)**
 - `MOB-POST-001`: Multi-step Native Customer Job Posting (`/post-job`). **(Complete & Verified)**
@@ -97,7 +97,7 @@ Work in this repository is executed sequentially to maintain platform coherence:
 - `MOB-BIO-001`: Biometric quick-lock preview. **(Complete & Verified)**
 - `MOB-OFFLINE-001`: Native offline caching and local storage preview. **(Complete & Verified)**
 - `MOB-VIS-001`: Slices 1 to 5 visual alignment, Outlier token harmonization, contrast patch, alignment patches, and concentric focus rings across all native screens. **(Complete & Verified)**
-- Live backend persistence, real FCM push notifications, hardware GPS/biometrics, and native physical device QA are deferred to Phase 5 and Phase 6.
+- Live backend persistence, real FCM push notifications, hardware GPS/biometrics, and native physical device QA were deferred with the native application under FOUND-011.
 
 ### Milestone 7: Corporate Portal
 **Status: Deferred (Post-Launch)**
@@ -122,5 +122,5 @@ Work in this repository is executed sequentially to maintain platform coherence:
 ### Milestone 11: Launch
 **Status: Planned (Phase 7)**
 - Production smoke tests and primary domain cutover.
-- App Store and Google Play Store package release.
+- App Store and Google Play Store package release, deferred with the native application under FOUND-011.
 - Customer support runbooks and operational monitoring.

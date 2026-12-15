@@ -2,6 +2,25 @@
 
 This file records verification checks executed across the codebase under `/check` [VERIFY] of the Mr. Solomon 9-Command Engineering Loop.
 
+## 2026-12-15: Phase 4 Mobile Deferral Documentation Reconciliation
+
+- **Branch**: `main`
+- **Scope**: Reconciled roadmap, scope, checklist, specification index, and release baseline documents with FOUND-011, which removed `apps/mobile` and its preview artifacts and deferred the native application to a future build:
+  1. `docs/master-checklist.md`: marked Phase 4 and its remaining open items deferred, marked Phase 7 store submission as blocked until a native application is rebuilt, and refreshed the last updated date.
+  2. `docs/01-product/ROADMAP.md`: marked Phase 4 and Milestone 6b deferred, clarified web launch readiness, and moved native device and store release notes to the FOUND-011 deferral.
+  3. `docs/scope.md`: marked native mobile entries under completed slices as historical records and replaced stale Phase 5 deferrals for native hardware work.
+  4. `docs/specs/README.md`: replaced IN PROGRESS mobile spec statuses and dead spec links with the FOUND-011 deferral and decision log reference.
+  5. `docs/01-product/PRODUCT-FOUNDATION.md`: noted that the native surface is deferred to a future build under FOUND-011 and bumped the document version to 1.4.
+  6. `docs/19-deployment-operations/RELEASE-BASELINE.md`: marked the Expo EAS pipeline as deferred and outside the current release pipeline.
+  7. `CHANGELOG.md`: recorded the reconciliation under Unreleased.
+- **Verification Gates**:
+  - Skill Gate Guard (`bash scripts/check-skill-gate.sh`): PASS.
+  - Skill Gate regression tests (`node --test scripts/check-skill-gate.test.mjs`): PASS, 23/23 tests.
+  - `git diff --check`: PASS.
+  - Stale active-status scan across reconciled documents: PASS, no Phase 4 IN PROGRESS or deferred-to-Phase-5 mobile wording remains.
+- **Boundary**: Documentation only. No application code, mobile code, tests, dependencies, or deployed behavior changed. Historical entries in `docs/check-log.md` and `docs/00-governance/DECISION-LOG.md` remain intact.
+
+
 ## 2026-11-23: Phase 4 Native Android Emulator End-to-End Verification & Outlier Token Alignment
 
 - **Branch**: `main`

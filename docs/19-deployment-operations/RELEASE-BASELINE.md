@@ -17,7 +17,7 @@ Production credentials must never be used for local development.
 The approved technical baseline uses a serverless-first web architecture with managed persistence and a persistent real-time service:
 
 - Next.js web/PWA on Vercel.
-- Expo mobile application distributed through EAS.
+- Expo mobile application distributed through EAS (deferred to a future build under FOUND-011; not part of the current release pipeline).
 - Managed PostgreSQL with PostGIS.
 - Managed Redis for cache, rate limiting, pub/sub and BullMQ.
 - Persistent Socket.io service on Railway or Render.

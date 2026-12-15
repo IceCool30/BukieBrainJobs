@@ -1,7 +1,7 @@
 # BukieBrainJobs Product Foundation
 
 **Document ID:** PROD-001
-**Version:** 1.3
+**Version:** 1.4
 **Status:** Approved foundation
 
 ## Product
@@ -16,7 +16,7 @@ BukieBrainJobs is one product. Users may complete the full product on any of the
 
 1. **Website** in a desktop browser (`apps/web`)
 2. **Mobile web shell and PWA** in a phone browser or as an installed standalone web app (`apps/web`)
-3. **Native Android and iOS** apps (`apps/mobile`, Expo)
+3. **Native Android and iOS** apps (`apps/mobile`, Expo), deferred to a future build under FOUND-011
 
 ### Policy
 
@@ -25,7 +25,7 @@ BukieBrainJobs is one product. Users may complete the full product on any of the
 - On the homepage, mobile browser width and installed standalone PWA share the compact mobile shell. Desktop width keeps the full marketing homepage.
 - PWA install remains a full alternative for people who do not want store apps.
 - Native is a full alternative for people who prefer store apps.
-- The same journeys and outcomes ship on all three. Platform tools may strengthen delivery (for example reliable push on native) without removing the journey elsewhere.
+- The same journeys and outcomes ship on all active surfaces. Platform tools may strengthen delivery without removing the journey elsewhere. Native parity remains the target when the deferred native application is rebuilt under FOUND-011.
 - The homepage does not use a bottom navigation bar.
 
 Shared trust rules, booking rules, identity rules, and design system apply across all surfaces.

@@ -17,7 +17,7 @@ See [docs/master-checklist.md](./master-checklist.md) for the complete, sequenti
   - Active application surface is the Next.js 15 App Router website and PWA in `apps/web`.
   - Shared types, API contracts, validation schemas, store, utilities, UI tokens, and Prisma client schema remain intact in `packages/*`.
   - All ten agent skills in `.agents/skills/` and the mandatory skill gate remain intact and enforced.
-  - `docs/check-log.md` and web QA screenshots (`docs/screenshots/bw010-*`) are preserved without edits.
+  - Historical `docs/check-log.md` entries and web QA screenshots (`docs/screenshots/bw010-*`) are preserved; new verification entries are added at the top.
 
 ## Completed BW-003 Scope Record
 
@@ -62,13 +62,13 @@ See [docs/master-checklist.md](./master-checklist.md) for the complete, sequenti
   - **Verification Command**: `pnpm --filter @bukiebrainjobs/web type-check && pnpm --filter @bukiebrainjobs/web lint && pnpm --filter @bukiebrainjobs/web test`
   - **Execution Gate**: No implementation code until `/scope`, `/audit`, and `/architect` are completed and the required BW-003 specification package is approved.
 
-## Completed & Verified Slices
+## Completed & Verified Slices (native mobile entries are historical records deferred under FOUND-011)
 
 - [x] **MOB-OFFLINE-001 Native BrainWorker Offline Caching & Local Storage Preview (Item 4.4.4)**
   - **Status**: Implemented and verified on `feature/mobile-accepted-slices`.
   - **Spec**: `docs/specs/MOB-OFFLINE-001-native-offline-cache-preview.md` (Approved Specification).
   - **Accepted scope**: Pure domain models (`SimulatedNetworkMode`, `CacheSyncStatus`, `CachedRecordCategory`, `CachedRecordItem`, `OfflineCacheState`), sample records (`SAMPLE_CACHED_RECORDS`), offline cache preview components (`OfflineNoticeCard`, `NetworkToggleRow`, `CacheSyncSummaryCard`, `SyncTriggerButton`, `CachedRecordRow`, `CachedRecordsDrawer`, `OfflineCacheHeader`, `OfflineCacheSection`, and `useOfflineCacheState`) in `apps/mobile/app/brainworker/workspace-preview.tsx`.
-  - **Functional boundaries**: UI-only local preview. 48dp touch targets, concentric outer focus rings (`c.amber` with 2dp separation gap), semantic accessibility switch roles and hints, zero em dashes. Native SQLite database drivers, device filesystem persistence, and background sync daemons remain explicitly deferred to Phase 5.
+  - **Functional boundaries**: UI-only local preview. 48dp touch targets, concentric outer focus rings (`c.amber` with 2dp separation gap), semantic accessibility switch roles and hints, zero em dashes. Native SQLite database drivers, device filesystem persistence, and background sync daemons remain explicitly deferred under FOUND-011 with the native application.
   - **Verification completed**: 10/10 pure domain tests in `lib/offline-cache-preview.test.ts`, 11/11 contract tests in `app/offline-cache.test.ts`, all 374 mobile tests passing across 26 test files, mobile type-check clean (`tsc --noEmit`), monorepo type-check clean (7/7 packages).
 
 - [x] **MOB-BIO-001 Native Biometric Authentication Preview (Item 4.4.3)**
