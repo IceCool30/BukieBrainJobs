@@ -402,3 +402,28 @@ Project runtime baseline standardized on Node.js 24 LTS to align local, CI, depl
 **Affected areas:** `package.json`, `package-lock.json`, `.nvmrc`, `apps/web`, `services/socket-server`, `.github/workflows/`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.clinerules`, `README.md`, `docs/00-governance/TECHNICAL-BASELINE.md`, `docs/00-governance/REPOSITORY-STRUCTURE.md`, `docs/03-architecture/reference/TECH-SPEC-01-ARCHITECTURE-AND-TOOLCHAIN.md`, `docs/03-architecture/ARCH-003-GOOGLE-COLAB-COMPUTE-PIPELINE.md`, `docs/19-deployment-operations/REMOTE-EXECUTION-GUIDE.md`, and `docs/specs/00-engineering-loop.md`.
 
 **Source references:** `.nvmrc`, `package.json`, `.github/workflows/ci.yml`, `.github/workflows/deploy-web.yml`, and `docs/19-deployment-operations/REMOTE-EXECUTION-GUIDE.md`.
+
+---
+
+## Launch hardening audit (2026-12-16)
+
+### AUDIT-001: `semver` is pinned at 7.8.6 and production dependency audit runs in CI
+
+**Date:** 2026-12-16
+**Status:** Approved
+
+**Context:** The launch hardening audit slice closed out the workflow modernization and dependency hygiene work. `semver` 7.0.0 to 7.8.5 carries advisory GHSA-rfgr-cjwv-66j6 (Regular Expression Denial of Service in range parsing, moderate). The service worker build plugin `@serwist/next` pins `semver` at exactly `7.8.5`, and the patched version is not carried by any released `@serwist/next`, including 9.6.0. The npm binary installed on the working machine (11.16.0) does not apply `overrides` from `package.json` at all. That was proven by setting `overrides.semver` to the nonexistent `9.9.9`, which returned "up to date" and installed `semver` 7.8.5 anyway. Root-level and workspace-level override entries were both tested and neither was recorded in the lockfile.
+
+**Decision:**
+
+1. Pin `semver` at `7.8.6` as a root `devDependencies` version anchor, and record `node_modules/semver` at 7.8.6 in `package-lock.json` with the registry integrity hash. `npm audit` now reports 0 vulnerabilities. This matches how the repository already anchors `react` and `@types/react` at the root.
+2. Do not leave a `semver` override entry in `package.json`. This npm build ignores it, and a dead override would mislead the next maintainer.
+3. Add a `npm audit --omit=dev` step to the CI pipeline so a production dependency regression fails the build instead of passing silently.
+
+**Alternatives considered:** nested `overrides` under `@serwist/next` at the root and under `apps/web` (both proven inert here); upgrading `@serwist/next` to 9.6.0 (still pins `semver 7.8.5` exactly); removing `@serwist/next` (it is imported by `apps/web/next.config.mjs` and `apps/web/app/sw.ts`, so the build needs it); patching the package on disk (not reproducible from the repository).
+
+**Consequences:** The production dependency tree is clean, and the hoisted `semver` is the patched version. If a future re-resolution re-nests `semver 7.8.5` under `@serwist/next`, the production audit gate stays clean, and the full audit would surface the build-time copy again. The reasoning and the evidence are recorded in `docs/team/runs/launch-hardening-audit/report.md` and `docs/team/issues.md`.
+
+**Affected areas:** `package.json`, `package-lock.json`, `.github/workflows/ci.yml`, and this log.
+
+**Source references:** `npm audit`, `npm ls semver --all`, `package-lock.json`, and `docs/team/runs/launch-hardening-audit/report.md`.

@@ -29,6 +29,8 @@ Queued for user sign-off and cleanup. None of these block launch.
 | `apps/web/app/guarantee/page.tsx.bak` | deleted 13 Dec 2026 with owner approval | Removed before the `daa5302` push. |
 | `apps/web/hooks/useIsPwa.ts` and `useIsPwa.test.ts` | deleted 14 Dec 2026 with owner approval | Nothing imported the hook after the homepage split. Test count moved 1893 to 1890. |
 | ESLint warnings | 0 warnings, 0 errors (14 Dec 2026) | Lint cleanup worker removed 59 unused declarations, converted 3 images to `next/image`, suppressed 7 dynamic images and 1 hook-deps case with reasons. `npm run lint` prints `No ESLint warnings or errors`. |
+| `semver` re-nesting risk | open, tracked (16 Dec 2026) | `@serwist/next` pins `semver` at exactly `7.8.5` and no release carries 7.8.6. The npm binary on this workstation ignores `overrides` entirely (proven with a nonexistent `9.9.9` override that returned "up to date"), so the fix is a root `semver` 7.8.6 anchor plus the lock entry, recorded as AUDIT-001. `npm audit` is 0 vulnerabilities today. If a future re-resolution re-nests `semver 7.8.5` under `@serwist/next`, the production audit gate stays clean and the full audit surfaces it again. |
+| `ARCH-003` Colab pipeline doc | retired, historical (16 Dec 2026) | Kept with a supersession banner and a retired status. Content preserved, index description corrected. Not deleted without owner instruction. |
 
 ## Closed
 
@@ -58,8 +60,27 @@ Queued for user sign-off and cleanup. None of these block launch.
 - Backend, database, auth, payments, sockets. Recorded in `docs/scope.md` extension.
 - Native apps, already removed per CEO direction.
 
+## Launch hardening audit, closed 16 Dec 2026
+
+Evidence in `docs/team/runs/launch-hardening-audit/report.md`.
+
+| Area | Result with evidence |
+|---|---|
+| Second-opinion review | Invoked as a read-only subagent over the full working tree against `326750f`. Verdict READY conditional on three items, all cleared: the run report was already in the change set and is committed with it, the trailing whitespace in the `ARCH-003` banner is removed so `git diff --check HEAD` exits 0, and the contradictions it found were fixed. |
+| Second-opinion findings closed | Same defect class as the timer fixes applied in `CheckoutModal.tsx` (three uncleared `setTimeout` calls), fixed with two new tests. `QA-BASELINE.md` E2E rows now match `TECHNICAL-BASELINE.md`. The `reports/*.log` links in `docs/check-log.md` carry a dated artifact note. The orphaned `node_modules/@serwist/next/node_modules/.bin` shims left by the deleted nested semver were removed and `@serwist/next` resolves the hoisted 7.8.6. `AGENTS.md` now states the Git for Windows Bash requirement for the two `bash` commands. |
+| Dead code | 41 files and 6 dead symbols removed after a reference sweep found no live code, test, route, config, or manifest usage. Includes the trades board and its test, the pass-through middleware, the unused `lib/index.ts` barrel, dead icon sizes, the `windows11` tile set, tracked `__pycache__`, orphaned PWA/notifications hooks and modals, Expo-era verification scripts, and stale tracked artifacts. `getMockSession()` and `MockSessionUser` removed with zero callers. |
+| Security headers | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Cross-Origin-Opener-Policy: same-origin-allow-popups`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`, and `poweredByHeader: false`. Confirmed on the local production server. No app code uses geolocation, camera, or microphone, so the Permissions-Policy denies nothing the product needs. |
+| Standards guard | Fail closed on git discovery errors, walk errors, unreadable files, and a zero-file all-repo scan. CI runs it. All-repo scan passes across 408 production files. |
+| Timeout hygiene | Stale timers cleared before rescheduling and on unmount in `AuthScreen.tsx`, `MatchResultsScreen.tsx`, and `error.tsx`. |
+| Error copy | "We track these" removed from `app/error.tsx`. The page now says a retry often fixes it and, if it keeps happening, to return to the homepage or dashboard. |
+| Validation | `z.any()` replaced with `z.unknown()` on the three webhook payload records in `packages/validation/src/verificationSchemas.ts`. |
+| Dependency security | `npm audit` 0 vulnerabilities, `npm audit --omit=dev` 0 vulnerabilities. `semver` pinned at 7.8.6 as AUDIT-001. New CI step `npm audit --omit=dev`. |
+| Retired workflow docs | `AGENTS.md`, `CLAUDE.md`, `.clinerules`, `GEMINI.md`, `GROK.md`, the husky hook, `REMOTE-EXECUTION-GUIDE.md`, `TECHNICAL-BASELINE.md`, `WEB-004-SERVICE-DETAIL.md`, `.devcontainer/devcontainer.json`, `BRAND-GUIDE.md`, and `generate-assets.py` corrected to the local npm workflow. The Skill Gate with all ten skills stays intact and the guard proves it. `ARCH-003` marked retired, content preserved. |
+| Gates | Skill gate exit 0 and 23 of 23 regression tests. Lint 0 errors and 0 warnings. Type-check 5 workspaces. Web 126 files and 1891 tests, utils 2 files and 7 tests, validation 2 files and 42 tests. Production build exit 0. `npm audit` 0 vulnerabilities. `public/sw.js` 52,055 bytes, 0 backslash paths, 141 precache entries, 2 allowlisted images, `/offline` fallback present. |
+
 ## Next slice
 
-- BBJ-AUD-134: sync and rebuild on Google Cloud Shell with `gbuild`, confirm the regenerated `public/sw.js` uses forward-slash URLs and includes the `/offline` precache entry, then run the runtime offline check.
-- BBJ-AUD-H4: evaluate `.woff2` conversion for Inter and trim the preloaded weights.
-- Maintenance: await user approval to delete `apps/web/app/guarantee/page.tsx.bak` and retire the dead `useIsPwa` hook and its test. Clear the 73 ESLint warnings when a cleanup slice is scheduled.
+- Phase 5 Backend & Database Integration remains reserved for Mr. Solomon: production PostgreSQL migrations, Prisma client binding, and settlement webhooks.
+- Phase 5 handover list from the audit, recorded here and not touched: socket-server JWT, CORS, rate-limit, and Redis Cluster defects; the database client silent fake no-op fallback; the missing `packages/db/prisma/seed.ts` behind `db:seed`; dead socket handlers; and the unused `@bukiebrainjobs/store`, `next-auth`, and `socket.io-client` dependencies.
+- Wire an end-to-end test runner into the repository before any CI claim of browser coverage. Playwright and Maestro are not installed and `TECHNICAL-BASELINE.md` now records web E2E as deferred.
+- GitHub Actions stay blocked by the account billing lock. Vercel native deployment is unaffected.

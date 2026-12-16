@@ -67,7 +67,7 @@ This index is the canonical navigation map for all documentation in the BukieBra
 - `README.md`: Architecture hub and package boundary overview.
 - `ARCH-002-CONTRACT-DECISIONS.md`: Canonical decision record for production-first mock data contracts.
 - `ARCH-002-PRODUCTION-FIRST-MOCK-DATA-DEVELOPMENT-MODEL.md`: Full architectural specification for domain models and state machines.
-- `ARCH-003-GOOGLE-COLAB-COMPUTE-PIPELINE.md`: Google Colab GPU/TPU heavy-compute sandbox standards and integration.
+- `ARCH-003-GOOGLE-COLAB-COMPUTE-PIPELINE.md`: Retired Google Colab heavy-compute pipeline. Historical reference only; the local Windows workflow in `AGENTS.md` governs execution.
 - `reference/`: Supplied foundational specifications preserved for technical reference:
   - `TECH-SPEC-01-ARCHITECTURE-AND-TOOLCHAIN.md`: Toolchain and monorepo design.
   - `TECH-SPEC-02-27-INDEX.md` & `TECH-SPEC-02-27-CANONICAL-REGISTER.md`: Domain topic registers.
@@ -135,6 +135,6 @@ Governed by `/architect` [DECIDE] and `/develop` [BUILD] of the 9-Command Engine
 
 - `docs/16-security-compliance/SECURITY-BASELINE.md`: Authentication standards, input sanitization, and data isolation controls.
 - `docs/18-qa-testing/QA-BASELINE.md`: Testing tiers, coverage expectations, and quality gates.
-- `docs/19-deployment-operations/RELEASE-BASELINE.md`: CI/CD pipelines, Vercel deployments, and Codespace synchronization rules.
+- `docs/19-deployment-operations/RELEASE-BASELINE.md`: CI/CD pipelines, Vercel deployments, and release gates.
 - `docs/20-prompts/AGENT-EXECUTION-POLICY.md`: Operational policy governing AI coding agents.
 - `docs/21-decision-log/`: Material architectural decisions and feature-level design records.

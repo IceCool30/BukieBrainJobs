@@ -25,9 +25,12 @@ coverage/
 lh-report*/
 playwright-report/
 test-results/
+reports/
 apps/web/public/sw.js
 apps/web/public/sw.js.map
 apps/web/public/swe-worker*
+__pycache__/
+*.py[cod]
 
 # OS / editor
 .DS_Store

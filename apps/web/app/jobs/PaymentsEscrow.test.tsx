@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import {
   EscrowProtectionTracker,
   CheckoutModal,
@@ -242,6 +242,155 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
       expect(screen.getByText(/You are currently offline/i)).toBeInTheDocument();
       const payBtn = screen.getByRole('button', { name: /Pay ₦23,650 & Protect Booking/i });
       expect(payBtn).toBeDisabled();
+    });
+
+    it('shows a manual copy hint when clipboard access is denied for the virtual account number', async () => {
+      const sessionWithAccount: CheckoutSession = {
+        bookingId: 'book-copy-001',
+        checkoutReference: 'bbj-chk-copy-001',
+        totalPayableNaira: 23650,
+        availableMethods: ['bank_transfer'],
+        virtualAccount: {
+          bankName: 'Wema Bank',
+          accountNumber: '0129998888',
+          accountName: 'Bukie Escrow',
+          reconciliationNotes: 'Exact amount',
+        },
+        idempotencyKey: 'idem-copy-001',
+        expiresAt: new Date(Date.now() + 3600 * 1000).toISOString(),
+      };
+
+      const writeText = vi.fn().mockRejectedValue(new Error('Clipboard denied'));
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText },
+        configurable: true,
+      });
+
+      render(
+        <CheckoutModal
+          isOpen={true}
+          onClose={vi.fn()}
+          bookingId="book-copy-001"
+          serviceTitle="Plumbing Repair"
+          workerName="Emeka Obi"
+          pricing={samplePricing}
+          session={sessionWithAccount}
+          onVerifyPayment={vi.fn()}
+          onCheckStatus={vi.fn()}
+          onSuccess={vi.fn()}
+        />
+      );
+
+      fireEvent.click(screen.getByRole('tab', { name: /Transfer/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Copy account number/i }));
+
+      await waitFor(() => {
+        expect(screen.getByText(/Could not copy automatically/i)).toBeInTheDocument();
+      });
+      expect(writeText).toHaveBeenCalledWith('0129998888');
+    });
+
+    it('clears the copied indicator once the confirmation window passes', async () => {
+      vi.useFakeTimers();
+      try {
+        const sessionWithAccount: CheckoutSession = {
+          bookingId: 'book-copy-002',
+          checkoutReference: 'bbj-chk-copy-002',
+          totalPayableNaira: 23650,
+          availableMethods: ['bank_transfer'],
+          virtualAccount: {
+            bankName: 'Wema Bank',
+            accountNumber: '0129998888',
+            accountName: 'Bukie Escrow',
+            reconciliationNotes: 'Exact amount',
+          },
+          idempotencyKey: 'idem-copy-002',
+          expiresAt: new Date(Date.now() + 3600 * 1000).toISOString(),
+        };
+
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        Object.defineProperty(navigator, 'clipboard', {
+          value: { writeText },
+          configurable: true,
+        });
+
+        render(
+          <CheckoutModal
+            isOpen={true}
+            onClose={vi.fn()}
+            bookingId="book-copy-002"
+            serviceTitle="Plumbing Repair"
+            workerName="Emeka Obi"
+            pricing={samplePricing}
+            session={sessionWithAccount}
+            onVerifyPayment={vi.fn()}
+            onCheckStatus={vi.fn()}
+            onSuccess={vi.fn()}
+          />
+        );
+
+        fireEvent.click(screen.getByRole('tab', { name: /Transfer/i }));
+        await act(async () => {
+          fireEvent.click(screen.getByRole('button', { name: /Copy account number/i }));
+        });
+
+        expect(screen.getByRole('status')).toHaveTextContent(/Account number copied/i);
+
+        await act(async () => {
+          vi.advanceTimersByTime(2500);
+        });
+
+        expect(screen.queryByText(/Account number copied/i)).not.toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('cancels the verified-payment redirect when the modal unmounts first', async () => {
+      vi.useFakeTimers();
+      try {
+        const onSuccess = vi.fn();
+        const mockVerify = vi.fn().mockResolvedValue({ status: 'verified' });
+        const sessionForCard: CheckoutSession = {
+          bookingId: 'book-pay-001',
+          checkoutReference: 'bbj-chk-pay-001',
+          totalPayableNaira: 23650,
+          availableMethods: ['card'],
+          idempotencyKey: 'idem-pay-001',
+          expiresAt: new Date(Date.now() + 3600 * 1000).toISOString(),
+        };
+
+        const { unmount } = render(
+          <CheckoutModal
+            isOpen={true}
+            onClose={vi.fn()}
+            bookingId="book-pay-001"
+            serviceTitle="Air Conditioner Servicing"
+            workerName="Emeka Okafor"
+            pricing={samplePricing}
+            session={sessionForCard}
+            onVerifyPayment={mockVerify}
+            onCheckStatus={vi.fn()}
+            onSuccess={onSuccess}
+          />
+        );
+
+        await act(async () => {
+          fireEvent.click(screen.getByRole('button', { name: /Pay ₦23,650 & Protect Booking/i }));
+        });
+        expect(mockVerify).toHaveBeenCalledTimes(1);
+        expect(onSuccess).not.toHaveBeenCalled();
+
+        unmount();
+
+        await act(async () => {
+          vi.advanceTimersByTime(1200);
+        });
+
+        expect(onSuccess).not.toHaveBeenCalled();
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 
@@ -507,6 +656,70 @@ describe('WEB-015 Customer Payments & Escrow UX (Component Integration)', () => 
       await waitFor(() => {
         expect(screen.getByRole('dialog', { name: /Complete Payment to Authorize Service/i })).toBeInTheDocument();
       });
+    });
+
+    it('reuses the same idempotency key across repeated checkout attempts for one booking', async () => {
+      const testController = getPaymentTestController();
+      const idempotentActivity: CustomerActivityItem = {
+        ...mockConfirmedActivity,
+        id: 'act-confirmed-idem-001',
+      };
+      testController.setMockBookingState(idempotentActivity.id, {
+        jobStatus: 'CONFIRMED',
+        escrowStatus: 'unfunded',
+        customerId: mockUser.id,
+      });
+
+      const repo = paymentRepoModule.getCustomerPaymentRepository();
+      const initiateSpy = vi.spyOn(repo, 'initiateCheckout');
+
+      render(<LifecycleStateSurface activity={idempotentActivity} />);
+
+      const fundBtn = await screen.findByRole('button', { name: /Pay & Protect/i });
+      fireEvent.click(fundBtn);
+      await screen.findByRole('dialog', { name: /Complete Payment to Authorize Service/i });
+
+      fireEvent.click(screen.getByRole('button', { name: /Close checkout modal/i }));
+      await waitFor(() => {
+        expect(
+          screen.queryByRole('dialog', { name: /Complete Payment to Authorize Service/i })
+        ).not.toBeInTheDocument();
+      });
+
+      fireEvent.click(screen.getByRole('button', { name: /Pay & Protect/i }));
+      await screen.findByRole('dialog', { name: /Complete Payment to Authorize Service/i });
+
+      expect(initiateSpy).toHaveBeenCalledTimes(2);
+      const firstKey = initiateSpy.mock.calls[0]?.[1]?.idempotencyKey;
+      const secondKey = initiateSpy.mock.calls[1]?.[1]?.idempotencyKey;
+      expect(firstKey).toBe(`idem-chk-${idempotentActivity.id}`);
+      expect(secondKey).toBe(firstKey);
+    });
+
+    it('shows an error alert instead of failing silently when checkout cannot start', async () => {
+      const testController = getPaymentTestController();
+      const failingActivity: CustomerActivityItem = {
+        ...mockConfirmedActivity,
+        id: 'act-confirmed-fail-001',
+      };
+      testController.setMockBookingState(failingActivity.id, {
+        jobStatus: 'CONFIRMED',
+        escrowStatus: 'unfunded',
+        customerId: mockUser.id,
+      });
+
+      render(<LifecycleStateSurface activity={failingActivity} />);
+
+      const fundBtn = await screen.findByRole('button', { name: /Pay & Protect/i });
+      testController.setOffline(true);
+      fireEvent.click(fundBtn);
+
+      await waitFor(() => {
+        expect(screen.getByRole('alert')).toHaveTextContent(/Could not start checkout/i);
+      });
+      expect(
+        screen.queryByRole('dialog', { name: /Complete Payment to Authorize Service/i })
+      ).not.toBeInTheDocument();
     });
 
     it('displays CompletionInspectionCard when jobStatus is PENDING_COMPLETION and escrow is held_in_escrow', async () => {

@@ -1,10 +1,11 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import JobsScreen from '../../components/jobs/JobsScreen';
 import * as authStorage from '../../lib/auth/storage';
 import { AuthUser } from '../../lib/auth/types';
 import { CustomerActivityItem } from '@bukiebrainjobs/types';
+import * as jobsRepositoryModule from '../../lib/jobs/repository';
 import { resetCustomerActivityRepository } from '../../lib/jobs/repository';
 
 // Mock Next.js navigation
@@ -538,6 +539,33 @@ describe('WEB-011 JobsScreen Component (TDD)', () => {
     expect(screen.getByText('Your activity will appear here')).toBeInTheDocument();
     expect(screen.queryByText('Inverter Backup & Battery Inspection')).not.toBeInTheDocument();
     expect(screen.queryByText('BKG-77210')).not.toBeInTheDocument();
+  });
+
+  it('keeps the partial failure notice and shows an alert when retry cannot reach the activity service', async () => {
+    mockSearchParams = new URLSearchParams('state=partial_failure');
+    const getActivities = vi.fn().mockRejectedValue(new Error('Activity service unavailable'));
+    const repoSpy = vi
+      .spyOn(jobsRepositoryModule, 'getCustomerActivityRepository')
+      .mockReturnValue({
+        getActivities,
+      } as unknown as ReturnType<typeof jobsRepositoryModule.getCustomerActivityRepository>);
+
+    render(<JobsScreen />);
+
+    const retryBtn = screen.getByRole('button', { name: /Retry active work/i });
+    fireEvent.click(retryBtn);
+
+    await waitFor(() => {
+      const alerts = screen.getAllByRole('alert');
+      expect(
+        alerts.some((alert) =>
+          /activity could not be refreshed/i.test(alert.textContent ?? '')
+        )
+      ).toBe(true);
+    });
+    expect(screen.getByText(/Could not refresh active work/i)).toBeInTheDocument();
+
+    repoSpy.mockRestore();
   });
 });
 

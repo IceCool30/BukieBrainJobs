@@ -229,6 +229,29 @@ describe('WEB-018 Notification UI States & Push UX (STA-001 through STA-013)', (
         expect(pushAdapter.requestedCount).toBe(1);
       });
     });
+
+    it('announces an error instead of failing silently when the push permission request rejects', async () => {
+      ctrl.seed([FIXTURE_NOTIF_BOOKING_CONFIRMED]);
+      pushAdapter.setPermission('default');
+      vi.spyOn(pushAdapter, 'requestPermission').mockRejectedValueOnce(
+        new Error('Permission request failed')
+      );
+
+      render(
+        <NotificationCenter
+          customerId={FIXTURE_CUSTOMER_A}
+          repository={repo}
+          pushAdapter={pushAdapter}
+        />
+      );
+
+      const enableBtn = await screen.findByRole('button', { name: /enable notifications/i });
+      fireEvent.click(enableBtn);
+
+      await waitFor(() => {
+        expect(screen.getByRole('status')).toHaveTextContent(/could not enable notifications/i);
+      });
+    });
   });
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -1,7 +1,9 @@
 # ARCH-003: Google Colab Heavy-Compute Pipeline
 
+> **Supersession notice, 16 December 2026:** The owner retired the external-compute workflow. Google Cloud Shell, GitHub Codespaces, and the Colab CLI are no longer part of the execution path, and `AGENTS.md` no longer routes work to them. Installs, lint, type-check, tests, and builds run locally on the Windows workstation described in `AGENTS.md` and `docs/19-deployment-operations/REMOTE-EXECUTION-GUIDE.md`. This document is retained as a historical record of the retired pipeline. Do not follow its execution instructions.
+
 **Document ID:** ARCH-003  
-**Status:** Approved & Active  
+**Status:** Retired (historical reference)
 **Author:** Antigravity / BukieBrainJobs Core Team  
 **Governing Skill:** `mr-solomon-nine-command-engineering-loop`  
 

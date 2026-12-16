@@ -6,7 +6,7 @@
 // - docs/specs/WEB-018-architecture-contract.md (Section 2 & 3)
 
 import React from 'react';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { NotificationCenter } from './NotificationCenter';
 import {
@@ -297,6 +297,32 @@ describe('WEB-018 NotificationCenter Feed & Category Tabs (FED-001 through FED-0
       fireEvent.keyDown(msgPayTab, { key: 'ArrowLeft', code: 'ArrowLeft' });
       expect(document.activeElement).toBe(bookingsTab);
       expect(bookingsTab).toHaveAttribute('aria-selected', 'true');
+    });
+  });
+
+  describe('FED-012: Mark-as-read failure rolls back the optimistic update', () => {
+    it('restores the unread indicator and announces the failure when the repository call rejects', async () => {
+      ctrl.seed(FIXTURE_NOTIFICATIONS_CUSTOMER_A);
+      const unreadFixture = FIXTURE_NOTIFICATIONS_CUSTOMER_A.find((item) => !item.isRead);
+      expect(unreadFixture).toBeDefined();
+      if (!unreadFixture) return;
+
+      const markAsReadSpy = vi
+        .spyOn(repo, 'markAsRead')
+        .mockRejectedValueOnce(new Error('write failed'));
+
+      render(<NotificationCenter customerId={FIXTURE_CUSTOMER_A} repository={repo} />);
+      await screen.findAllByTestId(/^notification-card-/);
+      expect(screen.getAllByTestId('unread-indicator')).toHaveLength(6);
+
+      fireEvent.click(screen.getByTestId(`notification-card-${unreadFixture.id}`));
+
+      await waitFor(() => {
+        expect(screen.getByRole('status')).toHaveTextContent(/failed to mark notification as read/i);
+      });
+
+      expect(markAsReadSpy).toHaveBeenCalledWith(FIXTURE_CUSTOMER_A, unreadFixture.id);
+      expect(screen.getAllByTestId('unread-indicator')).toHaveLength(6);
     });
   });
 });

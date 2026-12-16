@@ -86,8 +86,8 @@ Job status mutations must use the approved `canTransition()` state-machine rule.
 - Unit: Vitest
 - Integration: Vitest + Prisma test client
 - API: Supertest + Next.js test utilities
-- Web E2E: Playwright
-- Mobile E2E: Maestro
+- Web E2E: Deferred until a runner is approved and wired into the repository
+- Mobile E2E: Deferred with the native application
 - Real-time: Socket.io test client
 
 ## Infrastructure principle

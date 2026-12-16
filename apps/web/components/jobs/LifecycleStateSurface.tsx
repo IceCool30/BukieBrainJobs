@@ -190,6 +190,7 @@ export function LifecycleStateSurface({
   const [isDisputeModalOpen, setIsDisputeModalOpen] = useState(false);
   const [receiptData, setReceiptData] = useState<PaymentReceipt | null>(null);
   const [isPaymentActionPending, setIsPaymentActionPending] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   // Authenticated customer resolution
   const user = getMockAuthenticatedUser();
@@ -240,18 +241,19 @@ export function LifecycleStateSurface({
 
   const handleOpenCheckout = async () => {
     const repo = getCustomerPaymentRepository();
+    setCheckoutError(null);
     try {
       const session = await repo.initiateCheckout(
         customerId,
         {
           bookingId: activity.id,
-          idempotencyKey: `idem-chk-${activity.id}-${Date.now()}`,
+          idempotencyKey: `idem-chk-${activity.id}`,
         }
       );
       setPaymentContext((prev) => (prev ? { ...prev, activeCheckoutSession: session } : null));
       setIsCheckoutModalOpen(true);
     } catch {
-      // Fail-closed
+      setCheckoutError('Could not start checkout. Check your connection and try again.');
     }
   };
 
@@ -489,6 +491,16 @@ export function LifecycleStateSurface({
                 <AnimatedShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Pay & Protect (₦{paymentContext.pricing.totalPayableNaira.toLocaleString()})</span>
               </button>
+            </div>
+          )}
+
+          {checkoutError && (
+            <div
+              role="alert"
+              className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-dim)] p-3 text-xs text-[var(--danger)] flex items-start gap-2"
+            >
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{checkoutError}</span>
             </div>
           )}
 

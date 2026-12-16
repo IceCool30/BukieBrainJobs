@@ -11,8 +11,8 @@
 | Unit | Vitest | Pure functions, utilities, state transitions, pricing and matching |
 | Integration | Vitest + Prisma test client | Services and database behavior |
 | API | Supertest + Next.js test utilities | Route handlers and external-service boundaries |
-| Web E2E | Playwright | Critical browser journeys |
-| Mobile E2E | Maestro | Critical mobile journeys |
+| Web E2E | Deferred until a runner is approved and wired in | Critical browser journeys |
+| Mobile E2E | Deferred with the native application | Critical mobile journeys |
 | Real-time | Socket.io test client | Chat and job-event behavior |
 
 ## Mandatory Critical Cases

@@ -2,8 +2,8 @@
 """Generate the canonical BukieBrainJobs brand assets from the approved B master.
 
 The reusable logo keeps transparent pixels outside the white rounded tile. Installed
-web, PWA, Apple, and Windows icons use an opaque white canvas so platform masks do
-not introduce an unintended dark or coloured background.
+web, PWA, and Apple icons use an opaque white canvas so platform masks do not
+introduce an unintended dark or coloured background.
 """
 from base64 import b64encode
 from io import BytesIO
@@ -17,7 +17,6 @@ BANNER = ASSETS / "wordmark-banner-2280.png"
 WEB_ROOT = ROOT / "apps/web/public"
 WEB_IMG = WEB_ROOT / "images"
 WEB_ICONS = WEB_ROOT / "icons"
-MOBILE = ROOT / "apps/mobile/assets/images"
 
 
 def opaque(image):
@@ -40,13 +39,11 @@ def main():
     badge = Image.open(SOURCE).convert("RGBA")
     banner = Image.open(BANNER).convert("RGBA")
 
-    for size in (64, 128, 192, 256, 384, 512):
+    for size in (192, 512):
         save(opaque(resized(badge, size)), WEB_ICONS / f"icon-{size}x{size}.png")
     for size in (192, 512):
         save(opaque(resized(badge, size)), WEB_ICONS / f"icon-maskable-{size}x{size}.png")
     save(opaque(resized(badge, 180)), WEB_ICONS / "apple-touch-icon-180x180.png")
-    for size, name in ((71, "SmallTile.scale-100.png"), (150, "Square150x150Logo.scale-100.png"), (44, "Square44x44Logo.scale-100.png"), (310, "LargeTile.scale-100.png")):
-        save(opaque(resized(badge, size)), WEB_ICONS / "windows11" / name)
 
     favicon = opaque(resized(badge, 256))
     favicon.save(WEB_ROOT / "favicon.ico", sizes=((16, 16), (32, 32), (48, 48), (64, 64)))
@@ -65,14 +62,7 @@ def main():
     canvas.paste(og.convert("RGB"), (0, (630 - og.height) // 2))
     save(canvas, WEB_IMG / "og-banner-1200x630.png")
 
-    for size, name in ((192, "logo-icon.png"), (512, "logo-main.png"), (600, "logo-hero.png")):
-        save(resized(badge, size), MOBILE / name)
-    save(banner, MOBILE / "wordmark-banner.png")
-    splash = Image.new("RGBA", (1024, 1024), "#FFFFFF")
-    splash.alpha_composite(resized(badge, 512), (256, 256))
-    save(splash, MOBILE / "splash-icon.png")
-
-    for name in ("icon-72x72.png", "icon-96x96.png", "icon-144x144.png", "icon-152x152.png"):
+    for name in ("icon-64x64.png", "icon-72x72.png", "icon-96x96.png", "icon-128x128.png", "icon-144x144.png", "icon-152x152.png", "icon-256x256.png", "icon-384x384.png"):
         path = WEB_ICONS / name
         if path.exists():
             path.unlink()

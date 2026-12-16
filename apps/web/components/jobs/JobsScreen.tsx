@@ -65,20 +65,28 @@ export default function JobsScreen() {
 
   // Retry handler for partial failure: re-reads scoped repository and clears partial failure flag
   const handleRetryPartialFailure = useCallback(() => {
-    setPartialFailureCleared(true);
-    if (currentUser?.id) {
-      const repo = getCustomerActivityRepository();
-      if (repo instanceof MockCustomerActivityRepository) {
-        setActivitiesList(repo.getSynchronousActivities(currentUser.id));
-      } else {
-        repo
-          .getActivities(currentUser.id)
-          .then((items) => {
-            setActivitiesList(items);
-          })
-          .catch(() => {});
-      }
+    if (!currentUser?.id) {
+      setPartialFailureCleared(true);
+      return;
     }
+    const repo = getCustomerActivityRepository();
+    if (repo instanceof MockCustomerActivityRepository) {
+      setActivitiesList(repo.getSynchronousActivities(currentUser.id));
+      setPartialFailureCleared(true);
+      setMutationError(null);
+      return;
+    }
+    setMutationError(null);
+    repo
+      .getActivities(currentUser.id)
+      .then((items) => {
+        setActivitiesList(items);
+        setPartialFailureCleared(true);
+      })
+      .catch(() => {
+        setPartialFailureCleared(false);
+        setMutationError('Activity could not be refreshed. Check your connection and try again.');
+      });
   }, [currentUser]);
 
   // Notice dialog for future capability placeholders
@@ -99,9 +107,14 @@ export default function JobsScreen() {
   useEffect(() => {
     if (!currentUser?.id) return;
     const repo = getCustomerActivityRepository();
-    repo.getActivities(currentUser.id).then((items) => {
-      setActivitiesList(items);
-    });
+    repo
+      .getActivities(currentUser.id)
+      .then((items) => {
+        setActivitiesList(items);
+      })
+      .catch(() => {
+        setMutationError('Activity could not be refreshed. Check your connection and try again.');
+      });
   }, [currentUser]);
 
   // Sync URL query params on mount & searchParams changes
@@ -366,6 +379,15 @@ export default function JobsScreen() {
             <JobsPartialFailureNotice
               onRetry={handleRetryPartialFailure}
             />
+          )}
+
+          {mutationError && (
+            <div
+              role="alert"
+              className="mb-4 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-dim)] p-3 text-xs text-[var(--danger)]"
+            >
+              {mutationError}
+            </div>
           )}
 
           {/* Activity Filter Bar with Stable Tab Counts */}

@@ -98,7 +98,7 @@ The route must provide semantic heading order, descriptive image alternative tex
 ### Quality gates
 
 - [ ] Focused route or pure-helper tests prove the new service-detail lookup and booking URL behavior.
-- [ ] `pnpm install --frozen-lockfile`, `pnpm run db:generate`, `pnpm turbo type-check`, `pnpm turbo lint`, `pnpm turbo run build --filter @bukiebrainjobs/web`, `pnpm test`, and `git diff --check` pass.
+- [ ] `npm ci`, `npm run db:generate`, `npm run type-check`, `npm run lint`, `npm run build`, `npm test`, and `git diff --check` pass.
 - [ ] Browser verification covers a valid detail route, an invalid route, the booking transition, desktop, and mobile.
 - [ ] Documentation, mock-data boundary, and any material decision entry are updated in the same change set.
 

@@ -2,7 +2,7 @@
 
 **Status:** Authoritative source of truth for brand assets. Approved by founder, Solomon Bukie (Aug 12, 2026).
 
-This document governs all brand asset usage across the web app, mobile app, documentation, and marketing materials. All developers and agents MUST pull logos from the folders defined below. Do NOT recreate, trace, generate, or redesign logos. Use the canonical sizes already provided.
+This document governs all brand asset usage across the web app, PWA, documentation, and marketing materials. The native mobile application is deferred, and its assets are not part of the current repository. All developers and agents MUST pull logos from the folders defined below. Do NOT recreate, trace, generate, or redesign logos. Use the canonical sizes already provided.
 
 > **Scope note, 29 October 2026:** This guide remains authoritative for approved logo files, asset handling, and brand identity. Its color examples do not define current web/PWA component tokens. Use `.agents/skills/bukiebrainjobs-outlier-design-system/SKILL.md` for web/PWA appearance and THEME-001 for theme mechanics. Native visual restyling remains separately scoped.
 
@@ -31,21 +31,20 @@ The masters live in `docs/06-brand/assets/`. They are the highest-resolution ori
 
 | App | Folder | Contents |
 |---|---|---|
-| Web | `apps/web/public/` | `favicon.ico` (multi-size 16/32/48/64) |
-| Web | `apps/web/public/icons/` | `icon-{64..512}.png`, `icon-maskable-{192,512}.png`, `apple-touch-icon-180x180.png`, `windows11/*` |
+| Web | `apps/web/public/` | `favicon.ico` (multi-size 16/32/48/64), `favicon.svg` |
+| Web | `apps/web/public/icons/` | `icon-192x192.png`, `icon-512x512.png`, `icon-maskable-192x192.png`, `icon-maskable-512x512.png`, `apple-touch-icon-180x180.png` |
 | Web | `apps/web/public/images/` | `logo-icon.png` (192), `logo-mark-384.png` (384), `logo-badge-512.png`, `wordmark-banner-tight.png` (1888x454, canonical), `wordmark-banner-2280.png` (master), `og-banner-1200x630.png` |
-| Mobile | `apps/mobile/assets/images/` | `logo-icon.png`, `logo-main.png` (512), `logo-hero.png` (600), `wordmark-banner.png` (2280), `splash-icon.png` (1024) |
 
 ## Usage Rules
 
 1. **Preferred lockup:** the landscape wordmark (`wordmark-banner-tight.png`) is preferred wherever the brand appears prominently on the website. It contains the full company name and should not be cropped.
-2. **Icons and favicons:** always generated from `logo-appicon-3d-2048.png` using `generate-assets.py`, never from the flat variants. Reusable logo images retain transparency outside the white rounded tile. Installed web, PWA, Apple, and Windows icons use an opaque white canvas so platforms do not add an unintended dark or coloured background.
+2. **Icons and favicons:** always generated from `logo-appicon-3d-2048.png` using `generate-assets.py`, never from the flat variants. Reusable logo images retain transparency outside the white rounded tile. Installed web, PWA, and Apple icons use an opaque white canvas so platforms do not add an unintended dark or coloured background.
 3. **Wordmark artwork shape:** the canonical asset has an intrinsic corner radius of about 13% of its height. Preserve the asset without recropping or reshaping it, but do not use its geometry as a rule for page components. Current component radii follow the Outlier skill.
 4. **Independent white container:** the canonical `wordmark-banner-tight.png` is the white container with the badge and text only. It has no surrounding background or baked canvas. When placed on navy surfaces (Navbar, Footer), let the component's own background show around it; do not wrap it in an extra white box. Older versions that include a large baked white or shadowed canvas must not be used.
 5. **Dark background alternative:** do not introduce a separate coloured field around the B. Use the approved rounded white tile and let the surrounding surface remain visible through its transparent outer edges.
 6. **Social sharing / OpenGraph:** use `og-banner-1200x630.png` (1200x630, the minimum OG size), built from the landscape wordmark on a white canvas.
 7. **No re-creation:** if a size not listed here is needed, add it via `generate-assets.py`, then update this table.
-8. **Cleanup rule:** only the canonical sizes listed above should exist in `public/` and `assets/images/`. Older unused sizes should be deleted, and duplicated uploads should never be committed.
+8. **Cleanup rule:** only the canonical sizes listed above should exist in `apps/web/public/`. Older unused sizes should be deleted, and duplicated uploads should never be committed.
 
 ## Brand Identity Colors, Not UI Tokens
 

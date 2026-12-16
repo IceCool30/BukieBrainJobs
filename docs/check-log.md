@@ -314,6 +314,7 @@ This file records verification checks executed across the codebase under `/check
   - Monorepo build: `pnpm --filter @bukiebrainjobs/web build` passed with exit code 0 (`reports/build.log`).
   - Full web test suite: 126/126 test files passed, 1,879/1,879 tests passed with 0 failures (`reports/full-web-suite.log`).
   - Skill gate guard: `bash scripts/check-skill-gate.sh` and `node --test scripts/check-skill-gate.test.mjs` passed 22/22.
+  - Artifact note, 16 December 2026: the `reports/type-check.log`, `reports/lint.log`, `reports/build.log`, and `reports/full-web-suite.log` files cited in the four lines above were removed as tracked clutter in the launch hardening audit, and `reports/` is now ignored. The quoted command results stand; the log files no longer exist on disk.
   - Punctuation hygiene: Strictly zero em dashes, en dashes, or double hyphens.
 
 ## 2026-10-29: Outlier Design Authority and Mandatory Skill Gate

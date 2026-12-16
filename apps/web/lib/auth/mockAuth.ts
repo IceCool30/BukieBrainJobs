@@ -232,14 +232,3 @@ export async function mockResetPassword(
     message: 'Your password has been successfully updated. You can now sign in.',
   };
 }
-
-export function getMockSession(): { user: import('./types').MockSessionUser } {
-  return {
-    user: {
-      id: 'user_1',
-      name: 'Dr. Tunde Fashola',
-      role: 'client',
-    },
-  };
-}
-

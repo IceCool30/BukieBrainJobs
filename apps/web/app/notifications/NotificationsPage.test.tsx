@@ -162,6 +162,29 @@ describe('WEB-018 Route Integration, Bell Badge & Placeholder Retirement (INT-00
       const badge = await screen.findByTestId('notification-bell-badge');
       expect(badge).toHaveTextContent('99+');
     });
+
+    it('announces when the unread count cannot be loaded instead of presenting it as zero', async () => {
+      const harness = createNotificationTestHarness();
+      vi.spyOn(harness.repository, 'getUnreadCount').mockRejectedValue(
+        new Error('Network unavailable')
+      );
+
+      render(
+        <NotificationBell
+          customerId={mockCustomerUser.id}
+          repository={harness.repository}
+        />
+      );
+
+      const bell = await screen.findByTestId('notification-bell');
+      await waitFor(() => {
+        expect(bell).toHaveAttribute(
+          'aria-label',
+          'Notifications. Unread count unavailable.'
+        );
+      });
+      expect(screen.queryByTestId('notification-bell-badge')).not.toBeInTheDocument();
+    });
   });
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

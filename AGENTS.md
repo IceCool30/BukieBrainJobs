@@ -20,55 +20,31 @@ This file defines the standards and operational map every contributor must follo
 ## Core Commands
 - **Install**: `npm install`
 - **Dev (Web)**: `npm run dev` (runs `apps/web` on port 3000)
-- **Typecheck**: `gcheck` (execute `npm run type-check` on Google Cloud Shell)
-- **Test**: `gtest [args]` (execute Vitest on Google Cloud Shell) or `ctest` (fallback Codespace)
-- **Build**: `gbuild [args]` (execute the Next.js build on Google Cloud Shell) or `cbuild` (fallback Codespace)
-- **Remote Sync**: `gsync <branch>` (Google Cloud Shell: fetches and resets to `origin/<branch>`)
-- **Remote Exec**: `gexec "<command>"` (execute arbitrary shell command on Google Cloud Shell)
-- **Remote SSH**: `gssh` (interactive session on Google Cloud Shell) or `cssh` (fallback Codespace)
-- **Vibe on Cloud**: `gvibe` (execute Mistral Vibe on Google Cloud Shell)
+- **Typecheck**: `npm run type-check`
+- **Lint**: `npm run lint`
+- **Test**: `npm test` or `npm run test --workspace=apps/web -- <path>`
+- **Build**: `npm run build`
+- **Production Start**: `npm run start`
+- **Production Standards Guard**: `python scripts/check-production-standards.py`
+- **Skill Gate Guard**: `bash scripts/check-skill-gate.sh` (on Windows, run through the Git for Windows Bash, since `bash` is not on this workstation's PATH by default)
+- **Skill Gate Regression Tests**: `node --test scripts/check-skill-gate.test.mjs` (same Git for Windows Bash requirement, because the test spawns `bash`)
+- **Database Generate**: `npm run db:generate`
 - **PR Checks / Vercel**: `gh pr checks <pr#>` and `gh pr view <pr#> --json statusCheckRollup`
-- **Database Generate**: `npm run db:generate` (execute on Google Cloud Shell / Codespace)
 - **Loop Status**: `bash scripts/nine-status.sh` or `npm run loop:status`
-- **Canonical Remote Guide**: `docs/19-deployment-operations/REMOTE-EXECUTION-GUIDE.md`
+- **Execution Guide**: `docs/19-deployment-operations/REMOTE-EXECUTION-GUIDE.md`
 
 ## Environment & Execution Constraints
-- **Local Environment**: Termux on Android. Strict physical RAM limits and aggressive Android Low Memory Killer (LMK).
-- **Primary Cloud Compute (100% Free / $0)**: Google Cloud Shell VM via `gcloud cloud-shell ssh` (tied to `solomonogarbukie@gmail.com`).
-- **Paid Fallback Compute**: Cloud Codespace `effective-fishstick-x5qwp6wrrp64fxwx` (4 cores, 16 GB RAM, Ubuntu 22.04 LTS).
-- **Heavy Compute Sandbox (Google Colab CLI)**:
-  - Ephemeral cloud GPU/TPU environments provisioned via the universal `colab` CLI.
-  - Dedicated strictly to heavy data operations: Gemini prompt stress-testing, deterministic synthetic seeding, asset/media processing, and dispatch math.
-  - Full operational protocol governed by `docs/03-architecture/ARCH-003-GOOGLE-COLAB-COMPUTE-PIPELINE.md`.
+- **Primary Workstation**: Windows PC with Node.js 24 LTS and npm 11.x workspaces. Run install, lint, type-check, tests, and builds locally on this machine.
+- **Cloud Shell Retired**: The earlier Termux, Google Cloud Shell (`gcheck`, `gbuild`, `gtest`, `gsync`, `gexec`, `gvibe`, `gssh`), GitHub Codespaces, and Colab workflow is retired. Do not depend on those wrappers or remote paths.
 - **Execution Pipeline**:
-  - NEVER run heavy commands locally on Termux (`npm run build`, `tsc --noEmit`, `npm run type-check`, `npm test`). Doing so triggers Android LMK `SIGKILL` (exit 137).
-  - **PRIMARY: Dispatch Builds and Tests to Google Cloud Shell**:
-    Always use the free Google Cloud Shell compute layer as the primary execution venue:
-    ```bash
-    gsync   # Syncs git branch to Google Cloud Shell (resets to origin/<branch>)
-    gcheck  # Runs npm run type-check on Google Cloud Shell
-    gtest   # Runs npm test on Google Cloud Shell (supports test path args)
-    gbuild  # Runs npm run build on Google Cloud Shell (supports build args)
-    gexec   # Runs arbitrary command inside ~/BukieBrainJobs on Google Cloud Shell
-    gvibe   # Runs vibe CLI on Google Cloud Shell
-    gssh    # Opens interactive session on Google Cloud Shell
-    ```
-  - **The 5-Step Synchronization Pipeline**:
-    1. Edit code locally on Termux.
-    2. Commit and push from Termux (`git add <files> && git commit -m "..." && git push origin <branch>`).
-    3. Sync Google Cloud Shell (`gsync <branch>`).
-    4. Run verification on Google Cloud Shell (`gcheck`, `gtest <path>`, `gbuild`).
-    5. Check GitHub CI and Vercel preview status on GitHub (`gh pr checks <pr#>`).
-  - **Vercel Deployments**: Vercel triggers automatically on `git push origin <branch>` via GitHub integration. Do not run unauthenticated `vercel` CLI commands; inspect deployment results with `gh pr checks <pr#>`. If CLI access is needed, supply `--token <token>` or export `VERCEL_TOKEN=<token>`.
-  - **SSH Tunnel Logs**: Output like `Listening on local port [xxxxx]` and `Tunnel stopped` are normal gcloud SSH connection logs. Wait 2 to 5 seconds for remote output.
-  - **FALLBACK: Cloud Codespace**:
-    Use GitHub Codespaces only when Cloud Shell is unreachable or during maintenance:
-    ```bash
-    ctest   # Runs npm test on Codespace
-    cbuild  # Runs npm run build on Codespace
-    cssh    # Opens SSH session to Codespace
-    ```
-    Codespace Dispatch: `gh codespace ssh -c effective-fishstick-x5qwp6wrrp64fxwx -- "cd /workspaces/BukieBrainJobs && <COMMAND>"`
+  1. Edit files locally.
+  2. Run the focused test file while iterating.
+  3. Run `python scripts/check-production-standards.py`, `npm run type-check`, `npm run lint`, `npm test`, and `npm run build`.
+  4. When PWA precache or build config changes, inspect `apps/web/public/sw.js` for forward-slash URLs, the image allowlist, and the `/offline` entry.
+  5. For runtime changes, start the local production server (`npm run start`) and verify critical routes and response headers.
+  6. Commit and push to the active branch. Vercel triggers automatically on push via GitHub integration. Inspect deployment results with `gh pr checks <pr#>`.
+- **GitHub Actions Note**: Workflows fail at the account billing lock before jobs start. That is an owner billing issue, not a code failure. Vercel native integration is unaffected.
+- **Vercel Deployments**: Do not run unauthenticated `vercel` CLI commands; rely on the GitHub integration and inspect deployment results with `gh pr checks <pr#>`. If CLI access is needed, supply `--token <token>` or export `VERCEL_TOKEN=<token>`.
 - **Safety Protocols**: Never delete, move, or reorganize files or directories without explicit user confirmation.
 - **System 1 High-Speed Coprocessor**:
   - Acts as an ultra-fast, read-only scout, indexer, and navigator (running on Gemini Flash Lite). Handles file slicing, log distillation, monorepo routing, and rule verification.
@@ -129,7 +105,7 @@ Verify rather than claim: run `bash scripts/check-skill-gate.sh` from the reposi
 
 ### Universal Skills Directory & Installation Reference
 
-Every developer, AI agent, and remote execution environment (Google Cloud Shell VM, GitHub Codespaces, local Termux) must have access to these core skills. If a skill or its underlying MCP engine is absent from the active environment, install and link it using the canonical instructions below:
+Every developer, AI agent, and CI runner must have access to these core skills. If a skill or its underlying MCP engine is absent from the active environment, install and link it using the canonical instructions below:
 
 | Skill | Canonical Repository / Source | Scope & Trigger | Installation / Activation Command |
 |---|---|---|---|

@@ -1,152 +1,96 @@
-# BukieBrainJobs Remote Execution Guide: Cloud Shell, Vercel, and GitHub
+# BukieBrainJobs Execution Guide: Local Windows Workstation, Vercel, and GitHub
 
-This guide is the canonical instruction manual for all AI agents and developers across any CLI environment (Cline, OpenCode, Mistral Vibe, Claude Code, Codex, Grok, GenCode / Antigravity). Follow these procedures strictly to avoid execution errors, out-of-memory crashes, or broken deployment loops.
-
----
-
-## 1. Golden Rule: Local Termux vs Remote Cloud Shell
-
-### Local Environment (Termux on Android)
-- Termux operates under physical mobile memory constraints and aggressive Android Low Memory Killer (LMK) termination.
-- **NEVER run heavy tasks locally in Termux**:
-  - Do NOT run `npm run build`.
-  - Do NOT run `tsc --noEmit` or `npm run type-check`.
-  - Do NOT run full test suites (`npm test`).
-  - Running these locally will result in abrupt process termination (`SIGKILL`, code 137, or silent exit). This is an OS memory kill, not a code defect.
-
-### Primary Remote Compute (Google Cloud Shell VM)
-- Google Cloud Shell is a dedicated Linux VM tied to `solomonogarbukie@gmail.com`.
-- It is 100% free ($0 spend) and has full RAM and CPU capacity.
-- All builds, type-checks, full test suites, and Vercel CLI tasks must run on Google Cloud Shell.
+This guide is the canonical instruction manual for developers and AI agents working on this repository. The earlier Termux, Google Cloud Shell, GitHub Codespaces, and Colab workflow is retired.
 
 ---
 
-## 2. Remote Command Reference
+## 1. Primary Workstation
 
-The following wrapper binaries are installed in PATH (`/data/data/com.termux/files/usr/bin/`) and available anywhere in Termux:
+- Run on the Windows PC checkout with Node.js 24 LTS and npm 11.x workspaces.
+- Install, lint, type-check, tests, and builds run locally from the repository root.
+- Do not use the retired `gcheck`, `gbuild`, `gtest`, `gsync`, `gexec`, `gvibe`, `gssh`, `ctest`, `cbuild`, or `cssh` wrappers. They are not part of the active workflow.
+
+---
+
+## 2. Command Reference
 
 | Command | Action | Example |
 |---|---|---|
-| `gsync [branch]` | Fetches origin and resets Cloud Shell working tree to `origin/[branch]`. | `gsync feature/bw-003-leads-inbox` |
-| `gtest [args]` | Runs `npm test` on Cloud Shell with optional test arguments. | `gtest` or `gtest apps/web/app/brainworker/` |
-| `gbuild [args]` | Runs the Next.js build on Cloud Shell. | `gbuild` |
-| `gcheck [args]` | Runs TypeScript compiler checks (`npm run type-check`) on Cloud Shell. | `gcheck` |
-| `gexec "<command>"` | Runs any arbitrary command on Cloud Shell inside `~/BukieBrainJobs` with correct PATH. | `gexec "git status"` or `gexec "npm run lint"` |
-| `gvercel [args]` | Runs Vercel CLI on Cloud Shell with automatic token passthrough if `$VERCEL_TOKEN` is set. | `gvercel ls` |
-| `gvibe [args]` | Launches Mistral Vibe CLI on Cloud Shell. | `gvibe` |
-| `gssh` | Opens an interactive SSH session to Cloud Shell. | `gssh` |
+| `npm install` | Installs workspace dependencies. | `npm install` |
+| `npm run dev` | Starts the Next.js dev server on port 3000. | `npm run dev` |
+| `npm run type-check` | Type-checks `apps/web`, `packages/utils`, `packages/validation`, `packages/api-types`, and `packages/types`. | `npm run type-check` |
+| `npm run lint` | Runs ESLint for `apps/web`. | `npm run lint` |
+| `npm test` | Runs the web, utils, and validation test suites. | `npm test` |
+| `npm run test --workspace=apps/web -- <path>` | Runs a focused Vitest file or pattern. | `npm run test --workspace=apps/web -- app/jobs/JobsScreen.test.tsx` |
+| `npm run build` | Builds the Next.js production app, including the service worker. | `npm run build` |
+| `npm run start` | Starts the local production server after a build. | `npm run start` |
+| `python scripts/check-production-standards.py` | Scans production source files for swallowed exceptions, raw logging, and related standards. | `python scripts/check-production-standards.py` |
+| `bash scripts/check-skill-gate.sh` | Verifies the mandatory skill gate in `AGENTS.md`, `CLAUDE.md`, and `.clinerules`. | `bash scripts/check-skill-gate.sh` |
+| `node --test scripts/check-skill-gate.test.mjs` | Runs the skill gate guard regression tests. | `node --test scripts/check-skill-gate.test.mjs` |
+| `gh pr checks <pr#>` | Shows GitHub checks and Vercel deployment status. | `gh pr checks 42` |
 
 ---
 
-## 3. The 5-Step Development and Verification Loop
+## 3. Development and Verification Loop
 
-Whenever writing code or fixing bugs, execute this exact sequence:
-
-### Step 1: Make Code Changes Locally
-Edit files locally in the repository on Termux. Run only lightweight unit tests or single-file checks if needed.
-
-### Step 2: Commit and Push to GitHub
-Commit your changes and push them to the remote branch on GitHub:
-```bash
-git add <files>
-git commit -m "feat/fix: descriptive summary"
-git push origin <branch>
-```
-
-### Step 3: Synchronize Google Cloud Shell
-Update the Cloud Shell VM to match your newly pushed commit:
-```bash
-gsync <branch>
-```
-`gsync` automatically fetches origin, checks out your branch, and resets the Cloud Shell directory to `origin/<branch>`.
-
-### Step 4: Verify Remote Build, Typecheck, and Tests
-Run your verification commands on Cloud Shell:
-```bash
-# 1. Verify TypeScript types
-gcheck
-
-# 2. Run relevant tests
-gtest <optional-path-to-test-file>
-
-# 3. Verify Next.js production build
-gbuild
-```
-
-### Step 5: Check GitHub CI and Vercel Deployment
-Once your commit is pushed to GitHub, GitHub Actions and Vercel trigger automatically:
-```bash
-# Check all pull request checks (CI and Vercel)
-gh pr checks <pr-number>
-
-# View PR details and preview deployment URL
-gh pr view <pr-number> --json statusCheckRollup
-```
+1. **Edit locally** in the active checkout.
+2. **Run focused tests** for the changed area while iterating.
+3. **Run the full gates** before committing:
+   ```bash
+   python scripts/check-production-standards.py
+   npm run type-check
+   npm run lint
+   npm test
+   npm run build
+   ```
+4. **Inspect PWA output** when `next.config.mjs` or precache logic changes. Check that `apps/web/public/sw.js` uses forward-slash URLs, only allowlisted public images, and includes the `/offline` entry.
+5. **Verify runtime behavior** by starting the local production server and checking the affected routes and response headers:
+   ```bash
+   npm run start
+   ```
+6. **Commit and push** to the active branch:
+   ```bash
+   git add <files>
+   git commit -m "type: summary"
+   git push origin <branch>
+   ```
 
 ---
 
-## 4. GitHub CLI (`gh`) Integration
+## 4. GitHub CLI Integration
 
-GitHub CLI is authenticated on both Termux and Cloud Shell under `IceCool30`.
+GitHub CLI is authenticated as `IceCool30`.
 
-- Check current pull request checks:
+- Check pull request checks, including Vercel:
   ```bash
   gh pr checks <pr-number>
   ```
-- Check GitHub Actions workflow status:
+- View pull request status rollup:
+  ```bash
+  gh pr view <pr-number> --json statusCheckRollup
+  ```
+- Check workflow runs:
   ```bash
   gh run list --branch <branch>
   ```
-- View failed step logs for a workflow run:
+- Inspect failed run logs:
   ```bash
   gh run view <run-id> --log-failed
   ```
 
 ---
 
-## 5. Vercel Deployments: How They Work
+## 5. Vercel Deployments
 
-### Automated Git Deployments
 - Vercel is connected directly to the `IceCool30/BukieBrainJobs` repository.
-- Every `git push` to a branch with an open pull request automatically generates a Vercel preview deployment.
-- Every `git push` to `main` generates a Vercel production deployment.
-- You do NOT need to run manual `vercel deploy` commands.
-
-### Inspecting Vercel Deployments
-- Run `gh pr checks <pr-number>` to see if the Vercel deployment succeeded or failed.
-- If Vercel reports an error, inspect the GitHub Actions run or view the failed build logs:
-  ```bash
-  gh run view <run-id> --log-failed
-  ```
-- If you have a `VERCEL_TOKEN`, you can export it locally:
-  ```bash
-  export VERCEL_TOKEN="<your-token>"
-  gvercel ls bukiebrainjobs
-  ```
+- Every push to a branch generates a Vercel deployment, and every push to `main` generates a production deployment.
+- Do not run bare unauthenticated `vercel` commands. Inspect deployment status with `gh pr checks <pr-number>`.
+- If manual CLI access is required, pass `--token <token>` or set `VERCEL_TOKEN`.
 
 ---
 
-## 6. Common Pitfalls and Solutions
+## 6. Known Environment Notes
 
-### Pitfall 1: "Listening on local port [xxxxx]... Tunnel stopped."
-- **Why it happens**: When `gcloud cloud-shell ssh` connects, it prints port-forwarding and tunnel teardown info to standard error.
-- **Resolution**: This is completely normal and indicates a healthy connection. Wait 2 to 5 seconds for the remote command output to print. Do NOT cancel the command.
-
-### Pitfall 2: Running `npm run build` or `npm test` locally causes exit code 137 / SIGKILL
-- **Why it happens**: Termux hit the Android Low Memory Killer limit.
-- **Resolution**: Never run heavy builds locally. Always run `gbuild` or `gtest`.
-
-### Pitfall 3: "npm: command not found" or "node: command not found" on Cloud Shell
-- **Why it happens**: A raw SSH command was run without exporting the Node.js PATH.
-- **Resolution**: Use `gexec "<command>"`, or if running raw SSH, include:
-  ```bash
-  export PATH="$HOME/.local/node/bin:$HOME/.local/bin:$PATH"
-  ```
-
-### Pitfall 4: "Error: No existing credentials found" when running `vercel`
-- **Why it happens**: Vercel CLI is not logged in interactively on Cloud Shell.
-- **Resolution**: Do not run bare `vercel` commands. Vercel is driven through Git pushes to GitHub. Verify status with `gh pr checks <pr-number>`. If manual CLI access is strictly needed, supply `--token <token>`.
-
-### Pitfall 5: Cloud Shell has merge conflicts or aborts git pull
-- **Why it happens**: Stray files or previous edits were written directly on Cloud Shell.
-- **Resolution**: Run `gsync <branch>`. It automatically runs `git reset --hard origin/<branch>` to bring Cloud Shell into 100% clean alignment with GitHub.
+- **GitHub Actions billing lock**: Workflows fail at the account billing lock before jobs start. This is an owner billing issue, not a code failure. Vercel native integration still deploys successfully.
+- **Preview reachability**: `*.vercel.app` can be unreachable from some Nigerian networks. The local production server at `http://localhost:3000/` remains the working preview.
+- **Untracked environment files**: Root `.env` and other local environment files stay untracked and must never include committed secrets.

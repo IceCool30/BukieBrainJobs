@@ -8,6 +8,21 @@ import { ReviewPromptCard } from './ReviewPromptCard';
 import type { AuthUser } from '../../lib/auth/types';
 import type { ICustomerReviewRepository } from '../../lib/review/types';
 
+vi.mock('next/dynamic', async () => {
+  const ReactModule = await import('react');
+  return {
+    default: () =>
+      (props: { isOpen?: boolean; onSuccess?: () => void }) =>
+        props.isOpen
+          ? ReactModule.createElement(
+              'button',
+              { type: 'button', onClick: () => props.onSuccess?.() },
+              'Complete review'
+            )
+          : null,
+  };
+});
+
 describe('ReviewPromptCard (TDD Suite 3: CRD-001 to CRD-008)', () => {
   const mockUser = {
     id: 'usr-customer-review-01',
@@ -262,6 +277,39 @@ describe('ReviewPromptCard (TDD Suite 3: CRD-001 to CRD-008)', () => {
 
       expect(screen.queryByText(/Rate your experience/i)).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /leave a review/i })).not.toBeInTheDocument();
+    });
+  });
+
+  describe('CRD-009: Eligibility refresh failure after review submission is visible', () => {
+    it('shows an alert when the post-submission eligibility refresh rejects', async () => {
+      mockRepository.getReviewEligibility
+        .mockResolvedValueOnce({
+          eligible: true,
+          bookingSummary: {
+            bookingId: completedActivity.id,
+            referenceCode: completedActivity.referenceCode,
+            serviceTitle: completedActivity.title,
+            brainWorkerId: 'usr-brainworker-01',
+            brainWorkerName: completedActivity.preferredWorker!.name,
+            completedAt: completedActivity.createdAt,
+          },
+        })
+        .mockRejectedValueOnce(new Error('Network transport failed'));
+
+      render(<ReviewPromptCard activity={completedActivity} />);
+
+      await screen.findByRole('button', { name: /leave a review/i });
+      fireEvent.click(screen.getByRole('button', { name: /leave a review/i }));
+
+      const completeBtn = await screen.findByRole('button', { name: /complete review/i });
+      fireEvent.click(completeBtn);
+
+      await waitFor(() => {
+        expect(screen.getByRole('alert')).toHaveTextContent(
+          /could not refresh your review status/i
+        );
+      });
+      expect(mockRepository.getReviewEligibility).toHaveBeenCalledTimes(2);
     });
   });
 });

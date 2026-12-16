@@ -157,6 +157,7 @@ export default function AuthScreen({
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
+  const redirectTimerRef = useRef<number | null>(null);
   const [resendCooldown, setResendCooldown] = useState(0);
 
   // OTP resend countdown ticker
@@ -167,6 +168,15 @@ export default function AuthScreen({
     }, 1000);
     return () => clearInterval(timer);
   }, [resendCooldown]);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current !== null) {
+        window.clearTimeout(redirectTimerRef.current);
+        redirectTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Check for test failure flag
   const mockErrorFlag = searchParams.get('mockAuthError');
@@ -198,7 +208,11 @@ export default function AuthScreen({
       ? `${validatedReturnUrl}${validatedReturnUrl.includes('?') ? '&' : '?'}bookingContinuation=1`
       : validatedReturnUrl;
 
-    window.setTimeout(() => {
+    if (redirectTimerRef.current !== null) {
+      window.clearTimeout(redirectTimerRef.current);
+    }
+    redirectTimerRef.current = window.setTimeout(() => {
+      redirectTimerRef.current = null;
       router.push(destination);
     }, 1200);
   };

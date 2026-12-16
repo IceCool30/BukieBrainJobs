@@ -60,12 +60,30 @@ export function CheckoutModal({
 
   // Copy indicator for account number
   const [isCopied, setIsCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   // USSD bank selection
   const [selectedUssdBank, setSelectedUssdBank] = useState<'gtb' | 'access' | 'zenith' | 'uba'>('gtb');
 
   const modalRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const copyResetTimerRef = useRef<number | null>(null);
+  const successRedirectTimerRef = useRef<number | null>(null);
+
+  // Clear pending timers on unmount so a closed modal cannot fire a state update
+  // or a success callback against an unmounted tree.
+  useEffect(() => {
+    return () => {
+      if (copyResetTimerRef.current !== null) {
+        window.clearTimeout(copyResetTimerRef.current);
+        copyResetTimerRef.current = null;
+      }
+      if (successRedirectTimerRef.current !== null) {
+        window.clearTimeout(successRedirectTimerRef.current);
+        successRedirectTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Reset state on open
   useEffect(() => {
@@ -73,6 +91,7 @@ export function CheckoutModal({
       setPaymentState('awaiting_payment');
       setFailureMessage(null);
       setIsCopied(false);
+      setCopyFailed(false);
       closeBtnRef.current?.focus();
     }
   }, [isOpen]);
@@ -91,6 +110,18 @@ export function CheckoutModal({
 
   if (!isOpen) return null;
 
+  // A verified payment is confirmed on screen for a beat before the caller is
+  // told to move on. One pending redirect at a time.
+  const scheduleSuccessRedirect = () => {
+    if (successRedirectTimerRef.current !== null) {
+      window.clearTimeout(successRedirectTimerRef.current);
+    }
+    successRedirectTimerRef.current = window.setTimeout(() => {
+      successRedirectTimerRef.current = null;
+      onSuccess();
+    }, 1200);
+  };
+
   const handleFillSandboxCard = () => {
     setCardNumber('4084 0840 0000 0000');
     setCardExpiry('12/28');
@@ -98,12 +129,20 @@ export function CheckoutModal({
   };
 
   const handleCopyAccount = async (accountNumber: string) => {
+    if (!accountNumber) return;
     try {
       await navigator.clipboard.writeText(accountNumber);
+      setCopyFailed(false);
       setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2500);
+      if (copyResetTimerRef.current !== null) {
+        window.clearTimeout(copyResetTimerRef.current);
+      }
+      copyResetTimerRef.current = window.setTimeout(() => {
+        copyResetTimerRef.current = null;
+        setIsCopied(false);
+      }, 2500);
     } catch {
-      // Fallback
+      setCopyFailed(true);
     }
   };
 
@@ -116,9 +155,7 @@ export function CheckoutModal({
       const result = await onVerifyPayment(session.checkoutReference, selectedMethod);
       setPaymentState(result.status);
       if (result.status === 'verified') {
-        setTimeout(() => {
-          onSuccess();
-        }, 1200);
+        scheduleSuccessRedirect();
       } else if (result.status === 'failed') {
         setFailureMessage(result.failureReason || 'Payment authorization was declined.');
       } else if (result.status === 'timeout') {
@@ -139,9 +176,7 @@ export function CheckoutModal({
       const result = await onCheckStatus(session.checkoutReference, selectedMethod);
       setPaymentState(result.status);
       if (result.status === 'verified') {
-        setTimeout(() => {
-          onSuccess();
-        }, 1200);
+        scheduleSuccessRedirect();
       } else if (result.status === 'failed') {
         setFailureMessage(result.failureReason || 'Payment verification failed.');
       }
@@ -479,8 +514,19 @@ export function CheckoutModal({
                           <Copy className="h-4 w-4" />
                         )}
                       </button>
+                      {isCopied && (
+                        <span role="status" className="text-[11px] text-[var(--brand-green)]">
+                          Account number copied
+                        </span>
+                      )}
                     </div>
                   </div>
+
+                  {copyFailed && (
+                    <p role="status" className="text-[11px] text-[var(--danger)]">
+                      Could not copy automatically. Select the account number and copy it manually.
+                    </p>
+                  )}
 
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-[var(--text-muted)]">Beneficiary</span>

@@ -11,12 +11,6 @@ export type AuthMode =
 
 export type UserRole = 'customer' | 'brainworker';
 
-export interface MockSessionUser {
-  id: string;
-  name: string;
-  role: 'client' | 'artisan' | 'admin';
-}
-
 export interface AuthUser {
   id: string;
   name: string;

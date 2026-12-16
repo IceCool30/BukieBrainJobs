@@ -37,6 +37,7 @@ export function ReviewPromptCard({
   const [eligibility, setEligibility] = useState<ReviewEligibility | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [refreshError, setRefreshError] = useState<boolean>(false);
 
   // Sole lifecycle condition: COMPLETED
   const isCompleted = activity.jobStatus === 'COMPLETED';
@@ -173,6 +174,15 @@ export function ReviewPromptCard({
   return (
     <>
       <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-6 shadow-xs space-y-4">
+        {refreshError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-dim)] p-3 text-xs text-[var(--danger)]"
+          >
+            We could not refresh your review status. Refresh the page to see your update.
+          </div>
+        )}
+
         {/* Context Header */}
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -232,10 +242,16 @@ export function ReviewPromptCard({
             // Re-fetch eligibility on success
             const user = getMockAuthenticatedUser();
             if (user?.id) {
+              setRefreshError(false);
               getCustomerReviewRepository()
                 .getReviewEligibility(user.id, activity.id)
-                .then(setEligibility)
-                .catch(() => {});
+                .then((result) => {
+                  setEligibility(result);
+                  setRefreshError(false);
+                })
+                .catch(() => {
+                  setRefreshError(true);
+                });
             }
           }}
         />

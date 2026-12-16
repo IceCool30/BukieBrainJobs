@@ -6,9 +6,9 @@
     "dev": "npm run dev --workspace=apps/web",
     "build": "npm run build --workspace=apps/web",
     "start": "npm run start --workspace=apps/web",
-    "test": "npm run test --workspace=apps/web",
+    "test": "npm run test --workspace=apps/web && npm run test --workspace=packages/utils && npm run test --workspace=packages/validation",
     "lint": "npm run lint --workspace=apps/web",
-    "type-check": "npm run type-check --workspace=apps/web",
+    "type-check": "npm run type-check --workspace=apps/web && npm run type-check --workspace=packages/utils && npm run type-check --workspace=packages/validation && npm run type-check --workspace=packages/api-types && npm run type-check --workspace=packages/types",
     "web:dev": "npm run dev --workspace=apps/web",
     "web:build": "npm run build --workspace=apps/web",
     "web:test": "npm run test --workspace=apps/web",
@@ -22,9 +22,9 @@
   "devDependencies": {
     "@types/react": "19.2.0",
     "@types/react-dom": "19.2.0",
-    "playwright": "^1.64.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "semver": "7.8.6",
     "typescript": "^5.7.3",
     "vite": "^7.3.7",
     "vitest": "^4.1.12"

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useId } from 'react';
+import React, { useState, useEffect, useCallback, useId, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Users } from 'lucide-react';
@@ -62,8 +62,18 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
   const [processingCandidateId, setProcessingCandidateId] = useState<string | null>(null);
   // Track toast-style confirmation message
   const [selectionMessage, setSelectionMessage] = useState<string | null>(null);
+  const selectionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Track refresh in progress
   const [isRefreshing, setIsRefreshing] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (selectionTimerRef.current !== null) {
+        clearTimeout(selectionTimerRef.current);
+        selectionTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // ── Fetch matching results ──────────────────────────────────────────────────
   const fetchMatches = useCallback(async () => {
@@ -131,6 +141,10 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
 
       setProcessingCandidateId(candidateId);
       setSelectionMessage(null);
+      if (selectionTimerRef.current !== null) {
+        clearTimeout(selectionTimerRef.current);
+        selectionTimerRef.current = null;
+      }
 
       try {
         const repo = getMatchingRepository();
@@ -151,7 +165,10 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
 
         setSelectionMessage(selectionResult.confirmationLabel);
         // Auto-clear message after 6 s
-        setTimeout(() => setSelectionMessage(null), 6000);
+        selectionTimerRef.current = setTimeout(() => {
+          selectionTimerRef.current = null;
+          setSelectionMessage(null);
+        }, 6000);
       } catch (err) {
         console.error('[WEB-012] Selection recording failed:', err);
         setSelectionMessage('Something went wrong. Please try again.');

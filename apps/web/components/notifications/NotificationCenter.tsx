@@ -119,7 +119,9 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
       const result = await push.requestPermission();
       setPushPermission(result);
     } catch {
-      // ignore
+      setStatusMessage(
+        'Could not enable notifications. Check your browser settings and try again.'
+      );
     }
   };
 
@@ -154,6 +156,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
 
   // Single notification mark-as-read mutation handler
   const handleMarkAsRead = async (notificationId: string) => {
+    const previousItem = allNotifications.find((item) => item.id === notificationId);
     const now = new Date().toISOString();
     setAllNotifications((prev) =>
       prev.map((item) =>
@@ -165,7 +168,12 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
     try {
       await repo.markAsRead(customerId, notificationId);
     } catch {
-      // Reconcile if failure occurs
+      if (previousItem) {
+        setAllNotifications((prev) =>
+          prev.map((item) => (item.id === notificationId ? previousItem : item))
+        );
+      }
+      setStatusMessage('Failed to mark notification as read.');
     }
   };
 
