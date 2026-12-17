@@ -146,7 +146,7 @@ export function PortfolioGalleryManager({
                   <img
                     src={displayImageUrl}
                     alt={item.title}
-                    className="h-full w-full object-cover"
+                    className="bbj-photo h-full w-full object-cover"
                   />
                   {hasBefore && (
                     <button

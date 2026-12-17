@@ -32,6 +32,7 @@ import {
 } from '../../lib/services';
 import ServiceTaskIcon from '../../components/ServiceTaskIcon';
 import Footer from '../../components/Footer';
+import styles from './editorial.module.css';
 
 const TASK_LABELS: Record<string, string> = {
   generator: 'Generator',
@@ -46,36 +47,32 @@ const TASK_LABELS: Record<string, string> = {
 
 function ServiceCard({
   category,
+  href,
   onReview,
 }: {
   category: ServiceCategory;
+  href: string;
   onReview: () => void;
 }) {
   return (
-    <article className="bbj-card-interactive flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] text-[var(--text-main)] hover:border-[var(--rule)] transition-[color]">
-      <div className="relative aspect-[5/3] overflow-hidden bg-[var(--tag-bg)]">
+    <article className={`${styles.serviceCard} bbj-card-interactive flex h-full flex-col overflow-hidden text-[var(--text-main)]`}>
+      <div className={`${styles.serviceImage} relative overflow-hidden bg-[var(--tag-bg)]`}>
         <Image
           src={category.photoUrl}
           alt={`Service photo for ${category.title}`}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-300 hover:scale-105"
+          className="bbj-photo object-cover transition-transform duration-300 hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#001A41]/60 via-transparent to-transparent" />
-        <span className="absolute left-3.5 top-3.5 inline-flex items-center rounded-full border border-[var(--tag-border)] bg-[var(--card-bg)]/95 dark:bg-[var(--card-bg)]/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-main)] shadow-xs backdrop-blur-xs">
-          From {category.startingPrice}
-        </span>
-        <span className="absolute right-3.5 top-3.5 rounded-full border border-white/10 bg-[var(--brand-navy)]/90 px-2.5 py-0.5 text-[11px] font-bold text-[var(--nav-accent)] dark:text-[var(--brand-green)] backdrop-blur-xs">
-          {category.group}
-        </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className={`${styles.serviceBody} flex flex-1 flex-col`}>
         <div>
-          <h2 className="font-display text-lg font-bold tracking-tight text-[var(--text-main)]">
+          <p className="mb-2 text-sm text-[var(--text-muted)]">{category.group}</p>
+          <h2 className={`${styles.serviceTitle} font-display font-bold text-[var(--text-main)]`}>
             {category.title}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-[var(--text-muted)] line-clamp-2">
+          <p className={`${styles.serviceDescription} mt-2 leading-6 text-[var(--text-muted)] line-clamp-2`}>
             {category.description}
           </p>
         </div>
@@ -89,7 +86,7 @@ function ServiceCard({
           ))}
         </ul>
 
-        <div className="mt-6 flex items-end justify-between gap-4 border-t border-[var(--lead)] pt-4">
+        <div className={`${styles.serviceFooter} flex items-end justify-between gap-4 border-t border-[var(--lead)]`}>
           <div>
             <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Starting from
@@ -98,14 +95,14 @@ function ServiceCard({
               {category.startingPrice}
             </span>
           </div>
-          <button
-            type="button"
+          <Link
+            href={href}
             onClick={onReview}
-            className="outlier-pill-button motion-press inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--amber)] px-5 text-xs font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:scale-[1.02] active:scale-[0.98]"
+            className={`${styles.reviewButton} outlier-pill-button motion-press inline-flex items-center gap-2 bg-[var(--amber)] px-5 text-xs font-bold text-[#001A41] transition-colors hover:bg-[var(--amber-hover)] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:scale-[1.02] active:scale-[0.98]`}
           >
             Review details
             <ArrowRight className="h-3.5 w-3.5 text-[#001A41]" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
       </div>
     </article>
@@ -300,15 +297,9 @@ function ServicesDirectory() {
   } shown`;
 
   // Navigate to service detail with return context
-  const reviewCategory = (category: ServiceCategory) => {
+  const reviewCategory = () => {
     isNavigatingRef.current = true;
     scheduler.cancel();
-    const detailUrl = buildServiceDetailUrl(category.id, {
-      city: selectedCity,
-      returnCategory: selectedCategory,
-      returnQ: searchQuery,
-    });
-    router.push(detailUrl);
   };
 
   const activeCities = NIGERIAN_LOCATIONS.filter((loc) => loc.status === "active");
@@ -318,14 +309,14 @@ function ServicesDirectory() {
   );
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
+    <main className={`${styles.directory} min-h-screen text-[var(--text-main)] transition-colors duration-200`}>
       {/* Main Content Area */}
-      <section className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <section className={`${styles.directoryShell} mx-auto px-4 sm:px-6 lg:px-8`}>
         {/* Navigation Breadcrumb / Back link */}
         <div className="mb-4 sm:mb-6 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] rounded-md px-3 py-1.5"
+            className={`${styles.backLink} inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]`}
           >
             <ArrowLeft className="h-4 w-4 text-[var(--amber)]" aria-hidden="true" />
             Back to home
@@ -386,9 +377,9 @@ function ServicesDirectory() {
         )}
 
         {/* Controls & Filter Bar */}
-        <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] text-[var(--text-main)] p-4 shadow-xs sm:p-5">
+        <div className={`${styles.filterPanel} text-[var(--text-main)]`}>
           <div className="flex flex-col gap-1">
-            <h1 className="font-display tracking-trades text-xl font-bold uppercase text-[var(--text-main)] sm:text-2xl">
+            <h1 className={`${styles.filterHeading} font-display font-bold text-[var(--text-main)]`}>
               Browse by category
             </h1>
             <p className="text-xs text-[var(--text-muted)] sm:text-sm" role="status" aria-live="polite">
@@ -398,7 +389,7 @@ function ServicesDirectory() {
           </div>
 
           {/* Search bar & City toggle group */}
-          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <div className={`${styles.searchRow} flex flex-col gap-2.5 sm:flex-row sm:items-center`}>
             {/* Search Input */}
             <form className="relative flex-1" onSubmit={(event) => event.preventDefault()}>
               <label htmlFor="service-directory-search" className="sr-only">
@@ -418,7 +409,7 @@ function ServicesDirectory() {
                   onBlur={handleSearchBlur}
                   maxLength={MAX_SEARCH_QUERY_LENGTH}
                   placeholder="Search by service, trade, or job"
-                  className="h-11 w-full rounded-lg border border-[var(--lead)] bg-[var(--tag-bg)] pl-10 pr-10 text-xs font-medium text-[var(--text-main)] placeholder:text-[var(--text-muted)] shadow-xs outline-none transition focus-visible:border-[var(--amber)] focus-visible:bg-[var(--card-bg)] focus-visible:ring-2 focus-visible:ring-[var(--amber)] sm:text-sm"
+                  className={`${styles.searchInput} w-full pl-10 pr-10 text-base font-medium text-[var(--text-main)] placeholder:text-[var(--text-muted)] shadow-xs outline-none transition focus-visible:border-[var(--amber)] focus-visible:bg-[var(--card-bg)] focus-visible:ring-2 focus-visible:ring-[var(--amber)] sm:text-sm`}
                 />
                 {searchQuery && (
                   <button
@@ -453,7 +444,7 @@ function ServicesDirectory() {
                 aria-haspopup="listbox"
                 aria-expanded={cityDropdownOpen}
                 aria-label={`Filter by city: currently ${selectedCity || "All cities"}`}
-                className={`motion-press inline-flex min-h-11 items-center gap-2 rounded-md border px-4 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
+                className={`${styles.cityButton} motion-press inline-flex items-center gap-2 border px-4 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
                   selectedCity
                     ? "border-[var(--brand-green)] bg-[var(--brand-green-dim)] text-[var(--brand-green)]"
                     : "border-[var(--lead)] bg-[var(--card-bg)] text-[var(--text-main)] hover:bg-[var(--card-hover)]"
@@ -513,7 +504,7 @@ function ServicesDirectory() {
 
           {/* Horizontal Category Rail */}
           <div
-            className="mt-4 -mx-1 flex items-start gap-1 overflow-x-auto px-1 pb-1 sm:gap-2"
+            className={`${styles.categoryRail} -mx-1 flex items-start overflow-x-auto px-1 pb-1`}
             role="group"
             aria-label="Filter service categories"
           >
@@ -521,7 +512,7 @@ function ServicesDirectory() {
               type="button"
               onClick={() => handleSelectCategory("All")}
               aria-pressed={selectedCategory === "All"}
-              className={`motion-press flex w-15 flex-none flex-col items-center gap-1 border-b-2 px-0.5 py-1.5 text-center text-[10px] font-bold leading-tight whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--amber)] sm:w-20 sm:gap-1.5 sm:py-2 sm:text-[11px] ${
+              className={`${styles.categoryButton} motion-press flex flex-none flex-col font-bold leading-tight whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--amber)] ${
                 selectedCategory === "All"
                   ? "border-[var(--amber)] text-[var(--text-main)]"
                   : "border-transparent text-[var(--text-muted)] hover:border-[var(--lead)] hover:text-[var(--text-main)]"
@@ -545,7 +536,7 @@ function ServicesDirectory() {
                   type="button"
                   onClick={() => handleSelectCategory(category.id)}
                   aria-pressed={isSelected}
-                  className={`motion-press flex w-15 flex-none flex-col items-center gap-1 border-b-2 px-0.5 py-1.5 text-center text-[10px] font-bold leading-tight whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--amber)] sm:w-20 sm:gap-1.5 sm:py-2 sm:text-[11px] ${
+                  className={`${styles.categoryButton} motion-press flex flex-none flex-col font-bold leading-tight whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--amber)] ${
                     isSelected
                       ? "border-[var(--amber)] text-[var(--text-main)]"
                       : "border-transparent text-[var(--text-muted)] hover:border-[var(--lead)] hover:text-[var(--text-main)]"
@@ -566,7 +557,7 @@ function ServicesDirectory() {
 
           {/* Active Filters Bar */}
           {(selectedCategory !== "All" || selectedCity || searchQuery) && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--lead)] pt-3 text-xs">
+            <div className={`${styles.activeFilters} mt-4 flex flex-wrap items-center gap-2 text-xs`}>
               <span className="font-semibold text-[var(--text-muted)]">Active filters:</span>
               {selectedCategory !== "All" && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tag-border)] bg-[var(--brand-green-dim)] px-3 py-1 text-[11px] font-semibold text-[var(--brand-green)]">
@@ -637,19 +628,24 @@ function ServicesDirectory() {
             </button>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className={`${styles.resultsGrid} grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3`}>
             {filteredCategories.map((category) => (
               <ServiceCard
                 key={category.id}
                 category={category}
-                onReview={() => reviewCategory(category)}
+                href={buildServiceDetailUrl(category.id, {
+                  city: selectedCity,
+                  returnCategory: selectedCategory,
+                  returnQ: searchQuery,
+                })}
+                onReview={reviewCategory}
               />
             ))}
           </div>
         )}
 
         {/* Trust Notice Aside */}
-        <aside className="mt-10 flex flex-col gap-4 rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <aside className={`${styles.trustAside} flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between`}>
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-main)]">
               Get clear on the job details.

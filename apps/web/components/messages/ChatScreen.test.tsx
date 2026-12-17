@@ -317,6 +317,29 @@ describe('ChatScreen Component Contract (CHT-001 through CHT-020)', () => {
         expect(onSend).toHaveBeenCalledTimes(1);
       });
     });
+
+    it('keeps one timeline entry when a failed message is retried successfully', async () => {
+      const retriedMessage = { ...mockSentMessage, content: 'Retry message' };
+      const onSend = vi.fn()
+        .mockRejectedValueOnce(new Error('Failed'))
+        .mockResolvedValueOnce(retriedMessage);
+
+      render(<ChatScreen {...defaultProps} onSendMessage={onSend} />);
+
+      const textarea = screen.getByRole('textbox');
+      fireEvent.change(textarea, { target: { value: 'Retry message' } });
+      fireEvent.keyDown(textarea, { key: 'Enter', code: 'Enter', charCode: 13 });
+      await vi.waitFor(() => expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument());
+
+      fireEvent.click(screen.getByRole('button', { name: /retry/i }));
+      await vi.waitFor(() => expect(onSend).toHaveBeenCalledTimes(2));
+      await vi.waitFor(() => {
+        const matchingMessages = screen.getAllByRole('article').filter((item) =>
+          item.textContent?.includes('Retry message')
+        );
+        expect(matchingMessages).toHaveLength(1);
+      });
+    });
   });
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

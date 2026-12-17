@@ -30,12 +30,12 @@ export function JobsSidebar({
     <aside
       role="navigation"
       aria-label="Desktop Sidebar"
-      className="hidden lg:flex flex-col w-64 bg-[var(--card-bg)] text-[var(--text-main)] p-6 shrink-0 rounded-lg border border-[var(--lead)] shadow-xs min-h-[calc(100vh-4rem)]"
+      className="hidden lg:flex flex-col w-64 bg-[var(--card-bg)] text-[var(--text-main)] p-5 shrink-0 rounded-xl border border-[var(--lead)] shadow-xs min-h-[calc(100vh-4rem)]"
     >
       {/* Brand / Logo */}
-      <div className="mb-8">
+      <div className="mb-10">
         <Link href="/dashboard" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-lg bg-[var(--tag-bg)] flex items-center justify-center border border-[var(--lead)] group-hover:border-[var(--amber)] transition">
+          <div className="w-10 h-10 rounded-xl bg-[var(--tag-bg)] flex items-center justify-center border border-[var(--lead)] group-hover:border-[var(--amber)] transition">
             <Image
               src="/images/logo-badge-512.png"
               alt="BukieBrainJobs"
@@ -54,11 +54,11 @@ export function JobsSidebar({
       </div>
 
       {/* Main Nav Items */}
-      <nav className="space-y-1.5 flex-1">
+      <nav className="space-y-1 flex-1">
         <button
           type="button"
           onClick={() => router.push('/dashboard')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
         >
           <Home className="h-4 w-4" />
           <span>Home</span>
@@ -67,7 +67,7 @@ export function JobsSidebar({
         <button
           type="button"
           aria-current="page"
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-bold text-[var(--brand-navy)] bg-[var(--amber)] shadow-xs transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-bold text-[var(--brand-navy)] bg-[var(--amber)] shadow-xs transition cursor-pointer text-left"
         >
           <Briefcase className="h-4 w-4 text-[var(--brand-navy)]" />
           <span>Jobs / Bookings</span>
@@ -76,7 +76,7 @@ export function JobsSidebar({
         <button
           type="button"
           onClick={() => router.push('/messages')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
         >
           <MessageSquare className="h-4 w-4" />
           <span>Messages</span>
@@ -85,7 +85,7 @@ export function JobsSidebar({
         <button
           type="button"
           onClick={() => router.push('/notifications')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
         >
           <Bell className="h-4 w-4" />
           <span>Notifications</span>
@@ -93,7 +93,7 @@ export function JobsSidebar({
 
         <Link
           href="/profile"
-          className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition"
+          className="flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition"
         >
           <User className="h-4 w-4" />
           <span>Profile</span>
@@ -108,7 +108,7 @@ export function JobsSidebar({
         </div>
         <div className="pt-3 border-t border-[var(--lead)] flex items-center justify-between">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-[var(--tag-bg)] text-[var(--text-main)] border border-[var(--lead)] font-bold text-xs flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[var(--tag-bg)] text-[var(--text-main)] border border-[var(--lead)] font-bold text-xs flex items-center justify-center shrink-0">
             {customer?.name ? customer.name.charAt(0).toUpperCase() : 'C'}
           </div>
           <div className="min-w-0">
@@ -142,7 +142,7 @@ export function JobsMobileBottomNav({}: {
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card-bg)] border-t border-[var(--lead)] px-2 py-1 shadow-lg"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card-bg)] border-t border-[var(--lead)] px-3 py-2 shadow-lg"
     >
       <div className="flex items-center justify-around">
         <button
@@ -219,7 +219,7 @@ export function JobsNoticeDialog({
         >
           <X className="h-5 w-5" />
         </button>
-        <div className="mx-auto w-12 h-12 rounded-lg bg-[var(--tag-bg)] border border-[var(--lead)] text-[var(--amber)] flex items-center justify-center mb-3">
+        <div className="mx-auto w-12 h-12 rounded-xl bg-[var(--tag-bg)] border border-[var(--lead)] text-[var(--amber)] flex items-center justify-center mb-3">
           <MessageSquare className="h-6 w-6" />
         </div>
         <h3 id="dialog-heading" className="text-lg font-bold font-display text-[var(--text-main)] mb-2">

@@ -16,6 +16,8 @@ Use `docs/specs/THEME-001-light-dark-toggle.md` for theme behavior. The site rem
 
 Use `.agents/skills/gemini-frontend-design/SKILL.md` for craft: composition, opening-screen format, typographic discipline, imagery direction, motion calibration, copy hygiene, and the pre-delivery visual critique. It runs inside the Outlier tokens. It does not authorize a new palette, typeface, radius, or surface treatment. When its guidance and the brand tokens disagree, the brand tokens win and the craft rule is applied another way.
 
+For component structure, use `shadcn` as a reference, not as a requirement to install dependencies. Use `emil-design-eng` for press feedback, menu behavior and motion. Before review, apply `web-design-guidelines` and check the changed flows in a browser. These skills work within Outlier and THEME-001. The optional `ui-ux-pro-max` reference may help with an uncovered pattern but does not set the brand.
+
 Use approved product and feature specifications for routes, language, task flows, states, validation, and acceptance criteria. Use `docs/02-design-system/LIVE-EXPERIENCE-STANDARD.md` and its bundled skill for task clarity, accessibility, content density, motion, and interaction quality.
 
 Native screen restyling is deferred. Do not apply the web/PWA Outlier treatment to native screens without a separate approved scope.

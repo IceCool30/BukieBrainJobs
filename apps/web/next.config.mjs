@@ -54,8 +54,13 @@ const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
   swDest: "public/sw.js",
   disable: process.env.NODE_ENV === "development",
-  reloadOnOnline: true,
-  additionalPrecacheEntries: precacheEntries,
+  // Only the offline fallback should reload. A global refresh discards open forms.
+  reloadOnOnline: false,
+  // The offline HTML references build-specific chunks and is not a public file.
+  additionalPrecacheEntries: [
+    ...precacheEntries,
+    { url: "/offline", revision: crypto.randomUUID() },
+  ],
 });
 
 const securityHeaders = [
@@ -111,4 +116,3 @@ const nextConfig = {
 };
 
 export default withSerwist(nextConfig);
-

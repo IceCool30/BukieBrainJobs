@@ -134,7 +134,7 @@ export default function BookingDetailScreen(
   // Customer Account / Non-BrainWorker Fail-Closed Boundary
   if (user && user.role !== 'brainworker') {
     return (
-      <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center p-4">
+      <div className="job-stage min-h-screen bg-[var(--bg)] flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-[var(--card-bg)] rounded-2xl border border-[var(--danger-border)] p-8 shadow-sm text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--danger-dim)] border border-[var(--danger-border)] px-3 py-1 text-xs font-semibold text-[var(--danger)]">
             {user.role === 'customer' ? 'Customer Account Detected' : 'Unauthorized Access'}
@@ -145,7 +145,7 @@ export default function BookingDetailScreen(
           </p>
           <Link
             href="/"
-            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           >
             {user.role === 'customer' ? 'Return to Customer Dashboard' : 'Return Home'}
           </Link>
@@ -166,12 +166,12 @@ export default function BookingDetailScreen(
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
+    <div className="job-stage min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
       {/* Top Navigation */}
       <BrainWorkerHeader active="bookings" user={user} onSignOut={handleSignOut} />
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="job-stage max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Loading state */}
         {(!user || !isProfileLoaded || (isLoadingBooking && !isNotFound && !operationalProfile?.isComplete === false)) && (
           <div className="p-12 text-center bg-[var(--card-bg)] text-[var(--text-main)] rounded-2xl border border-[var(--lead)] shadow-sm">
@@ -199,7 +199,7 @@ export default function BookingDetailScreen(
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/brainworker/services"
-                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
                 >
                   Configure Services & Rates
                 </Link>
@@ -228,7 +228,7 @@ export default function BookingDetailScreen(
             </p>
             <Link
               href="/brainworker/bookings"
-              className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+              className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2 text-sm font-bold text-[var(--amber-text)] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
             >
               Return to Bookings
             </Link>

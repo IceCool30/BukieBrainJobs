@@ -172,7 +172,7 @@ export function ChatComposer({
           disabled={isDisabled}
           aria-label="Message input"
           aria-describedby={showCharacterCounter ? 'char-counter' : undefined}
-          className="w-full min-h-[44px] max-h-[200px] px-4 py-3 pr-12 text-sm text-[var(--text-main)] bg-[var(--bg)] border border-[var(--rule)] rounded-lg resize-none placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] disabled:opacity-50 disabled:cursor-not-allowed transition-[border-color,box-shadow]"
+          className="w-full min-h-[44px] max-h-[200px] px-4 py-3 pr-12 text-base sm:text-sm text-[var(--text-main)] bg-[var(--bg)] border border-[var(--rule)] rounded-lg resize-none placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] disabled:opacity-50 disabled:cursor-not-allowed transition-[border-color,box-shadow]"
           rows={1}
         />
         {showCharacterCounter && (
@@ -187,7 +187,7 @@ export function ChatComposer({
           type="submit"
           disabled={!hasContent || isDisabled}
           aria-label="Send message"
-          className="absolute bottom-1.5 right-1.5 p-1.5 text-[var(--amber)] hover:text-[var(--amber-hover)] disabled:text-[var(--text-muted)]/40 disabled:cursor-not-allowed hover:bg-[var(--card-hover)] rounded-full transition-colors cursor-pointer"
+          className="absolute bottom-1.5 right-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-[var(--amber)] hover:text-[var(--amber-hover)] disabled:text-[var(--text-muted)]/40 disabled:cursor-not-allowed hover:bg-[var(--card-hover)] rounded-full transition-colors cursor-pointer"
         >
           <Send className="w-5 h-5" />
         </button>

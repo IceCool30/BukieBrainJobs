@@ -15,6 +15,7 @@ import type { BrainWorkerOperationalProfile } from '../../../lib/brainworker/cat
 import { getBrainWorkerBookingsRepository } from '../../../lib/brainworker/bookings/repository';
 import { BookingsListView } from '../../../components/brainworker/bookings/BookingsListView';
 import { BrainWorkerHeader } from '../../../components/brainworker/BrainWorkerHeader';
+import styles from '../../../components/brainworker/brainworker.module.css';
 
 
 
@@ -80,7 +81,7 @@ export default function BookingsScreen(): React.ReactElement {
           </p>
           <Link
             href="/"
-            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           >
             {user.role === 'customer' ? 'Return to Customer Dashboard' : 'Return Home'}
           </Link>
@@ -95,19 +96,21 @@ export default function BookingsScreen(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
+    <div className={styles.workspace}>
       {/* Top Navigation */}
       <BrainWorkerHeader active="bookings" user={user} onSignOut={handleSignOut} />
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-trades uppercase text-[var(--text-main)]">
+      <main className={`${styles.main} space-y-6`}>
+        <div className={styles.pageHeader}>
+          <div>
+          <h1 className={styles.pageTitle}>
             My Bookings
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
+          <p className={styles.pageIntro}>
             Operational dispatch sheet for scheduled and active customer service bookings.
           </p>
+          </div>
         </div>
 
         {/* Loading state while resolving auth and profile */}
@@ -137,7 +140,7 @@ export default function BookingsScreen(): React.ReactElement {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/brainworker/services"
-                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-4 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
                 >
                   Configure Services & Rates
                 </Link>

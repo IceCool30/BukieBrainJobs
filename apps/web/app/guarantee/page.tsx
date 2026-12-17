@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -13,22 +14,22 @@ export const metadata: Metadata = {
 const BOOKING_STEPS = [
   {
     title: 'Review the service and profile',
-    description: 'Look through the service, starting price, and profile information before you move to the booking review.',
+    description: 'Check that the BrainWorker offers the service you need in your area. Read the reviews for similar jobs.',
   },
   {
     title: 'Prepare the details that matter',
-    description: 'Keep the scope, location, timing, and budget details ready for the next step.',
+    description: 'Describe the work, where it needs to happen and when you’re available. Add photos if they help explain the job.',
   },
   {
     title: 'Keep a clear record',
-    description: 'Keep the details you have reviewed together, then contact support if you need help.',
+    description: 'Keep the agreed price, the work it covers and any changes in your booking messages.',
   },
 ];
 
 const BOOKING_CHECKS = [
-  'Service details that fit the job you need done',
-  'Starting price and budget details to consider',
-  'The profile information shown for a BrainWorker',
+  'What the service covers',
+  'What’s included in the price',
+  'Who will do the work',
 ];
 
 export default function GuaranteePage() {
@@ -37,12 +38,12 @@ export default function GuaranteePage() {
       <Navbar />
       <main className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] pt-[var(--header-height)] transition-colors duration-200">
         <section className="bg-[var(--strip-bg)] text-white">
-          <div className="mx-auto grid max-w-[1280px] gap-6 px-4 pb-9 pt-8 sm:gap-8 sm:px-6 sm:pb-12 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8 lg:pb-14">
+          <div className="mx-auto grid max-w-[1280px] gap-6 px-5 pb-9 pt-8 sm:gap-8 sm:px-6 sm:pb-12 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(340px,41%)] lg:px-8 lg:pb-14">
           <div className="max-w-2xl space-y-4 sm:space-y-5">
             <div>
               <Link
                 href="/"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--strip-text)] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--strip-bg)]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full py-1.5 text-xs font-semibold text-[var(--strip-text)] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--strip-bg)]"
               >
                 <ArrowLeft className="h-4 w-4 text-[var(--amber)]" />
                 Back to home
@@ -53,11 +54,11 @@ export default function GuaranteePage() {
               BukieGuarantee
             </div>
             <div className="space-y-4">
-              <h1 className="max-w-xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
+              <h1 className="max-w-xl font-display text-4xl font-extrabold tracking-[-.04em] leading-[1.02] sm:text-6xl text-white">
                 Review the details before you move ahead.
               </h1>
               <p className="max-w-xl text-sm leading-relaxed text-[var(--strip-text)] sm:text-base">
-                Review the service, BrainWorker profile, and support options before you continue.
+                Before you book, agree on the work, the price and the date with your BrainWorker.
               </p>
             </div>
             <div>
@@ -71,8 +72,10 @@ export default function GuaranteePage() {
             </div>
           </div>
 
-          <aside className="self-end rounded-2xl border border-white/15 bg-white/5 backdrop-blur-xs p-5 shadow-xs sm:p-6">
-            <ul className="space-y-3">
+          <aside className="self-center">
+            <Image src="/images/home-service.webp" alt="A professional checking that a shelf is level" width={660} height={350}
+              className="bbj-photo bbj-photo-wide mb-5 w-full aspect-[2/1] lg:aspect-[5/3] object-cover rounded-[var(--outlier-radius-card)]" />
+            <ul className="space-y-3 lg:pl-4">
               {BOOKING_CHECKS.map((item, idx) => (
                 <li key={item} className="flex gap-3 text-sm leading-relaxed text-white">
                   <AnimatedTick delayMs={idx * 90} className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-green)]" />
@@ -84,18 +87,15 @@ export default function GuaranteePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="max-w-2xl space-y-3">
-          <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-main)] sm:text-2xl">A simple way to prepare for the next step.</h2>
-          <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-            BukieGuarantee brings the service and profile details together, so you can decide what to do next with a clearer picture.
-          </p>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">Before you book</h2>
         </div>
 
         <div className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
           {BOOKING_STEPS.map(({ title, description }) => (
-            <article key={title} className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-6">
-              <h3 className="font-display text-base font-bold tracking-tight text-[var(--text-main)] sm:text-lg">{title}</h3>
+            <article key={title} className="border-t border-[var(--rule)] py-5 sm:pr-6 sm:py-6">
+              <h3 className="font-display text-xl font-bold tracking-tight text-[var(--text-main)] sm:text-2xl">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{description}</p>
             </article>
           ))}
@@ -103,35 +103,35 @@ export default function GuaranteePage() {
       </section>
 
       <section className="border-y border-[var(--lead)] bg-[var(--card-bg)]">
-        <div className="mx-auto grid max-w-[1280px] gap-6 px-4 py-9 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.7fr)] lg:items-center lg:px-8 lg:py-12">
+        <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-9 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.7fr)] lg:items-center lg:px-8 lg:py-12">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-main)] sm:text-2xl">Take a moment to review.</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">What does the starting price cover?</h2>
             <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-              Check the scope, starting price, location, and timing before you move to the next step.
+              A starting price is an estimate. Ask for the full cost of your job, including any materials and travel.
             </p>
           </div>
           <div className="rounded-2xl border border-[var(--lead)] bg-[var(--tag-bg)] p-5">
             <p className="text-sm leading-relaxed text-[var(--text-main)]">
-              Use the booking preparation pages to keep the job details you have reviewed close at hand.
+              If the scope changes, agree on the new cost before the extra work starts.
             </p>
           </div>
         </div>
       </section>
 
-      <section id="verification" className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-        <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-7">
+      <section id="verification" className="scroll-mt-20 mx-auto max-w-[1280px] px-5 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="py-2">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-main)] sm:text-2xl">Look through the profile details.</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">Check the BrainWorker’s profile</h2>
             <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-              Check the service information shown on a BrainWorker profile alongside the job details before you continue.
+              Check the name, location and trade on the profile against your booking. If the details don’t match, contact support before work starts.
             </p>
           </div>
         </div>
       </section>
 
       <footer className="border-t border-[var(--lead)] bg-[var(--card-bg)]">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <p className="text-sm leading-relaxed text-[var(--text-muted)]">Questions about the details you are reviewing? Contact support with what you already have.</p>
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-5 py-6 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <p className="text-sm leading-relaxed text-[var(--text-muted)]">Need help with a booking? Include your booking reference if you have one.</p>
           <a
             href="mailto:support@bukiebrainjobs.ng"
             className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold text-[var(--brand-green)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"

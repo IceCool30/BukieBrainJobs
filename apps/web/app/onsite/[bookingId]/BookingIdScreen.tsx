@@ -170,7 +170,7 @@ export default function BookingIdScreen({
         onSiteState.activeScopeAdjustment.id,
         'APPROVE',
         undefined,
-        currentUser?.role ?? 'customer'
+        new Date().toISOString()
       );
       await loadState(bookingId);
     } catch (err: unknown) {
@@ -193,7 +193,7 @@ export default function BookingIdScreen({
         onSiteState.activeScopeAdjustment.id,
         'DECLINE',
         reason,
-        currentUser?.role ?? 'customer'
+        new Date().toISOString()
       );
       await loadState(bookingId);
     } catch (err: unknown) {
@@ -234,7 +234,7 @@ export default function BookingIdScreen({
 
   if (isNotFound) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] p-4 text-zinc-100 sm:p-8">
+      <div className="job-stage min-h-screen bg-[var(--bg)] p-4 text-zinc-100 sm:p-8">
         <div className="mx-auto max-w-4xl space-y-6">
           <div className="rounded-2xl border border-rose-900/50 bg-[var(--card-bg)] p-6 text-rose-300 shadow-xl">
             <h2 className="text-lg font-semibold text-rose-200">Session Not Found</h2>
@@ -249,7 +249,7 @@ export default function BookingIdScreen({
 
   if (!bookingId || isLoading || !onSiteState || !currentUser) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] p-4 text-zinc-100 sm:p-8">
+      <div className="job-stage min-h-screen bg-[var(--bg)] p-4 text-zinc-100 sm:p-8">
         <div className="mx-auto max-w-4xl space-y-6">
           <div className="animate-pulse rounded-2xl border border-zinc-800 bg-[var(--card-bg)] p-6 text-zinc-400">
             Loading on-site session...
@@ -263,7 +263,7 @@ export default function BookingIdScreen({
   const isCustomer = currentUser.role === 'customer';
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] p-4 text-zinc-100 sm:p-8">
+    <div className="job-stage min-h-screen bg-[var(--bg)] p-4 text-zinc-100 sm:p-8">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">

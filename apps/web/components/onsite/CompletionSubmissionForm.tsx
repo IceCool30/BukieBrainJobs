@@ -56,9 +56,9 @@ export function CompletionSubmissionForm({
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-zinc-100 shadow-xl">
+    <div className="rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] p-5 text-[var(--text-main)] shadow-sm sm:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-zinc-800 pb-3">
-        <h3 className="text-lg font-semibold text-zinc-100">
+        <h3 className="text-lg font-semibold text-[var(--text-main)]">
           Submit Work Completion
         </h3>
         <span className="rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1 text-xs font-medium text-zinc-300">
@@ -92,7 +92,7 @@ export function CompletionSubmissionForm({
               value={photoUrlInput}
               onChange={(e) => setPhotoUrlInput(e.target.value)}
               disabled={hasPendingScopeAdjustment || isSubmitting}
-              className="flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 disabled:opacity-50"
+              className="min-h-[44px] flex-1 rounded-lg border border-[var(--rule)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--amber)] focus:outline-none focus:ring-1 focus:ring-[var(--amber)] disabled:opacity-50"
             />
             <button
               type="button"
@@ -103,7 +103,7 @@ export function CompletionSubmissionForm({
                 isSubmitting ||
                 photoUrlInput.trim().length === 0
               }
-              className="min-h-[44px] rounded-full border border-zinc-700 bg-zinc-800 px-5 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-700 disabled:opacity-50"
+              className="min-h-[44px] rounded-full border border-[var(--rule)] bg-[var(--tag-bg)] px-5 py-2 text-sm font-medium text-[var(--text-main)] transition hover:bg-[var(--card-hover)] disabled:opacity-50"
             >
               Add photo
             </button>
@@ -145,7 +145,7 @@ export function CompletionSubmissionForm({
             value={summaryNote}
             onChange={(e) => setSummaryNote(e.target.value)}
             disabled={hasPendingScopeAdjustment || isSubmitting}
-            className="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 disabled:opacity-50"
+            className="min-h-[96px] w-full rounded-lg border border-[var(--rule)] bg-[var(--bg)] p-3 text-base text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--amber)] focus:outline-none focus:ring-1 focus:ring-[var(--amber)] disabled:opacity-50"
           />
         </div>
 
@@ -153,7 +153,7 @@ export function CompletionSubmissionForm({
           type="submit"
           aria-label="Submit work completion"
           disabled={!isFormValid}
-          className="flex w-full min-h-[44px] items-center justify-center outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-3 text-sm font-semibold text-[#001A41] transition hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+          className="flex min-h-[48px] w-full items-center justify-center outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-3 text-sm font-semibold text-[var(--amber-text)] transition hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? 'Submitting Completion...' : 'Submit Work Completion'}
         </button>

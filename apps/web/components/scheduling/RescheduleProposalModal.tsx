@@ -82,9 +82,9 @@ export function RescheduleProposalModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="reschedule-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--modal-overlay)] p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-950 p-6 text-zinc-100 shadow-2xl">
+      <div className="w-full max-w-lg rounded-lg border border-[var(--lead)] bg-[var(--modal-bg)] p-6 text-[var(--text-main)] shadow-2xl">
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <h2 id="reschedule-modal-title" className="text-xl font-bold text-white">
             Propose Reschedule
@@ -92,7 +92,7 @@ export function RescheduleProposalModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-zinc-400 hover:bg-zinc-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
             aria-label="Close dialog"
           >
             ✕
@@ -119,7 +119,7 @@ export function RescheduleProposalModal({
               aria-label="Reason for reschedule"
               value={reason}
               onChange={(e) => setReason(e.target.value as RescheduleReason)}
-              className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="mt-1 block min-h-[44px] w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-white shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             >
               {REASON_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -144,7 +144,7 @@ export function RescheduleProposalModal({
                 value={reasonNote}
                 onChange={(e) => setReasonNote(e.target.value)}
                 placeholder="Explain the specific situation requiring a reschedule..."
-                className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white placeholder-zinc-500 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-white placeholder-zinc-500 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
               />
             </div>
           )}
@@ -167,7 +167,7 @@ export function RescheduleProposalModal({
                 type="date"
                 value={candidateDate}
                 onChange={(e) => setCandidateDate(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="mt-1 block min-h-[44px] w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
               />
             </div>
 
@@ -187,7 +187,7 @@ export function RescheduleProposalModal({
                   max="23"
                   value={startHour}
                   onChange={(e) => setStartHour(e.target.value)}
-                  className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="mt-1 block min-h-[44px] w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
 
@@ -206,7 +206,7 @@ export function RescheduleProposalModal({
                   max="24"
                   value={endHour}
                   onChange={(e) => setEndHour(e.target.value)}
-                  className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="mt-1 block min-h-[44px] w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-base text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
             </div>

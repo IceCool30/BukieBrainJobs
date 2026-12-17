@@ -14,6 +14,7 @@ import { getBrainWorkerOperationsRepository } from '../../../lib/brainworker/cat
 import type { BrainWorkerOperationalProfile } from '../../../lib/brainworker/catalog/types';
 import { LeadsInboxView } from '../../../components/brainworker/leads/LeadsInboxView';
 import { BrainWorkerHeader } from '../../../components/brainworker/BrainWorkerHeader';
+import styles from '../../../components/brainworker/brainworker.module.css';
 
 
 
@@ -79,7 +80,7 @@ export default function LeadsScreen(): React.ReactElement {
           </p>
           <Link
             href="/"
-            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
             {user.role === 'customer' ? 'Return to Customer Dashboard' : 'Return Home'}
           </Link>
@@ -94,17 +95,19 @@ export default function LeadsScreen(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
+    <div className={styles.workspace}>
       {/* Top Navigation */}
       <BrainWorkerHeader active="leads" user={user} onSignOut={handleSignOut} />
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)]">Job Requests & Leads</h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
+      <main className={`${styles.main} space-y-6`}>
+        <div className={styles.pageHeader}>
+          <div>
+          <h1 className={styles.pageTitle}>Job Requests & Leads</h1>
+          <p className={styles.pageIntro}>
             Inspect and respond to customer job requests matching your trade and coverage zones.
           </p>
+          </div>
         </div>
 
         {/* Loading state while resolving auth and profile */}
@@ -134,7 +137,7 @@ export default function LeadsScreen(): React.ReactElement {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/brainworker/services"
-                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Configure Services & Rates
                 </Link>

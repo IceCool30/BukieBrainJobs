@@ -56,8 +56,8 @@ export default function MessagesScreen() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] py-6 sm:py-8 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
-      <div className="max-w-4xl mx-auto">
+    <main className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+      <div className="max-w-5xl mx-auto">
         <ConversationHub
           conversations={conversations}
           currentUserId={user.id}

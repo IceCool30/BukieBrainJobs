@@ -1,0 +1,72 @@
+.profile {
+  background: var(--bg);
+}
+
+.hero { border-bottom: 1px solid var(--lead); }
+.heroInner { padding-block: 28px 48px; }
+.backLink { padding: 0; }
+.profileCopy {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+.portrait {
+  width: clamp(120px, 21vw, 242px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--outlier-radius-card);
+}
+.profileName {
+  font-size: clamp(36px, 5.4vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+
+.profileMeta {
+  border-top: 1px solid color-mix(in srgb, white 28%, transparent);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+.content {
+  padding-top: clamp(2rem, 4vw, 4rem);
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.contentColumn {
+  gap: clamp(3rem, 6vw, 6rem);
+}
+
+.locationSection {
+  border: 0;
+  border-top: 1px solid var(--lead);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.5rem 0 0;
+  box-shadow: none;
+}
+
+.sectionTitle {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.locationList {
+  border-top: 1px solid var(--lead);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+.locationItem {
+  border-bottom: 1px solid var(--lead);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.75rem 0;
+}
+
+@media (max-width: 640px) {
+  .heroInner { padding-block: 18px 32px; }
+  .profileCopy { flex-direction: column; align-items: flex-start; margin-top: 20px; }
+}

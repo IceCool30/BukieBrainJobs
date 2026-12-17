@@ -18,6 +18,7 @@ import type {
   BrainWorkerProfile,
   BrainWorkerProfileInput,
   CustomerReview,
+  NigerianLanguage,
   PortfolioItem,
   PortfolioItemInput,
 } from './types';
@@ -310,6 +311,23 @@ describe('BrainWorker Profile & Portfolio Domain Contracts (PROF-001 to PROF-010
     expect(emptyResult.percentage).toBe(0);
     expect(emptyResult.isComplete).toBe(false);
     expect(emptyResult.missingMilestones.length).toBeGreaterThan(0);
+  });
+
+  it('PROF-005: assigns 15 percent each to headshot and portfolio milestones', () => {
+    const profileWithoutVisualProof = {
+      brainWorkerId: 'bw-200',
+      headline: 'Master Electrician',
+      bio: 'Experienced electrical installations and repairs across Lagos.',
+      yearsOfExperience: 12,
+      spokenLanguages: ['English'] as NigerianLanguage[],
+      avatarUrl: null,
+      updatedAt: '2026-10-01T00:00:00.000Z',
+    };
+
+    const result = calculateProfileCompleteness(profileWithoutVisualProof, []);
+
+    expect(result.percentage).toBe(70);
+    expect(result.missingMilestones).toEqual(['headshot', 'portfolio_min_1']);
   });
 
   // ===========================================================================

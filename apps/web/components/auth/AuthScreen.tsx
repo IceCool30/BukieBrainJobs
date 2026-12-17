@@ -44,6 +44,7 @@ import {
   mockVerifyPhoneOtp,
   setMockAuthenticatedUser,
 } from '../../lib/auth';
+import styles from './AuthScreen.module.css';
 
 interface AuthScreenProps {
   initialMode?: AuthMode;
@@ -569,7 +570,10 @@ export default function AuthScreen({
         </div>
       </header>
 
-      <div className="mx-auto max-w-lg px-4 py-8 sm:px-6 sm:py-12">
+      <div className={styles.content}>
+        <aside className={styles.editorial} aria-label="A professional at work">
+          <Image src="/images/home-service.webp" alt="A professional checking a shelf with a level" fill sizes="(max-width: 760px) 95vw, 45vw" className={`bbj-photo bbj-photo-wide ${styles.editorialImage}`} priority />
+        </aside>
         {/* Job Handoff Context Banner */}
         {isJobHandoff && (
           <aside
@@ -659,7 +663,7 @@ export default function AuthScreen({
         {/* Main Authentication Card */}
         <section
           aria-labelledby="auth-heading"
-          className="relative overflow-hidden rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-6 shadow-xs sm:p-8"
+          className={`${styles.card} relative overflow-hidden rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-6 shadow-xs sm:p-8`}
         >
           {/* Subtle Trademark Watermark */}
           <div

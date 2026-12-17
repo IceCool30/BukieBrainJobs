@@ -199,7 +199,7 @@ export function SavedAddressesSection({
           type="button"
           disabled={isOffline}
           onClick={openAddModal}
-          className="outlier-pill-button min-h-[48px] px-6 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shrink-0 shadow-xs"
+          className="outlier-pill-button min-h-[48px] px-6 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shrink-0 shadow-xs"
         >
           <Plus className="h-4 w-4" />
           <span>Add New Address</span>
@@ -227,7 +227,7 @@ export function SavedAddressesSection({
             type="button"
             disabled={isOffline}
             onClick={openAddModal}
-            className="outlier-pill-button min-h-[48px] px-6 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full transition inline-flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-xs"
+            className="outlier-pill-button min-h-[48px] px-6 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold rounded-full transition inline-flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-xs"
           >
             <Plus className="h-4 w-4" />
             <span>Add First Address</span>
@@ -360,7 +360,7 @@ export function SavedAddressesSection({
                       onClick={() => setLabel(lbl)}
                       className={`min-h-[44px] flex-1 py-2 px-3 text-xs font-semibold rounded-md border transition cursor-pointer ${
                         label === lbl
-                          ? 'bg-[var(--amber)] text-[#001A41] font-bold border-[var(--amber)]'
+                          ? 'bg-[var(--amber)] text-[var(--brand-navy)] font-bold border-[var(--amber)]'
                           : 'bg-[var(--tag-bg)] text-[var(--text-main)] border-[var(--lead)] hover:bg-[var(--card-hover)]'
                       }`}
                     >
@@ -381,7 +381,7 @@ export function SavedAddressesSection({
                     value={customLabel}
                     onChange={(e) => setCustomLabel(e.target.value)}
                     placeholder="e.g. Warehouse, Parents House, Project Site"
-                    className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
+                    className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
                     required
                   />
                 </div>
@@ -398,7 +398,7 @@ export function SavedAddressesSection({
                   value={streetAddress}
                   onChange={(e) => setStreetAddress(e.target.value)}
                   placeholder="e.g. 14 Admiralty Way, Apartment 4B"
-                  className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
+                  className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
                   required
                 />
               </div>
@@ -414,7 +414,7 @@ export function SavedAddressesSection({
                     value={neighborhood}
                     onChange={(e) => setNeighborhood(e.target.value)}
                     placeholder="e.g. Lekki Phase 1, Wuse 2, GRA"
-                    className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
+                    className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
                   />
                 </div>
 
@@ -428,7 +428,7 @@ export function SavedAddressesSection({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="e.g. Lagos, Abuja, Port Harcourt, Kano"
-                    className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
+                    className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
                     required
                   />
                 </div>
@@ -444,7 +444,7 @@ export function SavedAddressesSection({
                   value={state}
                   onChange={(e) => setState(e.target.value)}
                   placeholder="e.g. Lagos State, FCT, Rivers State"
-                  className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
+                  className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
                 />
               </div>
 
@@ -458,7 +458,7 @@ export function SavedAddressesSection({
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="e.g. Beside Zenith Bank, opposite Ebeano Supermarket, black gate with gold handle."
-                  className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
+                  className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition"
                   required
                 />
                 <p className="mt-1 text-[11px] text-[var(--text-muted)]">
@@ -490,7 +490,7 @@ export function SavedAddressesSection({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="outlier-pill-button min-h-[48px] px-7 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-xs"
+                  className="outlier-pill-button min-h-[48px] px-7 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-xs"
                 >
                   {isSubmitting ? (
                     <>

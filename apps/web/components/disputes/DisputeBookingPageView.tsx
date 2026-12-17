@@ -32,7 +32,6 @@ import { DisputeCounterEvidenceModal } from './DisputeCounterEvidenceModal';
 import { BrainWorkerDisputeBanner } from './BrainWorkerDisputeBanner';
 import { HelpCenterView } from './HelpCenterView';
 import { SupportTicketForm } from './SupportTicketForm';
-import { attachDisputeDevHarness } from '../../lib/disputes/testing/dev-harness';
 
 export interface DisputeBookingPageViewProps {
   bookingId: string;
@@ -56,7 +55,6 @@ export function DisputeBookingPageView({
   const [actionError, setActionError] = useState<string | null>(null);
   const [completionSyncError, setCompletionSyncError] = useState<string | null>(null);
   const [isRetryingSync, setIsRetryingSync] = useState<boolean>(false);
-  const [dataVersion, setDataVersion] = useState<number>(0);
 
   const [isOnline, setIsOnline] = useState<boolean>(() => {
     return typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -78,27 +76,11 @@ export function DisputeBookingPageView({
     };
   }, []);
 
-  // Attach dev harness and listen to dev harness events in non-production environments to refresh data
-  useEffect(() => {
-    if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') {
-      const handleHarnessSeed = () => {
-        setDataVersion((v) => v + 1);
-      };
-      window.addEventListener('bbj:dispute-seeded', handleHarnessSeed);
-      const detach = attachDisputeDevHarness();
-      return () => {
-        window.removeEventListener('bbj:dispute-seeded', handleHarnessSeed);
-        detach();
-      };
-    }
-  }, []);
-
   const isOffline = propIsOffline ?? !isOnline;
   const targetBookingId = (bookingId || '').trim();
   const activeBookingIdRef = useRef(targetBookingId);
   activeBookingIdRef.current = targetBookingId;
 
-  // Authoritative data loading effect keyed on targetBookingId and dataVersion
   useEffect(() => {
     let isSubscribed = true;
     const currentGeneration = ++loadGenerationRef.current;
@@ -199,7 +181,7 @@ export function DisputeBookingPageView({
     };
     // router is omitted from dependencies because Next router identity is not stable across renders and would cause re-fetch churn
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetBookingId, dataVersion]);
+  }, [targetBookingId]);
 
   const handleInitiateDispute = async (data: {
     category: DisputeCategory;
@@ -333,7 +315,7 @@ export function DisputeBookingPageView({
 
   if (!currentUser) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center p-6 text-xs text-[var(--text-muted)]">
+      <div className="job-stage flex min-h-[60vh] items-center justify-center p-6 text-xs text-[var(--text-muted)]">
         Verifying authenticated credentials...
       </div>
     );
@@ -341,7 +323,7 @@ export function DisputeBookingPageView({
 
   if (isUnauthorized) {
     return (
-      <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center p-6 text-center">
+      <main className="job-stage mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center p-6 text-center">
         <div
           role="alert"
           className="flex flex-col items-center gap-3 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-dim)] p-8 text-[var(--text-main)] shadow-sm max-w-md"
@@ -366,7 +348,7 @@ export function DisputeBookingPageView({
 
   if (isNotFound) {
     return (
-      <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center p-6 text-center">
+      <main className="job-stage mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center p-6 text-center">
         <div
           role="alert"
           className="flex flex-col items-center gap-3 rounded-lg border border-[var(--rule)] bg-[var(--card-bg)] p-8 text-[var(--text-main)] shadow-sm max-w-md"
@@ -391,7 +373,7 @@ export function DisputeBookingPageView({
 
   if (isLoading) {
     return (
-      <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center p-6 text-center">
+      <main className="job-stage mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center p-6 text-center">
         <div role="status" className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--rule)] border-t-[var(--amber)]" />
           <span>Loading dispute records...</span>
@@ -416,7 +398,7 @@ export function DisputeBookingPageView({
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
+    <main className="job-stage mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
       {/* Offline Status Banner */}
       {isOffline && (
         <div

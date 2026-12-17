@@ -66,20 +66,20 @@ export function DocumentUploadCard({
   const [statusMessage, setStatusMessage] = useState<string>('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const localPreviewRef = useRef<string | null>(null);
+
+  const revokePreview = useCallback((url: string | null) => {
+    if (url && typeof window !== 'undefined' && window.URL?.revokeObjectURL && !url.startsWith('data:')) {
+      window.URL.revokeObjectURL(url);
+    }
+  }, []);
 
   // Clean up ephemeral preview URLs on unmount
   useEffect(() => {
     return () => {
-      if (
-        localPreviewUrl &&
-        typeof window !== 'undefined' &&
-        window.URL?.revokeObjectURL &&
-        !localPreviewUrl.startsWith('data:')
-      ) {
-        window.URL.revokeObjectURL(localPreviewUrl);
-      }
+      revokePreview(localPreviewRef.current);
     };
-  }, [localPreviewUrl]);
+  }, [revokePreview]);
 
   const activeError = error || localError;
 
@@ -101,6 +101,7 @@ export function DocumentUploadCard({
       }
 
       setLocalError(null);
+      revokePreview(localPreviewUrl);
 
       let previewUrl: string | undefined;
       if (
@@ -109,6 +110,7 @@ export function DocumentUploadCard({
         window.URL?.createObjectURL
       ) {
         previewUrl = window.URL.createObjectURL(file);
+        localPreviewRef.current = previewUrl;
         setLocalPreviewUrl(previewUrl);
       }
 
@@ -124,7 +126,7 @@ export function DocumentUploadCard({
         file,
       });
     },
-    [disabled, category, specificType, onChange]
+    [disabled, category, specificType, onChange, localPreviewUrl, revokePreview]
   );
 
   const handleFileInputChange = useCallback(
@@ -174,16 +176,10 @@ export function DocumentUploadCard({
       onRemove(value.id);
     }
     setStatusMessage(`Document removed: ${value.fileName}`);
-    if (
-      localPreviewUrl &&
-      typeof window !== 'undefined' &&
-      window.URL?.revokeObjectURL &&
-      !localPreviewUrl.startsWith('data:')
-    ) {
-      window.URL.revokeObjectURL(localPreviewUrl);
-      setLocalPreviewUrl(null);
-    }
-  }, [disabled, value, onRemove, localPreviewUrl]);
+    revokePreview(localPreviewUrl);
+    localPreviewRef.current = null;
+    setLocalPreviewUrl(null);
+  }, [disabled, value, onRemove, localPreviewUrl, revokePreview]);
 
   const handleReplaceClick = useCallback(() => {
     if (disabled) return;

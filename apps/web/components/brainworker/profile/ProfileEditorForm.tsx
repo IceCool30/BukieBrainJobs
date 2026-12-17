@@ -2,7 +2,7 @@
 // BrainWorker Profile Editor Form Component (BW-005, Item 2.7)
 // Phase 3 GREEN: Profile details editor, Nigerian languages, completeness banner
 
-import React, { useState, type JSX } from 'react';
+import React, { useEffect, useState, type JSX } from 'react';
 import { calculateProfileCompleteness } from '../../../lib/brainworker/profile/domain';
 import {
   RECOGNIZED_NIGERIAN_LANGUAGES,
@@ -29,6 +29,19 @@ export function ProfileEditorForm({
   );
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatarUrl ?? '');
   const [saveSuccess, setSaveSuccess] = useState(false);
+
+  useEffect(() => {
+    setHeadline(profile?.headline ?? '');
+    setBio(profile?.bio ?? '');
+    setYearsOfExperience(profile?.yearsOfExperience ?? 0);
+    setSpokenLanguages(
+      profile?.spokenLanguages && profile.spokenLanguages.length > 0
+        ? profile.spokenLanguages
+        : ['English']
+    );
+    setAvatarUrl(profile?.avatarUrl ?? '');
+    setSaveSuccess(false);
+  }, [profile]);
 
   // Compute profile completeness dynamically
   const currentProfileState: BrainWorkerProfile = {
@@ -125,7 +138,7 @@ export function ProfileEditorForm({
               <img
                 src={avatarUrl}
                 alt="Profile Avatar Preview"
-                className="h-full w-full object-cover"
+                className="bbj-portrait h-full w-full object-cover"
               />
             ) : (
               <span>No Photo</span>

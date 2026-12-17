@@ -112,6 +112,18 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
     void loadNotifications();
   }, [loadNotifications]);
 
+  useEffect(() => {
+    if (!customerId) return;
+    return repo.subscribe(customerId, (notification) => {
+      setAllNotifications((previous) => {
+        const next = previous.filter((item) => item.id !== notification.id);
+        return [notification, ...next].sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+      });
+    });
+  }, [customerId, repo]);
+
   // Push notification opt-in handler (explicit user action)
   const handleEnablePush = async () => {
     if (!push || !push.isSupported()) return;
@@ -224,7 +236,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 py-8 bg-[var(--bg)] min-h-screen text-[var(--text-main)]">
+    <div className="w-full max-w-5xl mx-auto px-4 py-10 sm:py-12 bg-[var(--bg)] min-h-screen text-[var(--text-main)]">
       {/* Polite Accessibility Live Region */}
       <div role="status" aria-live="polite" className="sr-only">
         {statusMessage}
@@ -234,7 +246,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold font-display text-[var(--text-main)]">Notifications</h1>
+            <h1 className="text-[28px] sm:text-[36px] leading-tight font-bold font-display text-[var(--text-main)]">Notifications</h1>
             {pushPermission === 'granted' && <PushStatusGranted />}
           </div>
           <p className="text-sm text-[var(--text-muted)] mt-0.5">
@@ -269,7 +281,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
       <div
         role="tablist"
         aria-label="Notification categories"
-        className="flex space-x-2 border-b border-[var(--lead)] mb-6 overflow-x-auto pb-1"
+        className="flex space-x-2 border-b border-[var(--lead)] mb-8 overflow-x-auto pb-1"
       >
         {TABS.map((tab, idx) => {
           const isSelected = activeTab === tab.id;

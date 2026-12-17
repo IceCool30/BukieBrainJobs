@@ -142,6 +142,15 @@ export class InMemoryCompletionRepository implements ICompletionRepository {
       throw new CompletionNotFoundError(bookingId);
     }
 
+    const expectedReviewerId = role === 'customer'
+      ? record.customerId
+      : record.brainWorkerId;
+    if (reviewerId !== expectedReviewerId) {
+      throw new UnauthorizedCompletionError(
+        `User ${reviewerId} is not authorized to submit a ${role} review for booking ${bookingId}`
+      );
+    }
+
     const validation = validateRatingSubmission(ratings);
     if (!validation.valid) {
       throw new Error(validation.error ?? 'Invalid ratings submission');

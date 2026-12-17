@@ -120,7 +120,7 @@ export function AccountManagementSection({
             type="button"
             disabled={isExporting || isOffline}
             onClick={handleExport}
-            className="outlier-pill-button min-h-[48px] px-6 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shrink-0 shadow-xs"
+            className="outlier-pill-button min-h-[48px] px-6 py-2 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shrink-0 shadow-xs"
           >
             {isExporting ? (
               <>

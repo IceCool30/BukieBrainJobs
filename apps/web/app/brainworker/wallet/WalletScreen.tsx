@@ -18,6 +18,7 @@ import type {
   WalletTransaction,
 } from '../../../lib/brainworker/wallet/types';
 import { BrainWorkerHeader } from '../../../components/brainworker/BrainWorkerHeader';
+import styles from '../../../components/brainworker/brainworker.module.css';
 
 
 
@@ -109,7 +110,7 @@ export default function WalletScreen(): JSX.Element {
           </p>
           <Link
             href="/"
-            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           >
             {user.role === 'customer'
               ? 'Return to Customer Dashboard'
@@ -166,12 +167,12 @@ export default function WalletScreen(): JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
+    <div className={styles.workspace}>
       {/* Top Header */}
       <BrainWorkerHeader active="wallet" user={user} onSignOut={handleSignOut} />
 
       {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className={`${styles.main} space-y-6`}>
         {errorMessage && (
           <div className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-dim)] p-4 text-xs text-[var(--danger)]">
             Failed to load wallet data: {errorMessage}

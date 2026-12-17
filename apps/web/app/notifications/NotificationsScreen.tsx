@@ -40,8 +40,8 @@ export default function NotificationsScreen() {
       />
 
       {/* Footer Channel Preferences Entry Point (Section 11) */}
-      <div className="max-w-4xl mx-auto px-4 pb-12">
-        <div className="p-6 rounded-2xl bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--lead)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+      <div className="max-w-5xl mx-auto px-4 pb-12">
+        <div className="p-5 sm:p-6 rounded-xl bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--lead)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-[var(--tag-bg)] text-[var(--amber)] border border-[var(--lead)] flex items-center justify-center shrink-0">
               <Sliders className="w-5 h-5 text-[var(--amber)]" aria-hidden="true" />

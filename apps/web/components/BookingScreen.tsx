@@ -424,13 +424,6 @@ export default function BookingScreen() {
                 className="pointer-events-none absolute -right-6 -bottom-8 opacity-[0.04] select-none"
                 aria-hidden="true"
               >
-                <Image
-                  src="/images/logo-watermark.png"
-                  alt=""
-                  width={220}
-                  height={220}
-                  className="object-contain"
-                />
               </div>
 
               <h2 className="relative z-10 font-mono text-xs font-bold uppercase tracking-wider text-[var(--brand-green)]">
@@ -533,7 +526,7 @@ export default function BookingScreen() {
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
       <BookingHeader returnUrl={returnUrl} />
 
-      <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="request-sheet mx-auto max-w-[1280px] px-5 py-8 sm:px-6 sm:py-12 lg:px-8">
         {/* Page Title */}
         <div className="max-w-3xl">
           <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-green)]">
@@ -604,7 +597,7 @@ export default function BookingScreen() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
             {/* Left Form Column */}
             <div className="space-y-6">
-              {/* Service Context Card */}
+              <Image src={service.photoUrl} width={840} height={300} alt="" className="bbj-photo bbj-photo-wide w-full rounded-lg object-cover object-[center_38%] aspect-[3/1]" />
               <section className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
@@ -913,21 +906,7 @@ export default function BookingScreen() {
 
             {/* Right Summary & Submit Column */}
             <div className="space-y-6">
-              <aside className="bbj-card-interactive relative overflow-hidden h-fit rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-6 lg:sticky lg:top-6">
-                {/* Security Watermark */}
-                <div
-                  className="pointer-events-none absolute -right-6 -bottom-8 opacity-[0.03] select-none"
-                  aria-hidden="true"
-                >
-                  <Image
-                    src="/images/logo-watermark.png"
-                    alt=""
-                    width={200}
-                    height={200}
-                    className="object-contain"
-                  />
-                </div>
-
+              <aside className="relative overflow-hidden h-fit rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 shadow-xs sm:p-6 lg:sticky lg:top-6">
                 <div className="relative z-10">
                   <h2 className="font-display text-lg font-bold text-[var(--text-main)]">
                     Review your request

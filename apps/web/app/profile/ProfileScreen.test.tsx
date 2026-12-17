@@ -117,6 +117,16 @@ describe('WEB-014 ProfileScreen Component (TDD)', () => {
     expect(await screen.findByRole('heading', { name: /Account Data & Privacy/i })).toBeInTheDocument();
   });
 
+  it('updates the visible section when browser navigation changes the tab query', async () => {
+    const { rerender } = render(<ProfileScreen />);
+
+    await screen.findByRole('heading', { level: 1 });
+    mockSearchParams = new URLSearchParams('tab=addresses');
+    rerender(<ProfileScreen />);
+
+    expect(await screen.findByRole('heading', { name: /Saved Service Locations/i })).toBeInTheDocument();
+  });
+
   it('updates personal details with validation and confirmation', async () => {
     render(<ProfileScreen />);
 

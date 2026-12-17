@@ -1,0 +1,202 @@
+.directory {
+  background: var(--bg);
+}
+
+.directoryShell {
+  max-width: 1280px;
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+}
+
+.backLink {
+  border-bottom: 1px solid var(--lead);
+  border-radius: 0;
+  padding-inline: 0;
+  padding-bottom: 0.75rem;
+}
+
+.filterPanel {
+  border: 0;
+  border-top: 1px solid var(--lead);
+  border-bottom: 1px solid var(--lead);
+  border-radius: 0;
+  background: transparent;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+  box-shadow: none;
+}
+
+.filterHeading {
+  max-width: 760px;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+.searchRow {
+  margin-top: 1.25rem;
+}
+
+.searchInput {
+  border-radius: 8px;
+  border-color: var(--rule);
+  background: var(--card-bg);
+  min-height: 3.25rem;
+}
+
+.searchInput::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.cityButton {
+  border-radius: 8px;
+  min-height: 3.25rem;
+}
+
+.categoryRail {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--lead);
+  padding-top: 1rem;
+  gap: 0;
+}
+
+.categoryButton {
+  width: auto;
+  min-width: 7rem;
+  min-height: 3rem;
+  align-items: flex-start;
+  border-bottom-width: 1px;
+  border-top: 2px solid transparent;
+  padding: 0.75rem 1rem 0.75rem 0;
+  text-align: left;
+}
+
+.categoryButton span {
+  display: none;
+}
+
+.activeFilters {
+  border-top-color: var(--lead);
+  border-radius: 0;
+  padding-top: 1rem;
+}
+
+.resultsGrid {
+  margin-top: 1.5rem;
+  gap: 0;
+  border-top: 1px solid var(--lead);
+}
+
+.serviceCard {
+  border: 0;
+  border-bottom: 1px solid var(--lead);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 180ms var(--ease-ui-out);
+}
+
+.serviceCard:hover {
+  background: var(--card-bg);
+}
+
+.serviceImage {
+  aspect-ratio: 5 / 3;
+  border-radius: var(--outlier-radius-card);
+}
+
+.serviceBody {
+  padding: 1.5rem 0 2rem;
+}
+
+.serviceTitle {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.serviceDescription {
+  max-width: 42rem;
+  font-size: 0.95rem;
+}
+
+.serviceFooter {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+.reviewButton {
+  border-radius: var(--outlier-radius-pill);
+  min-height: 2.75rem;
+}
+
+.trustAside {
+  margin-top: 5rem;
+  border: 0;
+  border-top: 1px solid var(--lead);
+  border-radius: 0;
+  background: transparent;
+  padding: 2rem 0 0;
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .serviceCard {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .directoryShell {
+    padding-top: 1.5rem;
+  }
+
+  .categoryRail {
+    margin-right: -1rem;
+    margin-left: -1rem;
+    padding-inline: 1rem;
+  }
+
+  .categoryButton {
+    min-width: 6.5rem;
+    padding-right: 0.75rem;
+  }
+
+  .serviceCard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .serviceImage {
+    aspect-ratio: 2 / 1;
+    align-self: start;
+  }
+
+  .serviceBody {
+    padding: 0;
+  }
+
+  .serviceBody ul { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .serviceDescription {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .serviceFooter {
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .reviewButton {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard {
+    transition: none;
+  }
+}

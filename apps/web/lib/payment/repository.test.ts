@@ -83,6 +83,48 @@ describe('WEB-015 CustomerPaymentRepository (TDD)', () => {
       expect(session.ussd).toBeDefined();
     });
 
+    it('rejects an idempotency key reused for a different booking', async () => {
+      const first = await repo.initiateCheckout(validCustomer, {
+        bookingId,
+        idempotencyKey: 'idem-bound-booking',
+      });
+
+      testController.seedBooking({
+        bookingId: 'book-second-001',
+        customerId: validCustomer,
+        jobStatus: 'CONFIRMED',
+        bookingStatus: 'booking_confirmed',
+        serviceTitle: 'Second service',
+        workerName: 'Second BrainWorker',
+        serviceLocation: 'Lagos',
+        baseAmountNaira: 10000,
+        paymentAuthStatus: 'idle',
+        escrowStatus: 'unfunded',
+      });
+
+      await expect(repo.initiateCheckout(validCustomer, {
+        bookingId: 'book-second-001',
+        idempotencyKey: 'idem-bound-booking',
+      })).rejects.toThrow(/idempotency key.*booking/i);
+      expect(first.bookingId).toBe(bookingId);
+    });
+
+    it('shares one session between simultaneous attempts with the same key', async () => {
+      const input = { bookingId, idempotencyKey: 'simultaneous' };
+      const [first, second] = await Promise.all([
+        repo.initiateCheckout(validCustomer, input),
+        repo.initiateCheckout(validCustomer, input),
+      ]);
+      expect(second.checkoutReference).toBe(first.checkoutReference);
+    });
+
+    it('rejects blank checkout keys before allocating a session', async () => {
+      await expect(repo.initiateCheckout(validCustomer, {
+        bookingId, idempotencyKey: ' ',
+      })).rejects.toThrow(/idempotency key/i);
+      expect((await repo.getPaymentContext(validCustomer, bookingId)).activeCheckoutSession).toBeFalsy();
+    });
+
     it('returns existing session idempotently when called with duplicate idempotency key', async () => {
       const input: InitiateCheckoutInput = {
         bookingId,
@@ -105,6 +147,45 @@ describe('WEB-015 CustomerPaymentRepository (TDD)', () => {
   });
 
   describe('Payment Verification and State Transitions', () => {
+    it('does not create a second attempt when verification is repeated', async () => {
+      const { checkoutReference } = await repo.initiateCheckout(validCustomer, {
+        bookingId, idempotencyKey: 'repeat', preferredMethod: 'card',
+      });
+      await repo.verifyPayment(validCustomer, checkoutReference);
+      await repo.verifyPayment(validCustomer, checkoutReference, 'ussd');
+      const attempts = await repo.getPaymentAttempts(validCustomer, bookingId);
+      expect(attempts).toHaveLength(1);
+      expect(attempts[0]?.method).toBe('card');
+    });
+
+    it.each(['verifyPayment', 'checkVerificationStatus'] as const)(
+      '%s cannot reopen released escrow', async action => {
+        const { checkoutReference } = await repo.initiateCheckout(validCustomer, {
+          bookingId, idempotencyKey: 'settled', preferredMethod: 'card',
+        });
+        await repo.verifyPayment(validCustomer, checkoutReference);
+        testController.setMockBookingState(bookingId, { escrowStatus: 'released', jobStatus: 'COMPLETED' });
+        const result = await repo[action](validCustomer, checkoutReference);
+        expect(result.escrowStatus).toBe('released');
+        expect((await repo.getPaymentContext(validCustomer, bookingId)).escrowStatus).toBe('released');
+      },
+    );
+
+    it('does not promote a failed attempt to verified on a status poll', async () => {
+      const { checkoutReference } = await repo.initiateCheckout(validCustomer, {
+        bookingId, idempotencyKey: 'failed', preferredMethod: 'card',
+      });
+      testController.setNextPaymentOutcome('failed');
+      await repo.verifyPayment(validCustomer, checkoutReference);
+      expect((await repo.checkVerificationStatus(validCustomer, checkoutReference)).status).toBe('failed');
+    });
+
+    it('rejects verification of a superseded checkout reference', async () => {
+      const first = await repo.initiateCheckout(validCustomer, { bookingId, idempotencyKey: 'old' });
+      await repo.initiateCheckout(validCustomer, { bookingId, idempotencyKey: 'new' });
+      await expect(repo.verifyPayment(validCustomer, first.checkoutReference, 'card')).rejects.toThrow(/no longer active/i);
+    });
+
     it('verifies payment successfully and transitions escrow to held_in_escrow', async () => {
       const checkout = await repo.initiateCheckout(validCustomer, {
         bookingId,
@@ -293,6 +374,13 @@ describe('WEB-015 CustomerPaymentRepository (TDD)', () => {
     it('fails closed when receipt is requested for an unfunded booking', async () => {
       testController.setMockBookingState(bookingId, { escrowStatus: 'unfunded' });
       await expect(repo.getReceipt(validCustomer, bookingId)).rejects.toThrow(/no verified payment/i);
+    });
+
+    it('rejects receipt requests when escrow is disputed or refunded', async () => {
+      for (const escrowStatus of ['disputed', 'refund_pending', 'refunded', 'refund_failed'] as const) {
+        testController.setMockBookingState(bookingId, { escrowStatus });
+        await expect(repo.getReceipt(validCustomer, bookingId)).rejects.toThrow(/receipt.*not available|no verified payment/i);
+      }
     });
 
     it('generates receipt with funded settlementStatus when escrow is held', async () => {

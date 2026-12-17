@@ -77,9 +77,17 @@ describe('ServicesPage: initial render', () => {
     expect(screen.getAllByRole('article')).toHaveLength(8);
   });
 
-  it('renders a "Review details" button on each service card', () => {
+  it('renders a "Review details" link on each service card', () => {
     render(<ServicesPage />);
-    expect(screen.getAllByRole('button', { name: /review details/i })).toHaveLength(8);
+    expect(screen.getAllByRole('link', { name: /review details/i })).toHaveLength(8);
+  });
+
+  it('points each service card link to its service detail route', () => {
+    render(<ServicesPage />);
+    expect(screen.getAllByRole('link', { name: /review details/i })[0]).toHaveAttribute(
+      'href',
+      '/services/generator',
+    );
   });
 
   it('renders the "Back to home" link pointing to "/"', () => {
@@ -305,27 +313,21 @@ describe('ServicesPage: Review details navigation', () => {
     vi.mocked(useSearchParams).mockReturnValue(makeSearchParams());
   });
 
-  it('calls router.push with a /services/[serviceId] path when "Review details" is clicked', () => {
+  it('uses a /services/[serviceId] path for the "Review details" link', () => {
     render(<ServicesPage />);
 
-    const buttons = screen.getAllByRole('button', { name: /review details/i });
-    fireEvent.click(buttons[0]!);
+    const link = screen.getAllByRole('link', { name: /review details/i })[0]!;
 
-    expect(mockPush).toHaveBeenCalledWith(
-      expect.stringMatching(/^\/services\//),
-    );
+    expect(link).toHaveAttribute('href', expect.stringMatching(/^\/services\//));
   });
 
   it('includes the city in the detail URL when a valid city is active', () => {
     vi.mocked(useSearchParams).mockReturnValue(makeSearchParams({ city: 'Lagos' }));
     render(<ServicesPage />);
 
-    const buttons = screen.getAllByRole('button', { name: /review details/i });
-    fireEvent.click(buttons[0]!);
+    const link = screen.getAllByRole('link', { name: /review details/i })[0]!;
 
-    expect(mockPush).toHaveBeenCalledWith(
-      expect.stringContaining('city=Lagos'),
-    );
+    expect(link).toHaveAttribute('href', expect.stringContaining('city=Lagos'));
   });
 
   it('includes returnQ in the detail URL when a search query is active', () => {
@@ -333,13 +335,8 @@ describe('ServicesPage: Review details navigation', () => {
 
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'repair' } });
 
-    const reviewButtons = screen.getAllByRole('button', { name: /review details/i });
-    fireEvent.click(reviewButtons[0]!);
-
-    const calls = mockPush.mock.calls;
-    const lastCall = calls[calls.length - 1];
-    const lastPushArg = String(lastCall?.[0] ?? '');
-    expect(lastPushArg).toContain('returnQ=repair');
+    const link = screen.getAllByRole('link', { name: /review details/i })[0]!;
+    expect(link).toHaveAttribute('href', expect.stringContaining('returnQ=repair'));
   });
 });
 

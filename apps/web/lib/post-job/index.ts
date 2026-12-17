@@ -44,16 +44,7 @@ export interface JobPostingContext {
   mockError: boolean;
 }
 
-export function isValidSpecificDate(dateStr: string): boolean {
-  if (!dateStr || typeof dateStr !== 'string') return false;
-  const trimmed = dateStr.trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    const today = new Date();
-    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    return trimmed >= todayStr;
-  }
-  return false;
-}
+export { isValidSpecificDate } from '../serviceDate';
 
 export function generateJobReference(): string {
   return generateJobReferenceCode();
@@ -146,7 +137,7 @@ export function resolveJobPostingContext(query: QuerySource): JobPostingContext 
     worker = MOCK_BRAINWORKERS.find(
       (w) =>
         w.id.toLowerCase() === normalizedWorker ||
-        w.name.toLowerCase().includes(normalizedWorker),
+        w.name.toLowerCase() === normalizedWorker,
     );
     if (worker) {
       workerId = worker.id;

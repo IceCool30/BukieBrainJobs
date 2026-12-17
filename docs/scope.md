@@ -16,7 +16,7 @@ See [docs/master-checklist.md](./master-checklist.md) for the complete, sequenti
 - **Scope and functional boundaries**:
   - Active application surface is the Next.js 15 App Router website and PWA in `apps/web`.
   - Shared types, API contracts, validation schemas, store, utilities, UI tokens, and Prisma client schema remain intact in `packages/*`.
-  - All ten agent skills in `.agents/skills/` and the mandatory skill gate remain intact and enforced.
+  - Enforce the mandatory skill list in `AGENTS.md` and keep its local copies in `.agents/skills/`.
   - Historical `docs/check-log.md` entries and web QA screenshots (`docs/screenshots/bw010-*`) are preserved; new verification entries are added at the top.
 
 ## Completed BW-003 Scope Record

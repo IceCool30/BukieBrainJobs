@@ -21,7 +21,7 @@ describe('PwaHome', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /lagos/i }));
     fireEvent.click(screen.getByRole('option', { name: /abuja/i }));
-    fireEvent.click(screen.getAllByRole('button', { name: /generator servicing & repair/i })[1]!);
+    fireEvent.click(screen.getAllByRole('button', { name: /generator servicing & repair/i })[0]!);
 
     expect(onSelectCategory).toHaveBeenCalledWith(
       expect.objectContaining({ id: 'generator' }),
@@ -32,16 +32,9 @@ describe('PwaHome', () => {
   it('shows a visible focus ring on service cards', () => {
     render(<PwaHome onOpenDrawer={vi.fn()} />);
 
-    const serviceCard = screen.getAllByRole('button', { name: /generator servicing & repair/i })[1]!;
+    const serviceCard = screen.getAllByRole('button', { name: /generator servicing & repair/i })[0]!;
     expect(serviceCard.className).toContain('focus-visible:ring-2');
     expect(serviceCard.className).toContain('focus-visible:ring-[var(--amber)]');
-  });
-
-  it('renders explainer sections Before you book and FAQ on mobile homepage', () => {
-    render(<PwaHome onOpenDrawer={vi.fn()} />);
-
-    expect(screen.getByRole('heading', { name: /before you book/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /^faq$/i })).toBeInTheDocument();
   });
 
   it('uses Outlier coral for the navy-text search action', () => {
@@ -53,30 +46,14 @@ describe('PwaHome', () => {
     expect(searchButton.className).toContain('hover:bg-[var(--outlier-coral-hover)]');
   });
 
-  it('renders subtitle text below search bar in high-contrast light text over hero backdrop', () => {
+  it('shows the service behind the photo without interrupting the search', () => {
     render(<PwaHome onOpenDrawer={vi.fn()} />);
-
-    const subtitle = screen.getByText(/Find a BrainWorker for the job, or offer your skills/i);
-    expect(subtitle.className).toContain('text-slate-100');
-    expect(subtitle.className).not.toContain('text-[var(--text-main)]');
-  });
-
-  it('keeps compact typography scale on the mobile hero headline, subtitle, and section header', () => {
-    render(<PwaHome onOpenDrawer={vi.fn()} />);
-
-    const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading.className).toContain('text-lg');
-    expect(heading.className).not.toContain('text-2xl');
-
-    const subtitle = screen.getByText(/Find a BrainWorker for the job, or offer your skills/i);
-    expect(subtitle.className).toContain('text-xs');
-    expect(subtitle.className).toContain('font-medium');
-    expect(subtitle.className).not.toContain('text-sm');
-    expect(subtitle.className).not.toContain('font-bold');
-
-    const sectionHeading = screen.getByRole('heading', { level: 2, name: /browse services/i });
-    expect(sectionHeading.className).toContain('text-base');
-    expect(sectionHeading.className).not.toContain('text-2xl');
+    const field = screen.getByLabelText('Search for a service');
+    fireEvent.change(field, { target: { value: 'Cleaning' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Next service' }));
+    expect(screen.getByRole('link', { name: /Electrical/ })).toHaveAttribute('href', '/services/electrical?city=Lagos');
+    expect(field).toHaveValue('Cleaning');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Book a skilled local or remote worker');
   });
 
   it('renders an enlarged standalone mobile logo without an adjacent wordmark span', () => {

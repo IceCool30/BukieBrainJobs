@@ -12,6 +12,7 @@ import { ProfileManagementWorkspace } from './ProfileManagementWorkspace';
 import type {
   BrainWorkerProfile,
   CustomerReview,
+  NigerianLanguage,
   PortfolioItem,
 } from '../../../lib/brainworker/profile/types';
 
@@ -139,6 +140,28 @@ describe('BrainWorker Profile & Portfolio UI Contracts (COMP-001 to COMP-012)', 
     });
 
     expect(handleSave).toHaveBeenCalled();
+  });
+
+  it('COMP-001: refreshes editable fields when a new profile is loaded', () => {
+    const { rerender } = render(
+      <ProfileEditorForm profile={sampleProfile} onSaveProfile={vi.fn()} />
+    );
+
+    const refreshedProfile = {
+      ...sampleProfile,
+      headline: 'Verified Generator Specialist',
+      bio: 'Generator servicing and fault diagnosis for homes and small businesses.',
+      yearsOfExperience: 11,
+      spokenLanguages: ['English', 'Hausa'] as NigerianLanguage[],
+      avatarUrl: 'https://example.com/refreshed-avatar.jpg',
+    };
+
+    rerender(<ProfileEditorForm profile={refreshedProfile} onSaveProfile={vi.fn()} />);
+
+    expect(screen.getByTestId('profile-headline-input')).toHaveValue(refreshedProfile.headline);
+    expect(screen.getByTestId('profile-bio-input')).toHaveValue(refreshedProfile.bio);
+    expect(screen.getByTestId('profile-experience-input')).toHaveValue(11);
+    expect(screen.getByTestId('profile-avatar-input')).toHaveValue(refreshedProfile.avatarUrl);
   });
 
   it('COMP-005: renders portfolio work cards with after-image, title, category, and date', () => {

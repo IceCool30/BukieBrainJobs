@@ -528,6 +528,7 @@ describe('PostJobScreen: Authenticated Submission & Success View', () => {
     expect((screen.getByLabelText(/job title/i) as HTMLInputElement).value).toBe(
       'Fix water heater leakage',
     );
+    expect(getPreservedJobDraft()?.title).toBe('Fix water heater leakage');
 
     // Never transitioned to false success
     expect(screen.queryByRole('heading', { level: 1, name: /request received/i })).not.toBeInTheDocument();

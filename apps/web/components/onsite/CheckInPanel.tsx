@@ -47,9 +47,9 @@ export function CheckInPanel({
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-zinc-100 shadow-xl">
+    <div className="rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] p-5 text-[var(--text-main)] shadow-sm sm:p-6">
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-zinc-100">
+        <h3 className="text-lg font-semibold text-[var(--text-main)]">
           Technician Arrival Check-In
         </h3>
         <span
@@ -63,7 +63,7 @@ export function CheckInPanel({
         </span>
       </div>
 
-      <p className="mb-4 text-sm text-zinc-400">
+      <p className="mb-4 text-sm leading-relaxed text-[var(--text-muted)]">
         Verify your physical arrival at the job location. Your coordinates will be
         recorded securely for verification.
       </p>
@@ -92,7 +92,7 @@ export function CheckInPanel({
           value={landmark}
           onChange={(e) => setLandmark(e.target.value)}
           disabled={!isEscrowFunded || isSubmitting}
-          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 disabled:opacity-50"
+          className="min-h-[44px] w-full rounded-lg border border-[var(--rule)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--amber)] focus:outline-none focus:ring-1 focus:ring-[var(--amber)] disabled:opacity-50"
         />
       </div>
 
@@ -101,7 +101,7 @@ export function CheckInPanel({
         aria-label="Check in at customer location"
         disabled={!canCheckIn}
         onClick={handleCheckIn}
-        className="flex w-full min-h-[44px] items-center justify-center outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-3 text-sm font-semibold text-[#001A41] transition hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] focus:ring-offset-2 focus:ring-offset-zinc-900 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+        className="flex min-h-[48px] w-full items-center justify-center outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-3 text-sm font-semibold text-[var(--amber-text)] transition hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[var(--amber)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting ? 'Checking In...' : 'Check In at Customer Location'}
       </button>

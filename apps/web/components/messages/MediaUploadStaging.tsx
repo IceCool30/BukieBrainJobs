@@ -183,7 +183,7 @@ export function MediaUploadStaging({
               src={previewUrl || "mock-preview-url"}
               alt="Preview"
               role="img"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
 
             <div
@@ -223,7 +223,7 @@ export function MediaUploadStaging({
             src={uploadedUrl}
             alt="Photo"
             role="img"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
         </div>
       )}

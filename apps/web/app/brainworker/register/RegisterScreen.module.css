@@ -1,0 +1,86 @@
+.shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+.content {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(420px, 1fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+}
+
+.editorial {
+  position: relative;
+  min-height: 620px;
+  align-self: stretch;
+  overflow: hidden;
+  border: 1px solid var(--lead);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
+
+.editorialImage {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.formCard {
+  border-color: var(--lead);
+  border-radius: 8px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-ambient);
+}
+
+.formCard h1 {
+  font-size: clamp(30px, 4vw, 50px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.formCard input,
+.formCard button,
+.formCard label {
+  font-family: var(--font-body);
+}
+
+.formCard input {
+  border-radius: 4px;
+}
+
+.formCard button[type='submit'] {
+  min-height: 52px;
+  border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+  .content {
+    width: min(100% - 24px, 560px);
+    display: block;
+    padding: 24px 0 48px;
+  }
+
+  .editorial {
+    min-height: 230px;
+    margin-bottom: 20px;
+  }
+
+  .editorialImage {
+    min-height: 230px;
+    max-height: 300px;
+    object-position: center 35%;
+  }
+
+  .formCard input,
+  .formCard select,
+  .formCard textarea {
+    font-size: 16px;
+  }
+}

@@ -1,3 +1,5 @@
+import { parseNairaToKobo } from '@bukiebrainjobs/utils';
+import { isValidSpecificDate } from '../serviceDate';
 import {
   NIGERIAN_LOCATIONS,
   SERVICE_CATEGORIES,
@@ -39,12 +41,14 @@ export function isValidBookingDate(dateStr: string): boolean {
   if (trimmed === 'Today' || trimmed === 'Tomorrow' || trimmed === 'This Weekend') {
     return true;
   }
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    const today = new Date();
-    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    return trimmed >= todayStr;
-  }
-  return false;
+  return isValidSpecificDate(trimmed);
+}
+
+function priceHint(value?: string): string | undefined {
+  if (!value || value.length > 30) return;
+  if (!/^(?:₦|NGN)?[ ]*(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(value)) return;
+  const kobo = parseNairaToKobo(value);
+  return kobo > 0 && Number.isSafeInteger(kobo) ? value : undefined;
 }
 
 type QuerySource =
@@ -112,11 +116,7 @@ export function resolveBookingContext(query: QuerySource): BookingContext {
     }
   }
 
-  // Price resolution
-  const resolvedPrice =
-    rawPrice && rawPrice.slice(0, 30)
-      ? rawPrice.slice(0, 30)
-      : resolvedService?.startingPrice || '₦10,000';
+  const resolvedPrice = priceHint(rawPrice) ?? resolvedService?.startingPrice ?? '₦10,000';
 
   // Worker context
   const resolvedWorker = rawWorker ? rawWorker.slice(0, 100) : null;

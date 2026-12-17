@@ -74,11 +74,29 @@ This file defines the standards and operational map every contributor must follo
 
 ## Mandatory Skills: Load and Apply on Every Task
 
-These skills are required for all work in this repository without exception. Load each one at the start of every session and apply it whenever the task falls within its domain. Do not skip, defer, or partially apply these skills.
+Before the first edit, load the eleven skills below from `.agents/skills/<skill>/SKILL.md`. Print the declaration in your reply. For each skill, use `APPLIED` or replace it with `OUT OF SCOPE` and a specific reason in parentheses. For example, use `OUT OF SCOPE (no component changes)` for shadcn on a database-only task. Never mark a skill applied just because you read it.
 
-**This is enforced as a hard gate, not a preference.** Before your first file edit, load all ten through the skills tool, triage each one as `APPLIED` or `OUT OF SCOPE`, and print the `SKILL GATE` block exactly as specified in `.clinerules` section 6 (mirrored in `CLAUDE.md`). The declaration must appear in your reply before any edit. A missing line fails the gate. `OUT OF SCOPE` requires a specific reason, not a vague one. Re-run the gate whenever the task materially changes.
+Every editing agent, including a delegated worker, must declare all eleven. Include the gate in delegated instructions. Repeat it when the task changes. If the gate was missed, stop and complete it before continuing. A missing or incomplete declaration blocks review.
 
-Every agent is bound by this: primary agent, subagent, teammate, spawned worker. Whoever edits, declares. When spawning a subordinate, include the gate in its system prompt.
+```text
+SKILL GATE
+- mr-solomon-nine-command-engineering-loop: APPLIED
+- mr-solomon-natural-voice: APPLIED
+- bukiebrainjobs-content-style: APPLIED
+- bukiebrainjobs-outlier-design-system: APPLIED
+- bukiebrainjobs-experience-standards: APPLIED
+- gemini-frontend-design: APPLIED
+- shadcn: APPLIED
+- emil-design-eng: APPLIED
+- web-design-guidelines: APPLIED
+- agent-skills-test-driven-development: APPLIED
+- human-production-engineering: APPLIED
+GATE PASSED
+```
+
+Use the engineering loop for the task and Mr. Solomon's voice for all writing. Apply the other skills to the work they cover. The shadcn skill does not authorize installing a library or replacing a working native control. Outlier and the live CSS remain the visual authority.
+
+Before review, run `bash scripts/check-skill-gate.sh` and `node --test scripts/check-skill-gate.test.mjs`. The guard checks the project skill files and the declarations, not the contents of a chat reply. Review the actual declaration separately.
 
 | Skill | Path | Apply when |
 |---|---|---|
@@ -87,25 +105,20 @@ Every agent is bound by this: primary agent, subagent, teammate, spawned worker.
 | `bukiebrainjobs-content-style` | `.agents/skills/bukiebrainjobs-content-style/SKILL.md` | Customer-facing copy, marketplace terminology, and microcopy (must be applied together with `mr-solomon-natural-voice`). |
 | `bukiebrainjobs-outlier-design-system` | `.agents/skills/bukiebrainjobs-outlier-design-system/SKILL.md` | Sole current visual authority for web/PWA tokens, typography, surfaces, geometry, Outlier components, and responsive patterns. Links to the complete upstream engine for broader rationale, while the local adaptation, live CSS, feature specifications, and THEME-001 control implementation here. Native screen restyling is deferred. |
 | `bukiebrainjobs-experience-standards` | `.agents/skills/bukiebrainjobs-experience-standards/SKILL.md` | Any customer-facing UI, copy, motion, responsive layout, component, accessibility, or interaction work. |
-| `ui-ux-pro-max` | `.agents/skills/ui-ux-pro-max/SKILL.md` | Any visual design decision, page structure, component quality review, typography, color, animation, or UX pattern. |
-| `agent-skills-test-driven-development` | `.agents/skills/agent-skills-test-driven-development/SKILL.md` | Any logic change, bug fix, behavior modification, or new feature implementation. |
-| `reverse-engineer-anything` | `.agents/skills/reverse-engineer-anything/SKILL.md` | Any task touching compiled/bundled artifacts, mobile APKs, minified production bundles, HAR network captures, or reverse-engineering external APIs. |
-| `human-production-engineering` | `.agents/skills/human-production-engineering/SKILL.md` | Enforce senior human production code quality: zero swallowed exceptions, mandatory ACID transactions, structured observability, concurrency safety, and bounded timeouts. |
 | `gemini-frontend-design` | `.agents/skills/gemini-frontend-design/SKILL.md` | Any visual composition, layout, typography, motion, imagery, or full-page design critique work. Supplies the craft and anti-cliché rules. Brand palette, typefaces, radii, and surfaces still come from the Outlier skill and the live tokens in `apps/web/app/globals.css`. |
+| `shadcn` | `.agents/skills/shadcn/SKILL.md` | Component selection, composition and accessible control patterns. Prefer native elements and existing components. |
+| `emil-design-eng` | `.agents/skills/emil-design-eng/SKILL.md` | Press and hover feedback, menu placement, interruptible transitions and reduced motion. |
+| `web-design-guidelines` | `.agents/skills/web-design-guidelines/SKILL.md` | Review changed web and PWA screens for keyboard access, semantics, forms, focus and responsive behavior. Verify in a browser. |
+| `agent-skills-test-driven-development` | `.agents/skills/agent-skills-test-driven-development/SKILL.md` | Any logic change, bug fix, behavior modification, or new feature implementation. |
+| `human-production-engineering` | `.agents/skills/human-production-engineering/SKILL.md` | Enforce senior human production code quality: zero swallowed exceptions, mandatory ACID transactions, structured observability, concurrency safety, and bounded timeouts. |
 
-All mandatory skills must be read before work begins on any substantive task. If a task spans multiple domains, apply all relevant skills together.
+**Design precedence.** Outlier and `apps/web/app/globals.css` control the brand. THEME-001 controls theme behavior. Gemini guides composition and imagery. Use shadcn for component patterns, Emil for interaction details and Vercel for the final interface review. None of these tools can change the approved tokens or product rules. See `docs/02-design-system/DESIGN-CANONICALIZATION.md`.
 
-**Design precedence.** `bukiebrainjobs-outlier-design-system` and the live tokens in `apps/web/app/globals.css` own brand color, typefaces, radii, surfaces, and theme appearance. `gemini-frontend-design` owns composition, typographic discipline, motion calibration, imagery direction, and the pre-delivery visual critique. Apply the Gemini craft rules inside the existing brand tokens. Never introduce a new palette, font family, or accent to satisfy them. `docs/02-design-system/DESIGN-CANONICALIZATION.md` records the full order.
-
-Two skills are almost never out of scope: `mr-solomon-nine-command-engineering-loop` governs the task itself, and `mr-solomon-natural-voice` governs everything written. If you cannot state a concrete reason a skill is out of scope, treat it as in scope.
-
-REA must be loaded and declared on every task, but its analysis tools remain out of scope for ordinary source-repository work. Do not require native engines or MCP diagnostics merely to pass this gate.
-
-Verify rather than claim: run `bash scripts/check-skill-gate.sh` from the repository root before review. It fails loudly if any rule file lost the gate or dropped one of the ten skills. Treat a failure as a blocker for the task, not a warning. Regression coverage: `node --test scripts/check-skill-gate.test.mjs`.
+**Specialist skills outside the gate.** Use `reverse-engineer-anything` for requested analysis of shipped artifacts or runtime evidence, not ordinary repository work. Use `ui-ux-pro-max` for additional pattern research when the project standards do not answer a design question. Neither requires a declaration line or an engine installation for routine work.
 
 ### Universal Skills Directory & Installation Reference
 
-Every developer, AI agent, and CI runner must have access to these core skills. If a skill or its underlying MCP engine is absent from the active environment, install and link it using the canonical instructions below:
+This directory includes specialist tools. Use the mandatory table above to decide what to declare. Load the local copies first. Do not install external engines to satisfy the gate.
 
 | Skill | Canonical Repository / Source | Scope & Trigger | Installation / Activation Command |
 |---|---|---|---|
@@ -119,6 +132,9 @@ Every developer, AI agent, and CI runner must have access to these core skills. 
 | `bukiebrainjobs-outlier-design-system` | [Local canonical adaptation](.agents/skills/bukiebrainjobs-outlier-design-system/SKILL.md); [complete upstream engine](https://github.com/IceCool30/outlier-ai-visual-skill-engine) | Web/PWA Outlier visual system and direct links to its full source files. The local adaptation, live CSS, feature specifications, and THEME-001 govern this project's implementation. | Active in `.agents/skills/bukiebrainjobs-outlier-design-system/` |
 | `human-production-engineering` | [IceCool30/human-production-engineering-skill](https://github.com/IceCool30/human-production-engineering-skill) | Senior human-grade production engineering: zero swallowed exceptions, ACID transactions, structured logging, concurrency, and bounded timeouts | Active in `.agents/skills/human-production-engineering/` |
 | `gemini-frontend-design` | [IceCool30/demolab-frontend-skill](https://github.com/IceCool30/demolab-frontend-skill) (upstream: `google-gemini/demolab`) | Layout, composition, typography discipline, imagery direction, motion, and full-page visual critique for any customer-facing screen | Active in `.agents/skills/gemini-frontend-design/` |
+| `shadcn` | [Source](https://ui.shadcn.com/docs/skills) | Component selection, composition and accessible control patterns. Prefer native elements and existing components. | `.agents/skills/shadcn/SKILL.md` |
+| `emil-design-eng` | [Source](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng) | Press and hover feedback, menu placement, interruptible transitions and reduced motion. | `.agents/skills/emil-design-eng/SKILL.md` |
+| `web-design-guidelines` | [Source](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | Review changed web and PWA screens for keyboard access, semantics, forms, focus and responsive behavior. Verify in a browser. | `.agents/skills/web-design-guidelines/SKILL.md` |
 
 
 

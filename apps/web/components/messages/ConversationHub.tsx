@@ -67,10 +67,10 @@ export function ConversationHub({
   }, [sortedConversations, activeTab, searchQuery]);
 
   return (
-    <div className="flex flex-col h-full space-y-4">
+    <div className="flex flex-col h-full space-y-8">
       {/* Header Area */}
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold font-display text-[var(--text-main)] tracking-tight">
+        <h1 className="text-[28px] sm:text-[36px] leading-tight font-bold font-display text-[var(--text-main)] tracking-tight">
           Messages
         </h1>
       </div>
@@ -135,7 +135,7 @@ export function ConversationHub({
         </div>
       ) : conversations.length === 0 ? (
         /* First-Run Empty State */
-        <div className="py-12 px-6 text-center space-y-4 bg-[var(--card-bg)] rounded-2xl border border-[var(--lead)] shadow-xs my-auto">
+        <div className="py-16 px-6 text-center space-y-5 bg-[var(--card-bg)] rounded-xl border border-[var(--lead)] shadow-xs my-auto">
           <div className="w-12 h-12 rounded-xl bg-[var(--tag-bg)] border border-[var(--lead)] flex items-center justify-center mx-auto text-[var(--amber)]">
             <MessageSquare className="w-6 h-6" />
           </div>
@@ -181,7 +181,7 @@ export function ConversationHub({
         <div
           role="feed"
           aria-label="Conversations"
-          className="space-y-2.5 overflow-y-auto flex-1 pr-0.5"
+          className="space-y-0 overflow-y-auto flex-1 pr-0.5 divide-y divide-[var(--lead)]"
         >
           {filteredConversations.map((conversation) => (
             <Link

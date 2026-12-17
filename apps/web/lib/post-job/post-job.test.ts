@@ -36,14 +36,19 @@ describe('apps/web/lib/post-job helpers', () => {
     });
   });
 
-  describe('isValidSpecificDate', () => {
-    it('validates future dates and rejects past dates', () => {
-      expect(isValidSpecificDate('2099-01-01')).toBe(true);
-      expect(isValidSpecificDate('2020-01-01')).toBe(false);
-      expect(isValidSpecificDate('not-a-date')).toBe(false);
-      expect(isValidSpecificDate('')).toBe(false);
-    });
-  });
+	  describe('isValidSpecificDate', () => {
+	    it('validates future dates and rejects past dates', () => {
+	      expect(isValidSpecificDate('2099-01-01')).toBe(true);
+	      expect(isValidSpecificDate('2020-01-01')).toBe(false);
+	      expect(isValidSpecificDate('not-a-date')).toBe(false);
+	      expect(isValidSpecificDate('')).toBe(false);
+	    });
+
+	    it('rejects impossible calendar dates instead of comparing date strings only', () => {
+	      expect(isValidSpecificDate('2099-02-29')).toBe(false);
+	      expect(isValidSpecificDate('2099-04-31')).toBe(false);
+	    });
+	  });
 
   describe('resolveJobPostingContext', () => {
     it('resolves defaults when empty query is provided', () => {
@@ -98,6 +103,12 @@ describe('apps/web/lib/post-job helpers', () => {
       expect(context.worker?.id).toBe('bw-1');
       expect(context.worker?.name).toBe('Engr. Emeka Nwosu');
       expect(context.workerId).toBe('bw-1');
+    });
+
+    it('does not resolve an ambiguous partial worker name from an untrusted query', () => {
+      const context = resolveJobPostingContext(new URLSearchParams({ worker: 'emeka' }));
+      expect(context.worker).toBeUndefined();
+      expect(context.workerId).toBeUndefined();
     });
 
     it('resolves broader_project job type', () => {

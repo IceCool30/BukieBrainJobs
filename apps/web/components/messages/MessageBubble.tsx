@@ -95,7 +95,7 @@ export function MessageBubble({
                 alt={message.senderName}
                 width={32}
                 height={32}
-                className="w-8 h-8 rounded-lg object-cover border border-[var(--lead)]"
+                className="bbj-portrait w-8 h-8 rounded-lg object-cover border border-[var(--lead)]"
               />
             ) : (
               <div

@@ -37,35 +37,26 @@ Whenever you modify code, follow this exact sequence:
 
 ## 6. Mandatory Skill Gate (Every Task, No Exceptions)
 
-These ten skills are required on every task. They are load-bearing rules, not suggestions:
+Before the first edit, load the eleven skills below from `.agents/skills/<skill>/SKILL.md`. Print the declaration in your reply. For each skill, use `APPLIED` or replace it with `OUT OF SCOPE` and a specific reason in parentheses. For example, use `OUT OF SCOPE (no component changes)` for shadcn on a database-only task. Never mark a skill applied just because you read it.
 
-`mr-solomon-nine-command-engineering-loop`, `mr-solomon-natural-voice`, `bukiebrainjobs-content-style`, `bukiebrainjobs-outlier-design-system`, `bukiebrainjobs-experience-standards`, `ui-ux-pro-max`, `agent-skills-test-driven-development`, `reverse-engineer-anything`, `human-production-engineering`, `gemini-frontend-design`
+Every editing agent, including a delegated worker, must declare all eleven. Include the gate in delegated instructions. Repeat it when the task changes. If the gate was missed, stop and complete it before continuing. A missing or incomplete declaration blocks review.
 
-**The gate:**
-
-1. **Load before you touch anything.** Do not create, edit, or delete any file until all ten skills have been loaded through the skills tool and triaged. Reading these rules is not loading a skill. `AGENTS.md` names the paths.
-2. **Declare before the first edit.** Print this block in your reply before any file change:
-
-```
+```text
 SKILL GATE
 - mr-solomon-nine-command-engineering-loop: APPLIED
 - mr-solomon-natural-voice: APPLIED
-- bukiebrainjobs-content-style: OUT OF SCOPE (no customer-facing copy in this task)
+- bukiebrainjobs-content-style: APPLIED
 - bukiebrainjobs-outlier-design-system: APPLIED
 - bukiebrainjobs-experience-standards: APPLIED
-- ui-ux-pro-max: APPLIED
-- agent-skills-test-driven-development: APPLIED
-- reverse-engineer-anything: OUT OF SCOPE (no compiled artifacts, runtime captures, or external API analysis)
-- human-production-engineering: APPLIED
 - gemini-frontend-design: APPLIED
+- shadcn: APPLIED
+- emil-design-eng: APPLIED
+- web-design-guidelines: APPLIED
+- agent-skills-test-driven-development: APPLIED
+- human-production-engineering: APPLIED
 GATE PASSED
 ```
 
-3. **Every line is required.** A missing line fails the gate the same as a skipped skill. No silent omission.
-4. **`OUT OF SCOPE` needs a real reason.** "Not relevant" is not a reason. "No customer-facing copy in this diff" is. If you cannot say why it is out of scope, it is in scope.
-5. **`mr-solomon-nine-command-engineering-loop` and `mr-solomon-natural-voice` are almost never out of scope.** The first governs the task itself, the second governs everything you write.
-6. **Re-gate on task change.** A new task, or a materially different task, runs the gate again.
-7. **If work already started without the gate, stop.** Load, declare, then continue from where you are.
-8. **Every agent, no exceptions.** Primary agent, subagent, teammate, spawned worker. Whoever edits, declares. When you spawn a subordinate, put this gate in its system prompt.
-9. **A task is not finished while the gate is unpassed.** An unpassed gate makes any result inadmissible for review.
-10. **Verify the gate, do not just claim it.** Run `bash scripts/check-skill-gate.sh` from the repository root. It fails loudly if any rule file lost the gate or dropped one of the ten skills. Run it before review, and treat a failure as a blocker for the task, not a warning.
+Use the engineering loop for the task and Mr. Solomon's voice for all writing. Apply the other skills to the work they cover. The shadcn skill does not authorize installing a library or replacing a working native control. Outlier and the live CSS remain the visual authority.
+
+Before review, run `bash scripts/check-skill-gate.sh` and `node --test scripts/check-skill-gate.test.mjs`. The guard checks the project skill files and the declarations, not the contents of a chat reply. Review the actual declaration separately. See `AGENTS.md` for scope and specialist tools.

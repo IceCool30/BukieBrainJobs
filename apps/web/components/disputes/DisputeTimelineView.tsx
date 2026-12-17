@@ -5,7 +5,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import type { DisputeRecord } from '../../lib/disputes/types';
 
 export interface DisputeTimelineViewProps {
@@ -72,14 +71,13 @@ function EvidenceThumbnail({
   }
 
   return (
-    <Image
+    // Evidence remains fully visible. Do not apply editorial image treatment here.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       src={src}
       alt={alt}
-      width={64}
-      height={64}
-      unoptimized
       onError={() => setHasError(true)}
-      className="h-16 w-16 shrink-0 rounded object-cover border border-[var(--lead)]"
+      className="h-16 w-16 shrink-0 rounded border border-[var(--lead)] object-cover"
     />
   );
 }

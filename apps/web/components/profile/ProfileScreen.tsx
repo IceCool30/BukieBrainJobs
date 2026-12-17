@@ -56,6 +56,10 @@ export default function ProfileScreen() {
 
   const [activeTab, setActiveTab] = useState<ProfileTab>(initialTab);
 
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
+
   // Profile Data State
   const [profile, setProfile] = useState<CustomerProfile | null>(null);
   const [addresses, setAddresses] = useState<SavedAddress[]>([]);
@@ -257,7 +261,7 @@ export default function ProfileScreen() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] pb-20 lg:pb-8 relative">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Desktop Navigation Sidebar */}
           <ProfileSidebar
@@ -270,9 +274,9 @@ export default function ProfileScreen() {
           {/* Main Content Workspace */}
           <main className="flex-1 min-w-0 space-y-6">
             {/* Header / Title Banner */}
-            <div className="bg-[var(--card-bg)] rounded-2xl p-6 border border-[var(--lead)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[var(--card-bg)] rounded-xl p-6 sm:p-8 border border-[var(--lead)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold font-display text-[var(--text-main)]">
+                <h1 className="text-[28px] sm:text-[36px] leading-tight font-bold font-display text-[var(--text-main)]">
                   Profile & Settings
                 </h1>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -322,7 +326,7 @@ export default function ProfileScreen() {
             <div
               role="tablist"
               aria-label="Profile Sections"
-              className="bg-[var(--tag-bg)] rounded-full p-1.5 border border-[var(--lead)] shadow-xs flex gap-1 overflow-x-auto"
+              className="bg-transparent rounded-none p-0 border-b border-[var(--lead)] shadow-none flex gap-1 overflow-x-auto"
             >
               <button
                 type="button"
@@ -331,7 +335,7 @@ export default function ProfileScreen() {
                 aria-selected={activeTab === 'personal'}
                 aria-controls="panel-personal"
                 onClick={() => handleTabChange('personal')}
-                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
+                className={`min-h-[48px] px-4 py-2 rounded-t-lg text-sm font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
                   activeTab === 'personal'
                     ? 'bg-[var(--card-bg)] text-[var(--amber)] border border-[var(--lead)] shadow-xs font-bold'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'
@@ -348,7 +352,7 @@ export default function ProfileScreen() {
                 aria-selected={activeTab === 'addresses'}
                 aria-controls="panel-addresses"
                 onClick={() => handleTabChange('addresses')}
-                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
+                className={`min-h-[48px] px-4 py-2 rounded-t-lg text-sm font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
                   activeTab === 'addresses'
                     ? 'bg-[var(--card-bg)] text-[var(--amber)] border border-[var(--lead)] shadow-xs font-bold'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'
@@ -376,7 +380,7 @@ export default function ProfileScreen() {
                 aria-selected={activeTab === 'security'}
                 aria-controls="panel-security"
                 onClick={() => handleTabChange('security')}
-                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
+                className={`min-h-[48px] px-4 py-2 rounded-t-lg text-sm font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
                   activeTab === 'security'
                     ? 'bg-[var(--card-bg)] text-[var(--amber)] border border-[var(--lead)] shadow-xs font-bold'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'
@@ -393,7 +397,7 @@ export default function ProfileScreen() {
                 aria-selected={activeTab === 'notifications'}
                 aria-controls="panel-notifications"
                 onClick={() => handleTabChange('notifications')}
-                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
+                className={`min-h-[48px] px-4 py-2 rounded-t-lg text-sm font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
                   activeTab === 'notifications'
                     ? 'bg-[var(--card-bg)] text-[var(--amber)] border border-[var(--lead)] shadow-xs font-bold'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'
@@ -410,7 +414,7 @@ export default function ProfileScreen() {
                 aria-selected={activeTab === 'account'}
                 aria-controls="panel-account"
                 onClick={() => handleTabChange('account')}
-                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
+                className={`min-h-[48px] px-4 py-2 rounded-t-lg text-sm font-semibold flex items-center gap-2 transition cursor-pointer whitespace-nowrap ${
                   activeTab === 'account'
                     ? 'bg-[var(--card-bg)] text-[var(--amber)] border border-[var(--lead)] shadow-xs font-bold'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)]'

@@ -55,7 +55,7 @@ export function ChatHeader({
               alt={`Worker ${participantName}`}
               width={40}
               height={40}
-              className="w-10 h-10 rounded-lg object-cover border border-[var(--lead)]"
+              className="bbj-portrait w-10 h-10 rounded-lg object-cover border border-[var(--lead)]"
             />
           ) : (
             <div

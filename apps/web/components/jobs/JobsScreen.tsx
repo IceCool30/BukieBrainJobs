@@ -237,7 +237,8 @@ export default function JobsScreen() {
       } else {
         params.set('view', newFilter);
       }
-      router.push(`/jobs?${params.toString()}`);
+      const queryString = params.toString();
+      router.push(queryString ? `/jobs?${queryString}` : '/jobs');
     },
     [router, searchParams]
   );
@@ -344,7 +345,7 @@ export default function JobsScreen() {
   // 3. Main Authenticated Surface
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] font-sans pb-24 lg:pb-12 transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:flex lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:flex lg:gap-10">
         {/* Desktop Authenticated Sidebar */}
         <JobsSidebar
           customer={viewModel.customer}
@@ -357,7 +358,7 @@ export default function JobsScreen() {
           {/* Page Heading */}
           <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-trades uppercase text-[var(--text-main)]">
+              <h1 className="text-[28px] sm:text-[36px] leading-tight font-bold font-display tracking-trades text-[var(--text-main)]">
                 Jobs & Bookings
               </h1>
               <p className="text-[var(--text-muted)] text-sm mt-1">

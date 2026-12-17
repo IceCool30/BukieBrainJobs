@@ -292,6 +292,25 @@ describe('BW-001 Suite 4: DocumentUploadCard Component (DOC-001 through DOC-009)
         })
       );
     });
+
+    it('revokes the previous local preview when a replacement is selected', () => {
+      const onChange = vi.fn();
+      const createObjectUrl = vi.spyOn(window.URL, 'createObjectURL');
+      const revokeObjectUrl = vi.spyOn(window.URL, 'revokeObjectURL');
+      createObjectUrl.mockReturnValueOnce('blob:first-preview').mockReturnValueOnce('blob:second-preview');
+      render(<DocumentUploadCard {...defaultProps} onChange={onChange} />);
+      const fileInput = screen.getByTestId('document-file-input');
+      const firstFile = new File(['first'], 'first-id.jpg', { type: 'image/jpeg' });
+      const replacementFile = new File(['replacement'], 'replacement-id.jpg', {
+        type: 'image/jpeg',
+      });
+
+      fireEvent.change(fileInput, { target: { files: [firstFile] } });
+      fireEvent.change(fileInput, { target: { files: [replacementFile] } });
+
+      expect(revokeObjectUrl).toHaveBeenCalledWith('blob:first-preview');
+      expect(createObjectUrl).toHaveBeenCalledTimes(2);
+    });
   });
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

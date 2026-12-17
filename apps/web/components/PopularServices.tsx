@@ -1,81 +1,47 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
-import { SERVICE_CATEGORIES, ServiceCategory } from '../lib/mock/homepage-data';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { SERVICE_CATEGORIES, type ServiceCategory } from '../lib/mock/homepage-data';
 import ServiceCategoryRail from './ServiceCategoryRail';
 
-interface PopularServicesProps {
-  onSelectCategory?: (category: ServiceCategory) => void;
+interface Props {
+  onSelectCategory?: ((category: ServiceCategory) => void) | undefined;
+  mobile?: boolean;
+  city?: string;
 }
 
-export default function PopularServices({ onSelectCategory }: PopularServicesProps) {
+function ServiceCard({ category, onSelectCategory }: Props & { category: ServiceCategory }) {
   return (
-    <section id="services" className="bg-[var(--bg)] text-[var(--text-main)] py-14 sm:py-20 border-b border-[var(--lead)] transition-colors duration-200">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-        <ServiceCategoryRail onSelectCategory={onSelectCategory} />
+    <button type="button" onClick={() => onSelectCategory?.(category)}
+      className="service-print group text-left focus-visible:ring-2 focus-visible:ring-[var(--amber)]">
+      <span className="relative block aspect-[5/4] overflow-hidden rounded-[var(--outlier-radius-card)] bbj-photo">
+        <Image src={category.photoUrl} alt="" fill sizes="(max-width: 767px) 46vw, 24vw" className="object-cover" />
+      </span>
+      <span className="mt-2.5 flex items-start justify-between gap-1 font-display text-base font-extrabold leading-snug tracking-tight md:text-xl">
+        {category.title}<ArrowUpRight className="hidden size-5 shrink-0 sm:block" aria-hidden />
+      </span>
+      <span className="mt-1.5 block text-sm text-[var(--text-muted)] tabular-nums">From {category.startingPrice}</span>
+    </button>
+  );
+}
 
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-
-            <h2 className="font-display tracking-tight font-extrabold text-2xl sm:text-4xl text-[var(--text-main)]">
-              Browse services
-            </h2>
-            <p className="text-sm text-[var(--text-muted)] max-w-xl">
-              Certified trade technicians dispatched across Nigeria, backed by milestone payment protection.
-            </p>
-          </div>
-
-          <Link
-            href="/services"
-            className="outlier-pill-button inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--lead)] bg-[var(--card-bg)] hover:border-[var(--amber)] text-xs font-bold text-[var(--text-main)] shadow-sm transition-colors duration-200 ease-[var(--ease-ui-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
-          >
-            <span>View all services</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--amber)]" />
-          </Link>
-        </div>
-
-        {/* Outlier High-Curvature Feature Grid */}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
-          {SERVICE_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => onSelectCategory?.(cat)}
-              className="group overflow-hidden rounded-[20px] md:rounded-[24px] border border-[var(--lead)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)] hover:border-[var(--amber)]/50 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-ui-out)] hover:shadow-xl hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col justify-between"
-            >
-              <div className="relative aspect-[5/4] w-full overflow-hidden bg-[var(--tag-bg)]">
-                <Image
-                  src={cat.photoUrl}
-                  alt={cat.title}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow-sm">
-                  From {cat.startingPrice}
-                </span>
-                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--amber)] text-[var(--bg)] opacity-0 group-hover:opacity-100 shadow-md transition-[transform,opacity] duration-200 ease-[var(--ease-ui-out)] group-hover:translate-x-0 translate-x-1" aria-hidden="true">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              </div>
-              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="block text-sm sm:text-base font-bold leading-snug text-[var(--text-main)] group-hover:text-[var(--amber)] transition-colors">
-                    {cat.title}
-                  </span>
-                  <p className="mt-1.5 text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">
-                    {cat.popularServices.slice(0, 2).join(' • ')}
-                  </p>
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
+export default function PopularServices({ onSelectCategory, mobile, city }: Props) {
+  return (
+    <section id={mobile ? 'mobile-services' : 'services'} className="market-section">
+      <div className="flex items-center justify-between gap-2 mb-5 md:mb-7">
+        <h2>Browse services</h2>
+        <Link href={city ? `/services?city=${encodeURIComponent(city)}` : '/services'} className="inline-flex items-center gap-2 text-sm font-semibold min-h-11 hover:underline underline-offset-4">
+          {mobile ? 'View all' : 'View all services'} <ArrowRight size={18} aria-hidden />
+        </Link>
       </div>
+      <div className="grid grid-cols-2 items-start gap-x-4 gap-y-7 md:grid-cols-4 md:gap-x-6 md:gap-y-9">
+        {SERVICE_CATEGORIES.slice(0, mobile ? 6 : undefined).map(category => (
+          <ServiceCard key={category.id} category={category} onSelectCategory={onSelectCategory} />
+        ))}
+      </div>
+      {mobile && <div className="mt-5"><ServiceCategoryRail onSelectCategory={onSelectCategory} /></div>}
     </section>
   );
 }

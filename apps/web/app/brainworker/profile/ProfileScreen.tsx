@@ -17,6 +17,7 @@ import type {
   PortfolioItem,
 } from '../../../lib/brainworker/profile/types';
 import { BrainWorkerHeader } from '../../../components/brainworker/BrainWorkerHeader';
+import styles from '../../../components/brainworker/brainworker.module.css';
 
 
 
@@ -167,19 +168,21 @@ export default function ProfileScreen(): JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors duration-200">
+    <div className={styles.workspace}>
       {/* Top Header */}
       <BrainWorkerHeader active="profile" user={user} onSignOut={handleSignOut} />
 
       {/* Main Workspace */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-trades uppercase text-[var(--text-main)]">
+      <main className={`${styles.main} space-y-6`}>
+        <div className={styles.pageHeader}>
+          <div>
+          <h1 className={styles.pageTitle}>
             Profile &amp; Portfolio Management
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
+          <p className={styles.pageIntro}>
             Manage your professional identity, showcase before and after project work, and address customer reviews.
           </p>
+          </div>
         </div>
 
         {errorMessage && (

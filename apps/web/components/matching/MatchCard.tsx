@@ -45,7 +45,7 @@ function CandidateAvatar({
       <img
         src={avatarUrl}
         alt={`${displayName} profile photo`}
-        className="w-14 h-14 rounded-xl object-cover border border-[var(--lead)] shadow-xs shrink-0"
+        className="bbj-portrait w-14 h-14 rounded-xl object-cover border border-[var(--lead)] shadow-xs shrink-0"
         loading="lazy"
       />
     );
@@ -216,7 +216,7 @@ export function MatchCard({
         <button
           type="button"
           onClick={() => onViewProfile(profile.brainWorkerId)}
-          className="flex-1 text-center text-xs font-semibold text-[var(--text)] border border-[var(--lead)] rounded-full py-2.5 px-4 hover:bg-[var(--tag-bg)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+          className="flex min-h-11 flex-1 items-center justify-center text-center text-xs font-semibold text-[var(--text)] border border-[var(--lead)] rounded-full py-2.5 px-4 hover:bg-[var(--tag-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           aria-label={`View profile of ${profile.displayName}`}
         >
           View profile
@@ -227,10 +227,10 @@ export function MatchCard({
           disabled={isPending}
           aria-label={selectAriaLabel}
           aria-pressed={isInterested}
-          className={`flex-1 text-center text-xs font-bold rounded-full py-2.5 px-4 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] disabled:opacity-60 disabled:cursor-not-allowed ${
+          className={`flex min-h-11 flex-1 items-center justify-center text-center text-xs font-bold rounded-full py-2.5 px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] disabled:opacity-60 disabled:cursor-not-allowed ${
             isInterested
               ? 'bg-[var(--card-bg)] border border-[var(--lead)] text-[var(--text)] hover:bg-[var(--tag-bg)]'
-              : 'outlier-pill-button bg-[var(--amber)] text-[#001A41] hover:bg-[var(--amber-hover)] shadow-xs'
+              : 'outlier-pill-button bg-[var(--amber)] text-[var(--amber-text)] hover:bg-[var(--amber-hover)] shadow-xs'
           }`}
         >
           {isPending ? (

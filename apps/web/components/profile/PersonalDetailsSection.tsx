@@ -129,7 +129,7 @@ export function PersonalDetailsSection({
               value={firstName}
               disabled={isSaving || isOffline}
               onChange={(e) => setFirstName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
+              className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
               required
             />
           </div>
@@ -144,7 +144,7 @@ export function PersonalDetailsSection({
               value={lastName}
               disabled={isSaving || isOffline}
               onChange={(e) => setLastName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
+              className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
               required
             />
           </div>
@@ -162,7 +162,7 @@ export function PersonalDetailsSection({
               disabled={isSaving || isOffline}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="08023456789 or +2348023456789"
-              className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
+              className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
               required
             />
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">
@@ -180,7 +180,7 @@ export function PersonalDetailsSection({
               value={email}
               disabled={isSaving || isOffline}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
+              className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
               required
             />
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">
@@ -193,7 +193,7 @@ export function PersonalDetailsSection({
           <button
             type="submit"
             disabled={isSaving || isOffline}
-            className="outlier-pill-button min-h-[48px] px-8 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[var(--amber)] transition disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+            className="outlier-pill-button min-h-[48px] px-8 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold rounded-full focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[var(--amber)] transition disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
           >
             {isSaving ? (
               <>

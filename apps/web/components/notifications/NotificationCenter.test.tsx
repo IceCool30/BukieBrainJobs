@@ -16,6 +16,7 @@ import {
   FIXTURE_NOTIFICATIONS_CUSTOMER_A,
   FIXTURE_NOTIF_BOOKING_COMPLETED,
   FIXTURE_NOTIF_BOOKING_CANCELLED,
+  FIXTURE_NOTIF_MESSAGE_RECEIVED,
 } from '../../lib/notifications/testing';
 import type { INotificationRepository } from '../../lib/notifications/types';
 
@@ -323,6 +324,23 @@ describe('WEB-018 NotificationCenter Feed & Category Tabs (FED-001 through FED-0
 
       expect(markAsReadSpy).toHaveBeenCalledWith(FIXTURE_CUSTOMER_A, unreadFixture.id);
       expect(screen.getAllByTestId('unread-indicator')).toHaveLength(6);
+    });
+  });
+
+  describe('FED-013: Live notification events update the active feed', () => {
+    it('adds a subscribed notification without requiring a manual reload', async () => {
+      ctrl.seed([]);
+      render(<NotificationCenter customerId={FIXTURE_CUSTOMER_A} repository={repo} />);
+      await screen.findByTestId('empty-state-first-run');
+
+      ctrl.dispatchDomainEvent({
+        ...FIXTURE_NOTIF_MESSAGE_RECEIVED,
+        id: 'notif-live-message',
+        title: 'New message received',
+      });
+
+      expect(await screen.findByText('New message received')).toBeInTheDocument();
+      expect(screen.queryByTestId('empty-state-first-run')).not.toBeInTheDocument();
     });
   });
 });

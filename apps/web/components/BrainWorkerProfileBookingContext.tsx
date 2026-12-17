@@ -12,6 +12,7 @@ import {
   PublicBrainWorkerContext,
   SERVICE_CATEGORIES,
 } from '../lib/mock/homepage-data';
+import { buildServiceDetailUrl } from '../lib/services';
 
 interface BrainWorkerProfileBookingContextProps {
   profile: PublicBrainWorker;
@@ -44,13 +45,21 @@ export default function BrainWorkerProfileBookingContext({ profile, initialConte
             id="bw-select-service"
             value={serviceId}
             onChange={(event) => setServiceId(event.target.value)}
-            className="mt-1.5 h-12 w-full rounded-lg border border-[var(--lead)] bg-[var(--tag-bg)] px-3 text-sm font-medium text-[var(--text-main)] outline-none transition-colors focus:border-[var(--amber)] focus:bg-[var(--card-bg)] focus:ring-1 focus:ring-[var(--amber)]"
+            className="mt-1.5 h-12 w-full rounded-lg border border-[var(--lead)] bg-[var(--tag-bg)] px-3 text-base font-medium text-[var(--text-main)] outline-none transition-colors focus:border-[var(--amber)] focus:bg-[var(--card-bg)] focus:ring-1 focus:ring-[var(--amber)] sm:text-sm"
           >
             <option value="">Choose a service</option>
             {SERVICE_CATEGORIES.map((category) => (
               <option key={category.id} value={category.id}>{category.title}</option>
             ))}
           </select>
+          {service && (
+            <Link
+              href={buildServiceDetailUrl(service.id, { city })}
+              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand-green)] underline-offset-4 transition-colors hover:text-[var(--text-main)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+            >
+              View service details
+            </Link>
+          )}
         </div>
 
         <div>
@@ -61,7 +70,7 @@ export default function BrainWorkerProfileBookingContext({ profile, initialConte
             id="bw-select-city"
             value={city}
             onChange={(event) => setCity(event.target.value)}
-            className="mt-1.5 h-12 w-full rounded-lg border border-[var(--lead)] bg-[var(--tag-bg)] px-3 text-sm font-medium text-[var(--text-main)] outline-none transition-colors focus:border-[var(--amber)] focus:bg-[var(--card-bg)] focus:ring-1 focus:ring-[var(--amber)]"
+            className="mt-1.5 h-12 w-full rounded-lg border border-[var(--lead)] bg-[var(--tag-bg)] px-3 text-base font-medium text-[var(--text-main)] outline-none transition-colors focus:border-[var(--amber)] focus:bg-[var(--card-bg)] focus:ring-1 focus:ring-[var(--amber)] sm:text-sm"
           >
             <option value="">Choose a city</option>
             {NIGERIAN_LOCATIONS.filter((location) => location.status === 'active').map((location) => (

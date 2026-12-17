@@ -2,6 +2,7 @@
 // Production default messaging repository and synchronous hydration store
 // Fail-closed, transport-agnostic, zero imports from testing/
 
+import { getPublicBrainWorker } from '../mock/homepage-data';
 import type {
   IMessagingRepository,
   ChatMessageRecord,
@@ -33,6 +34,7 @@ interface ConversationRecord {
 function createDefaultStore(): MessagingRepositoryStore {
   const conversations = new Map<string, ConversationRecord>();
 
+  const avatarUrl = getPublicBrainWorker('bw-1')?.avatarUrl;
   const jobAct001: ConversationRecord = {
     jobId: 'job-act-001',
     referenceCode: 'BBJ-LAG-2026-0891',
@@ -47,7 +49,7 @@ function createDefaultStore(): MessagingRepositoryStore {
     brainWorker: {
       id: 'usr-worker-001',
       name: 'Engr. Emeka Nwosu',
-      avatarUrl: '/images/workers/emeka.jpg',
+      avatarUrl,
       isVerified: true,
     },
     messageById: new Map([
@@ -59,7 +61,7 @@ function createDefaultStore(): MessagingRepositoryStore {
           senderId: 'usr-worker-001',
           senderRole: 'brainworker',
           senderName: 'Engr. Emeka Nwosu',
-          senderAvatar: '/images/workers/emeka.jpg',
+          senderAvatar: avatarUrl,
           content: 'I have arrived at the estate gate.',
           contentType: 'text',
           isRead: true,

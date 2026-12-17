@@ -1,0 +1,225 @@
+.workspace {
+  --bw-divider: color-mix(in srgb, var(--lead) 78%, transparent);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+.main {
+  width: min(100% - 40px, 1280px);
+  margin: 0 auto;
+  padding: 40px 0 72px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--bw-divider);
+}
+
+.pageTitle {
+  max-width: 20ch;
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Hanken Grotesk', sans-serif);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.pageIntro {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid color-mix(in srgb, var(--strip-text) 22%, transparent);
+  background: var(--strip-bg);
+  color: var(--strip-text);
+}
+
+.headerTop {
+  width: min(100% - 40px, 1280px);
+  min-height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--strip-text);
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+
+.brandName {
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Hanken Grotesk', sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--strip-text);
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.userMeta {
+  display: none;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.userName {
+  color: var(--strip-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.userContact {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.signOut {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--strip-text) 28%, transparent);
+  border-radius: 4px;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--strip-text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 180ms var(--ease-ui-out), color 180ms var(--ease-ui-out), background-color 180ms var(--ease-ui-out);
+}
+
+.signOut:hover {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--strip-text) 8%, transparent);
+  color: var(--danger);
+}
+
+.nav {
+  width: min(100% - 40px, 1280px);
+  margin: 0 auto;
+}
+
+.navList {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navList::-webkit-scrollbar {
+  display: none;
+}
+
+.navLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0 14px;
+  color: var(--strip-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 180ms var(--ease-ui-out), color 180ms var(--ease-ui-out), background-color 180ms var(--ease-ui-out);
+}
+
+.navLink:hover {
+  background: color-mix(in srgb, var(--strip-text) 8%, transparent);
+  color: var(--strip-text);
+}
+
+.navLinkActive {
+  border-bottom-color: var(--amber);
+  color: var(--strip-text);
+  font-weight: 700;
+}
+
+.navIconActive {
+  color: var(--amber);
+}
+
+.navLink:focus-visible,
+.signOut:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .userMeta {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .main,
+  .headerTop,
+  .nav {
+    width: min(100% - 32px, 1280px);
+  }
+
+  .main {
+    padding: 28px 0 48px;
+  }
+
+  .pageHeader {
+    display: block;
+    padding-bottom: 20px;
+  }
+
+  .pageTitle {
+    font-size: 28px;
+  }
+
+  .headerTop {
+    min-height: 64px;
+  }
+
+  .brandName {
+    display: none;
+  }
+
+  .workspace :global(input),
+  .workspace :global(select),
+  .workspace :global(textarea) {
+    font-size: 16px;
+  }
+
+  .navLink {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}

@@ -302,13 +302,13 @@ export function calculateProfileCompleteness(
   }
 
   if (profile.headline && profile.headline.trim().length >= 3) {
-    score += 15;
+    score += 20;
   } else {
     missingMilestones.push('headline');
   }
 
   if (profile.bio && profile.bio.trim().length >= 10) {
-    score += 15;
+    score += 20;
   } else {
     missingMilestones.push('bio');
   }
@@ -326,20 +326,20 @@ export function calculateProfileCompleteness(
   }
 
   if (profile.avatarUrl && profile.avatarUrl.trim().length > 0) {
-    score += 20;
+    score += 15;
   } else {
     missingMilestones.push('headshot');
   }
 
   if (Array.isArray(portfolioItems) && portfolioItems.length >= 1) {
-    score += 20;
+    score += 15;
   } else {
     missingMilestones.push('portfolio_min_1');
   }
 
   return {
     percentage: Math.min(100, score),
-    isComplete: score >= 80,
+    isComplete: score >= 100,
     missingMilestones,
   };
 }

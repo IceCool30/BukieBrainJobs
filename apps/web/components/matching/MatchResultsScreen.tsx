@@ -193,7 +193,7 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
   // ── Render: auth check pending ──────────────────────────────────────────────
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center" aria-busy="true" aria-label="Checking session">
+      <div className="job-stage min-h-screen bg-[var(--bg)] flex items-center justify-center" aria-busy="true" aria-label="Checking session">
         <div className="h-8 w-8 rounded-full border-2 border-[var(--amber)] border-t-transparent animate-spin" />
       </div>
     );
@@ -202,7 +202,7 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
   // ── Render: session expired ─────────────────────────────────────────────────
   if (authChecked && !customerId) {
     return (
-      <main className="min-h-screen bg-[var(--bg)] flex items-center justify-center p-4">
+      <main className="job-stage min-h-screen bg-[var(--bg)] flex items-center justify-center p-4">
         <MatchStatePanel
           state="auth_required"
           jobReferenceCode={referenceCode}
@@ -216,7 +216,7 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
   // ── Render: initial loading ─────────────────────────────────────────────────
   if (isLoading && !result) {
     return (
-      <div className="min-h-screen bg-[var(--bg)]">
+      <div className="job-stage min-h-screen bg-[var(--bg)]">
         <ScreenShell referenceCode={referenceCode}>
           <MatchingLoadingSkeleton />
         </ScreenShell>
@@ -227,7 +227,7 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
   // ── Render: programming error (unexpected repository throw) ─────────────────
   if (loadError) {
     return (
-      <div className="min-h-screen bg-[var(--bg)]">
+      <div className="job-stage min-h-screen bg-[var(--bg)]">
         <ScreenShell referenceCode={referenceCode}>
           <MatchStatePanel
             state="failed"
@@ -246,7 +246,7 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
   // Invalid / unowned context: render isolated notice without job context panel
   if (result.state === 'invalid_context') {
     return (
-      <div className="min-h-screen bg-[var(--bg)]">
+      <div className="job-stage min-h-screen bg-[var(--bg)]">
         <ScreenShell referenceCode={referenceCode} maxWidth="narrow">
           <MatchStatePanel
             state="invalid_context"
@@ -278,7 +278,7 @@ export default function MatchResultsScreen({ referenceCode }: MatchResultsScreen
   );
 
   return (
-    <div className="min-h-screen bg-[var(--bg)]">
+    <div className="job-stage min-h-screen bg-[var(--bg)]">
       <ScreenShell referenceCode={referenceCode}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Job context summary: persistent sticky panel on desktop */}

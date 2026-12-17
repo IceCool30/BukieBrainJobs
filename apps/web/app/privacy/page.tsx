@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowLeft, Lock, Eye, FileText } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import styles from '../policy.module.css';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | BukieBrainJobs',
@@ -15,11 +16,11 @@ export default function PrivacyPage() {
       <Navbar />
       <main className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] pt-[var(--header-height)] transition-colors duration-200">
         {/* Header Hero */}
-        <section className="bg-[var(--strip-bg)] text-white py-12 sm:py-16">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
+        <section className={`${styles.hero} bg-[var(--strip-bg)] text-white`}>
+          <div className={`${styles.heroInner} space-y-4`}>
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[var(--strip-text)] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] rounded-full px-3 py-1.5"
+              className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[var(--strip-text)] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] rounded-full py-1.5"
             >
               <ArrowLeft className="h-4 w-4 text-[var(--amber)]" aria-hidden="true" />
               Back to home
@@ -34,9 +35,9 @@ export default function PrivacyPage() {
         </section>
 
         {/* Content Body */}
-        <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="space-y-10 text-sm leading-relaxed text-[var(--text-muted)]">
-            <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-6 sm:p-8 space-y-4 shadow-xs">
+        <section className={styles.content}>
+          <div className="text-sm leading-relaxed text-[var(--text-muted)]">
+            <article className="space-y-4">
               <div className="flex items-center gap-2.5 text-[var(--text-main)] font-display font-bold text-lg">
                 <Lock className="h-5 w-5 text-[var(--brand-green)] shrink-0" />
                 <h2>1. Information We Collect</h2>
@@ -51,9 +52,9 @@ export default function PrivacyPage() {
                 <li>For BrainWorkers: government identity documents (NIN or BVN) used strictly to verify your trade credentials and identity.</li>
                 <li>Payment transaction references for work completed and held under payment protection.</li>
               </ul>
-            </div>
+            </article>
 
-            <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-6 sm:p-8 space-y-4 shadow-xs">
+            <article className="space-y-4">
               <div className="flex items-center gap-2.5 text-[var(--text-main)] font-display font-bold text-lg">
                 <Eye className="h-5 w-5 text-[var(--brand-green)] shrink-0" />
                 <h2>2. How We Use and Share Information</h2>
@@ -66,9 +67,9 @@ export default function PrivacyPage() {
                 <li>Verification documents such as NIN and BVN are used exclusively to confirm identity and are never displayed on public profiles.</li>
                 <li>Transaction and settlement details are communicated securely with licensed payment gateway partners in Nigeria.</li>
               </ul>
-            </div>
+            </article>
 
-            <div className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-6 sm:p-8 space-y-4 shadow-xs">
+            <article className="space-y-4">
               <div className="flex items-center gap-2.5 text-[var(--text-main)] font-display font-bold text-lg">
                 <FileText className="h-5 w-5 text-[var(--brand-green)] shrink-0" />
                 <h2>3. Data Retention and Customer Rights</h2>
@@ -79,7 +80,7 @@ export default function PrivacyPage() {
               <p>
                 If you have questions about our privacy practices or wish to submit a data request, contact our support desk directly at <a href="mailto:support@bukiebrainjobs.ng" className="text-[var(--brand-green)] hover:underline font-semibold">support@bukiebrainjobs.ng</a>.
               </p>
-            </div>
+            </article>
           </div>
         </section>
       </main>

@@ -148,7 +148,7 @@ export function SecuritySection({
               value={currentPassword}
               disabled={isUpdatingPassword || isOffline}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
+              className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
               required
             />
           </div>
@@ -164,7 +164,7 @@ export function SecuritySection({
                 value={newPassword}
                 disabled={isUpdatingPassword || isOffline}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
+                className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
                 required
               />
             </div>
@@ -179,7 +179,7 @@ export function SecuritySection({
                 value={confirmPassword}
                 disabled={isUpdatingPassword || isOffline}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
+                className="w-full px-3.5 py-2.5 text-base md:text-xs bg-[var(--bg)] text-[var(--text-main)] border border-[var(--lead)] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[var(--amber)] focus:bg-[var(--card-bg)] transition disabled:opacity-60"
                 required
               />
             </div>
@@ -192,7 +192,7 @@ export function SecuritySection({
           <button
             type="submit"
             disabled={isUpdatingPassword || isOffline}
-            className="outlier-pill-button min-h-[48px] px-8 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-xs"
+            className="outlier-pill-button min-h-[48px] px-8 py-2.5 bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold rounded-full transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-xs"
           >
             {isUpdatingPassword ? (
               <>
@@ -311,7 +311,7 @@ export function SecuritySection({
                   <p className="text-xs font-bold text-[var(--text-main)] flex items-center gap-2">
                     <span>{session.device}</span>
                     {session.isCurrent && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--amber)] text-[#001A41] text-[9px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--amber)] text-[var(--brand-navy)] text-[9px] font-bold">
                         This Device
                       </span>
                     )}

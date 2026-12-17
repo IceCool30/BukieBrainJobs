@@ -11,7 +11,7 @@ describe('PWA Offline Fallback Page', () => {
     Object.defineProperty(window, 'location', {
       writable: true,
       configurable: true,
-      value: { ...originalLocation, reload: vi.fn(), href: 'http://localhost:3000/offline' },
+      value: { ...originalLocation, reload: vi.fn(), replace: vi.fn(), pathname: '/verify' },
     });
   });
 
@@ -21,6 +21,7 @@ describe('PWA Offline Fallback Page', () => {
       configurable: true,
       value: originalLocation,
     });
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -28,17 +29,36 @@ describe('PWA Offline Fallback Page', () => {
     render(<OfflinePage />);
 
     expect(screen.getByRole('heading', { level: 1, name: /You're Currently Offline/i })).toBeInTheDocument();
-    expect(screen.getByText(/BukieBrainJobs is ready as soon as your connection returns/i)).toBeInTheDocument();
+    expect(screen.getByText(/reconnect/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Retry Connection/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /View Cached Dashboard/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /View Cached Dashboard/i })).toBeNull();
     expect(screen.getByRole('link', { name: /Return to Home/i })).toBeInTheDocument();
   });
 
-  it('provides reassurance about preserved local drafts and data safety', () => {
+  it('offers only a cached dashboard document, not a prefetched data response', async () => {
+    const match = vi.fn().mockResolvedValue(new Response('', { headers: { 'Content-Type': 'text/html' } }));
+    vi.stubGlobal('caches', { match });
     render(<OfflinePage />);
+    const link = await screen.findByRole('link', { name: /view cached dashboard/i });
+    expect(link).toHaveAttribute('href', '/dashboard?state=offline');
+    expect(match).toHaveBeenCalledWith('/dashboard?state=offline');
+  });
 
-    expect(screen.getByText(/Your drafts and prepared booking requests are safely stored on this device/i)).toBeInTheDocument();
-    expect(screen.getByText(/Direct BrainWorker phone calls and SMS remain available/i)).toBeInTheDocument();
+  it('does not promise access when cache storage is blocked', async () => {
+    const match = vi.fn().mockRejectedValue(new Error('Storage unavailable'));
+    vi.stubGlobal('caches', { match });
+    render(<OfflinePage />);
+    await Promise.resolve();
+    expect(match).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('link', { name: /cached dashboard/i })).toBeNull();
+    expect(screen.queryByText(/will not be lost/i)).toBeNull();
+  });
+
+  it('leaves a direct visit to the offline page when the connection returns', () => {
+    window.location.pathname = '/offline';
+    render(<OfflinePage />);
+    fireEvent(window, new Event('online'));
+    expect(window.location.replace).toHaveBeenCalledWith('/');
   });
 
   it('triggers window reload when clicking Retry Connection while online', () => {

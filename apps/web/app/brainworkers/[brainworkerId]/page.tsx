@@ -14,6 +14,7 @@ import {
   resolvePublicBrainWorkerContext,
 } from '../../../lib/mock/homepage-data';
 import type { Metadata } from 'next';
+import styles from './editorial.module.css';
 
 interface PageProps {
   params: Promise<{ brainworkerId: string }>;
@@ -60,45 +61,37 @@ export default async function PublicBrainWorkerProfilePage({ params, searchParam
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] pt-[var(--header-height)] transition-colors duration-200">
-        <section className="relative isolate overflow-hidden bg-[var(--strip-bg)] text-white">
-        <div className="absolute inset-0 sm:left-[42%]">
-          <Image
-            src={profile.avatarUrl}
-            alt={`Portrait of ${profile.name}`}
-            fill
-            priority
-            sizes="(min-width: 640px) 58vw, 100vw"
-            className="object-cover object-center opacity-70 dark:opacity-50"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--strip-bg)] via-[var(--strip-bg)]/85 to-[var(--strip-bg)]/20" />
-        </div>
-
-        <div className="relative mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
+      <main className={`${styles.profile} min-h-screen text-[var(--text-main)] pt-[var(--header-height)] transition-colors duration-200`}>
+        <section className={`${styles.hero} relative isolate overflow-hidden bg-[var(--strip-bg)] text-white`}>
+        <div className={`${styles.heroInner} relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8`}>
           <Link
             href={servicesUrl ?? '/#workers'}
-            className="motion-press inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-xs sm:text-sm font-semibold text-white/90 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--amber)]"
+            className={`${styles.backLink} motion-press inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-white/90 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--amber)] sm:text-sm`}
           >
             <ArrowLeft className="h-4 w-4 text-[var(--amber)]" aria-hidden="true" />
             {servicesUrl ? 'Back to services' : 'Back to featured BrainWorkers'}
           </Link>
 
-          <div className="mt-12 max-w-2xl pb-8 sm:mt-16 sm:pb-14">
-            <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white">{profile.name}</h1>
+          <div className={styles.profileCopy}>
+            <Image src={profile.avatarUrl} alt={`Portrait of ${profile.name}`} width={242} height={242}
+              className={`${styles.portrait} bbj-portrait`} priority />
+            <div>
+            <h1 className={`${styles.profileName} font-display font-extrabold text-white`}>{profile.name}</h1>
             <p className="mt-4 text-lg font-semibold text-white/85 sm:text-xl">{profile.title}</p>
-            <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-semibold text-white">
-              <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">{profile.category}</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
+            <div className={`${styles.profileMeta} flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-white`}>
+              <span>{profile.category}</span>
+              <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-[var(--nav-accent)]" aria-hidden="true" />
                 {profile.location}
               </span>
+            </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1280px] gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10 lg:px-8">
-        <div className="space-y-8" id="reviews">
+      <section className={`${styles.content} mx-auto grid max-w-[1280px] gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10 lg:px-8`}>
+        <div className={`${styles.contentColumn} flex flex-col`} id="reviews">
           {/* Surface 3: Public BrainWorker Profile Review Experience (WEB-016) */}
           <PublicReviewFeed
             brainWorkerId={brainworkerId}
@@ -107,12 +100,12 @@ export default async function PublicBrainWorkerProfilePage({ params, searchParam
             serviceCategories={[profile.category]}
           />
 
-          <section className="rounded-2xl border border-[var(--lead)] bg-[var(--card-bg)] p-5 sm:p-7 shadow-xs">
-            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-main)]">Choose an active city for your job</h2>
+          <section className={styles.locationSection}>
+            <h2 className={`${styles.sectionTitle} font-display font-bold text-[var(--text-main)]`}>Choose an active city for your job</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">The city you confirm will be carried into booking preparation.</p>
-            <div className="mt-5 flex flex-wrap gap-2" aria-label="Active cities">
+            <div className={`${styles.locationList} flex flex-wrap gap-x-5 gap-y-2`} aria-label="Active cities">
               {activeLocations.map((location) => (
-                <span key={location.id} className="rounded-full border border-[var(--lead)] bg-[var(--tag-bg)] px-3.5 py-1 text-xs font-semibold text-[var(--text-main)]">{location.name}</span>
+                <span key={location.id} className={`${styles.locationItem} text-xs font-semibold text-[var(--text-main)]`}>{location.name}</span>
               ))}
             </div>
           </section>

@@ -105,6 +105,22 @@ describe('BrainWorker Wallet & Payouts Repository Contracts (REP-001 to REP-010)
     ).rejects.toThrow(/10.*digits/i);
   });
 
+  it('REP-003a: rejects duplicate bank and account-number pairs within one BrainWorker tenant', async () => {
+    await repo.addBankAccount('worker-duplicate', {
+      bankCode: '058',
+      accountNumber: '0123456789',
+      accountName: 'Tunde Adeyemi',
+    });
+
+    await expect(
+      repo.addBankAccount('worker-duplicate', {
+        bankCode: '058',
+        accountNumber: '0123456789',
+        accountName: 'Another Name',
+      })
+    ).rejects.toThrow(/already registered|duplicate/i);
+  });
+
   // ===========================================================================
   // REP-004: Bank Account Deletion and Authorization
   // ===========================================================================

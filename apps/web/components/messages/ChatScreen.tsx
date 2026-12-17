@@ -68,6 +68,30 @@ interface MessageWithStatus extends ChatMessageRecord {
   tempId?: string | undefined;
 }
 
+function updateMessageStatus(
+  setMessages: React.Dispatch<React.SetStateAction<MessageWithStatus[]>>,
+  tempId: string,
+  status: ClientMessageStatus,
+  replacement?: ChatMessageRecord
+): void {
+  setMessages((prev) => prev.map((item) => {
+    if (item.tempId !== tempId) return item;
+    if (replacement) return { ...replacement, tempId, clientStatus: status };
+    return { ...item, clientStatus: status };
+  }));
+}
+
+function removeTempId(
+  setter: React.Dispatch<React.SetStateAction<Set<string>>>,
+  tempId: string
+): void {
+  setter((prev) => {
+    const next = new Set(prev);
+    next.delete(tempId);
+    return next;
+  });
+}
+
 export function ChatScreen({
   jobId,
   currentUserId,
@@ -159,28 +183,22 @@ export function ChatScreen({
   );
 
   // Handle retry for failed messages
-  const handleRetryMessage = useCallback(
-    (tempId: string) => {
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.tempId === tempId ? { ...m, clientStatus: 'sending' } : m
-        )
-      );
-      setFailedTempIds((prev) => {
-        const newSet = new Set(prev);
-        newSet.delete(tempId);
-        return newSet;
-      });
-      setSendingTempIds((prev) => new Set(prev).add(tempId));
-
-      // Find the message and retry
-      const message = messages.find((m) => m.tempId === tempId);
-      if (message) {
-        handleSendMessage(message.content);
-      }
-    },
-    [messages, handleSendMessage]
-  );
+  const handleRetryMessage = useCallback(async (tempId: string) => {
+    const message = messages.find((item) => item.tempId === tempId);
+    if (!message) return;
+    updateMessageStatus(setMessages, tempId, 'sending');
+    removeTempId(setFailedTempIds, tempId);
+    setSendingTempIds((prev) => new Set(prev).add(tempId));
+    try {
+      const sentMessage = await onSendMessage(message.content);
+      updateMessageStatus(setMessages, tempId, 'sent', sentMessage || undefined);
+    } catch {
+      updateMessageStatus(setMessages, tempId, 'failed');
+      setFailedTempIds((prev) => new Set(prev).add(tempId));
+    } finally {
+      removeTempId(setSendingTempIds, tempId);
+    }
+  }, [messages, onSendMessage]);
 
   // Group messages by date for date separators
   const renderMessages = () => {
@@ -245,7 +263,7 @@ export function ChatScreen({
         aria-label="Payment protection banner"
         className="bg-[var(--brand-green-dim)] border-y border-[var(--brand-green-border)] px-4 py-2.5 text-center"
       >
-        <p className="text-xs text-[var(--brand-green)] font-semibold">
+        <p className="text-sm text-[var(--brand-green)] font-semibold">
           <AnimatedShieldCheck className="w-3.5 h-3.5 inline align-middle mr-1.5" />
           BukieGuarantee: Your payment is held safely until you confirm satisfaction
         </p>

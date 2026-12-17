@@ -49,7 +49,7 @@ export function DispatchTrackingViewCard({
           <button
             type="button"
             onClick={onRefresh}
-            className="rounded-md border border-zinc-700 bg-zinc-900 px-4 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800"
           >
             Refresh Status
           </button>
@@ -109,7 +109,7 @@ export function DispatchTrackingViewCard({
       </div>
 
       <div className="mt-4 flex items-start gap-3 rounded-xl border border-sky-900/40 bg-sky-950/20 p-4 text-sky-200">
-        <span className="text-lg">🛡️</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-sky-700/50 bg-sky-900/30 text-xs font-bold text-sky-300" aria-hidden="true">SG</span>
         <div>
           <h4 className="text-xs font-bold uppercase tracking-wider text-sky-300">
             Safety Guidance

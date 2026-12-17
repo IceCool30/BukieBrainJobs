@@ -161,7 +161,7 @@ export default function OnboardingScreen(): React.ReactElement {
   // Customer boundary notice (rendered immediately without repository call)
   if (user?.role === 'customer') {
     return (
-      <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center p-4 transition-colors">
+      <div className="job-stage min-h-screen bg-[var(--bg)] flex items-center justify-center p-4 transition-colors">
         <div className="max-w-lg w-full bg-[var(--card-bg)] rounded-2xl border border-[var(--amber)]/30 p-6 sm:p-8 shadow-xs space-y-4 text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--amber-dim)] border border-[var(--amber)]/30 px-3 py-1 text-xs font-semibold text-[var(--amber)]">
             Boundary Conflict
@@ -276,7 +276,7 @@ export default function OnboardingScreen(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] transition-colors">
+    <div className="job-stage min-h-screen bg-[var(--bg)] transition-colors">
       <header className="bg-[var(--card-bg)] border-b border-[var(--card-border)] sticky top-0 z-20 transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -292,7 +292,7 @@ export default function OnboardingScreen(): React.ReactElement {
         </div>
       </header>
 
-      <main className="py-10 px-4 sm:px-6 lg:px-8 transition-colors">
+      <main className="job-stage py-10 px-4 sm:px-6 lg:px-8 transition-colors">
         <div className="max-w-3xl mx-auto space-y-8">
           <div>
             <FunnelProgressBar

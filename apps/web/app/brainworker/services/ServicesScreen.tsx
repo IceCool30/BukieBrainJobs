@@ -11,6 +11,7 @@ import { getMockAuthenticatedUser, setMockAuthenticatedUser } from '../../../lib
 import type { AuthUser } from '../../../lib/auth/types';
 import { ServiceCatalogEditor } from '../../../components/brainworker/catalog/ServiceCatalogEditor';
 import { BrainWorkerHeader } from '../../../components/brainworker/BrainWorkerHeader';
+import styles from '../../../components/brainworker/brainworker.module.css';
 
 
 
@@ -61,7 +62,7 @@ export default function ServicesScreen(): React.ReactElement {
           </p>
           <Link
             href="/"
-            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-sm hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           >
             {user.role === 'customer' ? 'Return to Customer Dashboard' : 'Return Home'}
           </Link>
@@ -84,12 +85,12 @@ export default function ServicesScreen(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] transition-colors">
+    <div className={styles.workspace}>
       {/* Top Navigation */}
       <BrainWorkerHeader active="services" user={user} onSignOut={handleSignOut} />
 
       {/* Main Workspace */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className={styles.main}>
         <ServiceCatalogEditor brainWorkerId={user.id} />
       </main>
     </div>

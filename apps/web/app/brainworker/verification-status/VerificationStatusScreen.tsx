@@ -100,7 +100,7 @@ export default function VerificationStatusScreen(): React.ReactElement {
 
   if (user.role !== 'brainworker') {
     return (
-      <div className="min-h-screen bg-[var(--bg)] p-6 flex items-center justify-center transition-colors">
+      <div className="job-stage min-h-screen bg-[var(--bg)] p-6 flex items-center justify-center transition-colors">
         <div className="max-w-md w-full bg-[var(--card-bg)] rounded-2xl border border-[var(--amber)]/30 p-8 text-center space-y-4 shadow-xs transition-colors">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--amber-dim)] border border-[var(--amber)]/30 px-3 py-1 text-xs font-semibold text-[var(--amber)]">
             Customer Account Detected
@@ -130,7 +130,7 @@ export default function VerificationStatusScreen(): React.ReactElement {
 
   if (!record) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] p-6 flex items-center justify-center transition-colors">
+      <div className="job-stage min-h-screen bg-[var(--bg)] p-6 flex items-center justify-center transition-colors">
         <div className="max-w-md w-full bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] p-8 text-center space-y-4 shadow-xs transition-colors">
           <h2 className="text-xl font-bold text-[var(--text-main)]">No Application Found</h2>
           <p className="text-sm text-[var(--text-muted)]">
@@ -149,7 +149,7 @@ export default function VerificationStatusScreen(): React.ReactElement {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] transition-colors">
+    <div className="job-stage min-h-screen bg-[var(--bg)] transition-colors">
       <header className="bg-[var(--card-bg)] border-b border-[var(--card-border)] sticky top-0 z-20 transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -165,7 +165,7 @@ export default function VerificationStatusScreen(): React.ReactElement {
         </div>
       </header>
 
-      <main className="py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+      <main className="job-stage py-12 px-4 sm:px-6 lg:px-8 transition-colors">
         <div className="max-w-4xl mx-auto space-y-6">
           <VerificationStatusMonitor
             record={record}

@@ -243,8 +243,8 @@ export default function DashboardScreen() {
       </header>
 
       {/* 3. Main Layout Wrapper */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* ======================================================== */}
           {/* Desktop Persistent Sidebar (lg:col-span-3)                */}
           {/* ======================================================== */}
@@ -394,10 +394,9 @@ export default function DashboardScreen() {
               </div>
             )}
 
-            {/* Greeting & Operational Context Bar */}
-            <div className="bg-[var(--card-bg)] text-[var(--text-main)] rounded-2xl p-6 sm:p-7 border border-[var(--lead)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pb-1 pt-2">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-trades text-[var(--text-main)]">
+                <h1 className="text-[28px] sm:text-[36px] leading-tight font-bold font-display tracking-trades text-[var(--text-main)]">
                   Good day, {viewModel.customer.name}
                 </h1>
                 <p className="text-sm text-[var(--text-muted)] mt-1 flex items-center gap-2">
@@ -410,15 +409,6 @@ export default function DashboardScreen() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)] flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[var(--brand-green)]" />
-                  Account Active
-                </span>
-                <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--tag-bg)] text-[var(--text-main)] border border-[var(--lead)]">
-                  Customer
-                </span>
-              </div>
             </div>
 
             {activeTab === 'jobs' ? (
@@ -452,7 +442,7 @@ export default function DashboardScreen() {
                 <section aria-labelledby="jobs-tab-active-heading" className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h3 id="jobs-tab-active-heading" className="text-base font-bold font-display text-[var(--text-main)]">
+                      <h3 id="jobs-tab-active-heading" className="text-2xl tracking-tight font-extrabold font-display text-[var(--text-main)]">
                         Active Requests
                       </h3>
                       <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--amber-dim)] text-[var(--amber)] border border-[var(--amber)]/30">
@@ -563,7 +553,7 @@ export default function DashboardScreen() {
                 <section aria-labelledby="jobs-tab-upcoming-heading" className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h3 id="jobs-tab-upcoming-heading" className="text-base font-bold font-display text-[var(--text-main)]">
+                      <h3 id="jobs-tab-upcoming-heading" className="text-2xl tracking-tight font-extrabold font-display text-[var(--text-main)]">
                         Scheduled Bookings
                       </h3>
                       <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--amber-dim)] text-[var(--amber)] border border-[var(--amber)]/30">
@@ -646,7 +636,7 @@ export default function DashboardScreen() {
                 {/* Past Activity */}
                 {viewModel.recentActivity.length > 0 && (
                   <section aria-labelledby="jobs-tab-past-heading" className="space-y-3">
-                    <h3 id="jobs-tab-past-heading" className="text-base font-bold font-display text-[var(--text-main)]">
+                    <h3 id="jobs-tab-past-heading" className="text-2xl tracking-tight font-extrabold font-display text-[var(--text-main)]">
                       Past Completed Work
                     </h3>
                     <div className="space-y-2">
@@ -682,70 +672,14 @@ export default function DashboardScreen() {
               </div>
             ) : (
               <>
-            {/* Primary Marketplace Actions */}
-            <section aria-labelledby="marketplace-actions-heading">
-              <div className="flex items-center justify-between mb-3">
-                <h2 id="marketplace-actions-heading" className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                  Marketplace Actions
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* 1. Primary Action: Find a Service */}
-                <Link
-                  href="/services"
-                  className="group relative bg-[var(--card-bg)] text-[var(--text-main)] p-6 rounded-2xl shadow-xs hover:border-[var(--amber)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col justify-between border border-[var(--lead)] min-h-[140px]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="h-10 w-10 rounded-xl bg-[var(--amber)]/10 text-[var(--amber)] border border-[var(--amber)]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <Search className="h-5 w-5" />
-                      </div>
-                      <span className="text-xs font-bold uppercase tracking-wider bg-[var(--amber)] text-[var(--brand-navy)] px-3 py-0.5 rounded-full">
-                        Primary Action
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold font-display text-[var(--text-main)] group-hover:text-[var(--amber)] transition-colors">
-                      Find a Service
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
-                      Browse vetted BrainWorkers, fixed-scope tasks, and instant price estimates across Nigeria.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[var(--lead)] flex items-center justify-between text-xs font-semibold text-[var(--amber)]">
-                    <span>Browse Catalog</span>
-                    <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
-
-                {/* 2. Secondary Action: Post a Job */}
-                <Link
-                  href="/post-job"
-                  className="group relative bg-[var(--card-bg)] text-[var(--text-main)] p-6 rounded-2xl shadow-xs hover:border-[var(--brand-green)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-green)] focus-visible:ring-offset-2 flex flex-col justify-between border border-[var(--lead)] min-h-[140px]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="h-10 w-10 rounded-xl bg-[var(--brand-green-dim)] text-[var(--brand-green)] border border-[var(--brand-green-border)] flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <Briefcase className="h-5 w-5" />
-                      </div>
-                      <span className="text-xs font-bold uppercase tracking-wider bg-[var(--tag-bg)] text-[var(--text-main)] border border-[var(--lead)] px-3 py-0.5 rounded-full">
-                        Secondary
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold font-display text-[var(--text-main)] group-hover:text-[var(--brand-green)] transition-colors">
-                      Post a Job
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
-                      Describe your custom task or broader project to get proposals from qualified local BrainWorkers.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[var(--lead)] flex items-center justify-between text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--brand-green)]">
-                    <span>Create Custom Request</span>
-                    <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
-              </div>
-            </section>
+            <nav aria-label="Marketplace actions" className="flex flex-wrap items-center gap-3">
+              <Link href="/services" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--outlier-coral)] px-5 text-sm font-semibold text-[var(--brand-navy)] hover:bg-[var(--outlier-coral-hover)]">
+                <Search size={17} aria-hidden /> Find a Service
+              </Link>
+              <Link href="/post-job" className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[var(--rule)] px-5 text-sm font-semibold hover:bg-[var(--card-hover)]">
+                Post a Job <ArrowRight size={17} aria-hidden />
+              </Link>
+            </nav>
 
             {/* ======================================================== */}
             {/* FIRST-RUN STATE (No Activity)                             */}
@@ -777,7 +711,7 @@ export default function DashboardScreen() {
                       </div>
                       <h5 className="font-bold text-[var(--text-main)] text-sm">Discover or Request</h5>
                       <p className="text-[var(--text-muted)] leading-relaxed">
-                        Find a service directly or post custom job details with your preferred schedule and location.
+                        Choose a service or post a job to get quotes from qualified local BrainWorkers.
                       </p>
                     </div>
                     <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--lead)] space-y-1.5">
@@ -810,7 +744,7 @@ export default function DashboardScreen() {
               <section aria-labelledby="active-work-heading" className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <h2 id="active-work-heading" className="text-base font-bold font-display text-[var(--text-main)]">
+                    <h2 id="active-work-heading" className="text-2xl tracking-tight font-extrabold font-display text-[var(--text-main)]">
                       Active Work
                     </h2>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--amber-dim)] text-[var(--amber)] border border-[var(--amber)]/30">
@@ -862,7 +796,7 @@ export default function DashboardScreen() {
                       viewModel.activeWork.map((item) => (
                         <div
                           key={item.id}
-                          className="bg-[var(--card-bg)] text-[var(--text-main)] rounded-2xl p-6 border border-[var(--lead)] shadow-xs hover:border-[var(--lead-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="text-[var(--text-main)] py-5 border-t border-[var(--rule)] hover:border-[var(--text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
                           <div className="space-y-1.5 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
@@ -923,7 +857,7 @@ export default function DashboardScreen() {
               <section aria-labelledby="upcoming-work-heading" className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <h2 id="upcoming-work-heading" className="text-base font-bold font-display text-[var(--text-main)]">
+                    <h2 id="upcoming-work-heading" className="text-2xl tracking-tight font-extrabold font-display text-[var(--text-main)]">
                       Upcoming Work
                     </h2>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--amber-dim)] text-[var(--amber)] border border-[var(--amber)]/30">
@@ -1003,7 +937,7 @@ export default function DashboardScreen() {
               viewModel.stateMode !== 'upcoming' && (
                 <section aria-labelledby="recent-activity-heading" className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h2 id="recent-activity-heading" className="text-base font-bold font-display text-[var(--text-main)]">
+                    <h2 id="recent-activity-heading" className="text-2xl tracking-tight font-extrabold font-display text-[var(--text-main)]">
                       Recent Activity
                     </h2>
                     <Link href="/jobs?view=past" className="text-xs font-semibold text-[var(--text-main)] hover:text-[var(--amber)] hover:underline flex items-center gap-1">
@@ -1095,7 +1029,7 @@ export default function DashboardScreen() {
       {/* ======================================================== */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card-bg)] border-t border-[var(--lead)] px-2 py-1 flex items-center justify-around shadow-lg backdrop-blur-md"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card-bg)] border-t border-[var(--lead)] px-2 py-1 flex items-center justify-around shadow-lg backdrop-blur-none"
       >
         <button
           onClick={() => setActiveTab('home')}

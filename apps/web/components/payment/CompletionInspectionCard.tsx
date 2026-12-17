@@ -54,7 +54,7 @@ export function CompletionInspectionCard({
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-1 rounded bg-[#296A4B] text-white">
+            <span className="p-1 rounded bg-[var(--brand-green)] text-[var(--bg)]">
               <AnimatedTick className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand-green)]">
@@ -84,7 +84,7 @@ export function CompletionInspectionCard({
           type="button"
           onClick={() => setIsConfirmModalOpen(true)}
           disabled={isOffline}
-          className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#296A4B] hover:bg-[#20543B] text-white font-semibold text-xs transition inline-flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+          className="min-h-12 px-5 py-2.5 rounded-xl bg-[var(--brand-green)] hover:opacity-90 text-[var(--bg)] font-semibold text-xs transition inline-flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
         >
           <AnimatedShieldCheck className="h-4 w-4" aria-hidden="true" />
           <span>Inspect & Release Funds</span>
@@ -130,7 +130,7 @@ export function CompletionInspectionCard({
                 onClick={() => setIsConfirmModalOpen(false)}
                 disabled={isSubmitting}
                 aria-label="Close modal"
-                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-slate-600 cursor-pointer"
+                className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -198,7 +198,7 @@ export function CompletionInspectionCard({
                 type="button"
                 onClick={handleConfirmRelease}
                 disabled={isSubmitting || isOffline}
-                className="px-4 py-2 rounded-xl bg-[#296A4B] hover:bg-[#20543B] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="min-h-11 px-4 py-2 rounded-xl bg-[var(--brand-green)] hover:opacity-90 text-[var(--bg)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>

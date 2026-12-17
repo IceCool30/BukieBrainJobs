@@ -298,4 +298,17 @@ describe('BW-009 Phase 2 RED: Completion Repository Contracts (REP-001 to REP-01
       )
     ).rejects.toThrow(DuplicateReviewError);
   });
+
+  it('REP-010b: submitReview rejects a reviewer ID that does not match the requested party role', async () => {
+    repository.seed([createMockState({ jobStatus: 'COMPLETED' })]);
+
+    await expect(
+      repository.submitReview(
+        'bk_completion_001',
+        'work_001',
+        'customer',
+        { punctuality: 5, quality: 5, communication: 5, overall: 5 }
+      )
+    ).rejects.toThrow(UnauthorizedCompletionError);
+  });
 });

@@ -76,6 +76,18 @@ describe('resolveBookingContext', () => {
     expect(context.worker).toBe('Engr. Emeka Nwosu');
   });
 
+  it.each(['-500', 'free', '1.99.99', '₦10,000 or 20,000', '0', '99999999999999999', '0'.repeat(40) + '1'])(
+    'uses the service price instead of an invalid amount: %s', price => {
+      const params = new URLSearchParams({ service: 'generator', price });
+      expect(resolveBookingContext(params).price).toBe('₦10,000');
+    },
+  );
+
+  it('keeps a valid naira currency code and fractional amount', () => {
+    const params = new URLSearchParams({ service: 'generator', price: 'NGN 15,000.50' });
+    expect(resolveBookingContext(params).price).toBe('NGN 15,000.50');
+  });
+
   it('sanitizes incoming price context', () => {
     const params = new URLSearchParams({ service: 'generator', price: '₦15,000' });
     const context = resolveBookingContext(params);
@@ -107,6 +119,12 @@ describe('buildBookingReturnUrl', () => {
 });
 
 describe('isValidBookingDate', () => {
+  it('checks calendar validity even when the date is in the future', () => {
+    expect(isValidBookingDate('2099-02-29')).toBe(false);
+    expect(isValidBookingDate('2099-04-31')).toBe(false);
+    expect(isValidBookingDate('2096-02-29')).toBe(true);
+  });
+
   it('accepts Today, Tomorrow, and This Weekend', () => {
     expect(isValidBookingDate('Today')).toBe(true);
     expect(isValidBookingDate('Tomorrow')).toBe(true);

@@ -92,6 +92,19 @@ describe('ServiceDetailPage', () => {
     expect(backLink.getAttribute('href')).toBe('/services?category=power&city=Lagos&q=repair');
   });
 
+  it('preserves return context on the secondary browse link', async () => {
+    const Component = await ServiceDetailPage({
+      params: Promise.resolve({ serviceId: 'generator' }),
+      searchParams: Promise.resolve({ returnCategory: 'generator', city: 'Lagos', returnQ: 'diesel' }),
+    });
+    render(Component);
+
+    expect(screen.getByRole('link', { name: /browse all services/i })).toHaveAttribute(
+      'href',
+      '/services?category=generator&city=Lagos&q=diesel',
+    );
+  });
+
   it('throws notFound for an unknown serviceId', async () => {
     await expect(
       ServiceDetailPage({

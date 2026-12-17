@@ -20,6 +20,7 @@ import type { BrainWorkerDashboardFeed } from '../../../lib/brainworker/dashboar
 import { DashboardMetricsCards } from '../../../components/brainworker/dashboard/DashboardMetricsCards';
 import { UrgentLeadsTicker } from '../../../components/brainworker/dashboard/UrgentLeadsTicker';
 import { BrainWorkerHeader } from '../../../components/brainworker/BrainWorkerHeader';
+import styles from '../../../components/brainworker/brainworker.module.css';
 
 
 
@@ -143,7 +144,7 @@ export default function DashboardScreen(): React.ReactElement {
           </p>
           <Link
             href="/"
-            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
             {user.role === 'customer' ? 'Return to Customer Dashboard' : 'Return Home'}
           </Link>
@@ -210,17 +211,19 @@ export default function DashboardScreen(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)] transition-colors">
+    <div className={styles.workspace}>
       {/* Top Navigation */}
       <BrainWorkerHeader active="dashboard" user={user} onSignOut={handleSignOut} />
 
       {/* Main Workspace */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-main)]">BrainWorker Operating Dashboard</h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
+      <main className={`${styles.main} space-y-8`}>
+        <div className={styles.pageHeader}>
+          <div>
+          <h1 className={styles.pageTitle}>BrainWorker Operating Dashboard</h1>
+          <p className={styles.pageIntro}>
             Manage your service dispatch requests, active customer jobs, and verified schedule.
           </p>
+          </div>
         </div>
 
         {/* Setup Incomplete Banner (BW-002) */}
@@ -242,7 +245,7 @@ export default function DashboardScreen(): React.ReactElement {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/brainworker/services"
-                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[#001A41] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                  className="outlier-pill-button inline-flex items-center justify-center rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-bold text-[var(--amber-text)] shadow-xs hover:bg-[var(--amber-hover)] transition-[color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] duration-200 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Configure Services & Rates
                 </Link>

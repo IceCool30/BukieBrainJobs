@@ -325,7 +325,7 @@ export function CheckoutModal({
               type="button"
               onClick={handleReconcileStatus}
               disabled={isOffline}
-              className="w-full py-2.5 rounded-xl bg-[var(--amber)] text-[#001A41] text-xs font-bold hover:bg-[var(--amber-hover)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full min-h-11 py-2.5 rounded-xl bg-[var(--amber)] text-[var(--brand-navy)] text-xs font-bold hover:bg-[var(--amber-hover)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Check Verification Status</span>
@@ -424,7 +424,7 @@ export function CheckoutModal({
                   <button
                     type="button"
                     onClick={handleFillSandboxCard}
-                    className="text-[11px] px-2 py-1 rounded bg-[var(--amber)] text-[#001A41] font-bold hover:bg-[var(--amber-hover)] cursor-pointer shrink-0"
+                    className="min-h-11 text-[11px] px-3 rounded-md bg-[var(--amber)] text-[var(--brand-navy)] font-bold hover:bg-[var(--amber-hover)] cursor-pointer shrink-0"
                   >
                     Auto-Fill Test Card
                   </button>
@@ -506,7 +506,7 @@ export function CheckoutModal({
                         type="button"
                         onClick={() => handleCopyAccount(session?.virtualAccount?.accountNumber || '')}
                         aria-label="Copy account number"
-                        className="p-1 text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                        className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
                       >
                         {isCopied ? (
                           <AnimatedCheck className="h-4 w-4 text-[var(--brand-green)]" />
@@ -601,7 +601,7 @@ export function CheckoutModal({
                 type="button"
                 onClick={handleExecutePayment}
                 disabled={paymentState === 'processing' || isOffline}
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#296A4B] hover:bg-[#20543B] text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
+                className="w-full min-h-12 px-4 py-3 rounded-xl bg-[var(--brand-green)] hover:opacity-90 text-[var(--bg)] font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
               >
                 {paymentState === 'processing' ? (
                   <>

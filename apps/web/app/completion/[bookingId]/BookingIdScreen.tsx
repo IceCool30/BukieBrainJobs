@@ -122,7 +122,7 @@ export default function BookingIdScreen({
     return (
       <div
         data-testid="completion-page"
-        className="flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
+        className="job-stage flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
       >
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-2xl">
           <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
@@ -139,7 +139,7 @@ export default function BookingIdScreen({
     return (
       <div
         data-testid="completion-page"
-        className="flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
+        className="job-stage flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
       >
         <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-2xl">
           <h2 className="text-xl font-bold text-zinc-100">
@@ -168,7 +168,7 @@ export default function BookingIdScreen({
     return (
       <div
         data-testid="completion-page"
-        className="flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
+        className="job-stage flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
       >
         <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-2xl">
           <h2 className="text-xl font-bold text-zinc-100">
@@ -191,7 +191,7 @@ export default function BookingIdScreen({
     return (
       <div
         data-testid="completion-page"
-        className="flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
+        className="job-stage flex min-h-[60vh] flex-col items-center justify-center p-6 text-center"
       >
         <div className="w-full max-w-md rounded-2xl border border-red-900/50 bg-zinc-900 p-8 shadow-2xl">
           <h2 className="text-xl font-bold text-red-400">
@@ -302,7 +302,7 @@ export default function BookingIdScreen({
   return (
     <div
       data-testid="completion-page"
-      className="mx-auto max-w-5xl space-y-6 px-4 py-8"
+      className="job-stage mx-auto max-w-5xl space-y-6 px-4 py-8"
     >
       {errorMessage && (
         <div className="rounded-lg border border-red-900 bg-red-950/60 p-4 text-sm text-red-300">

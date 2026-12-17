@@ -127,7 +127,6 @@ export const MOCK_CUSTOMER_ACTIVITIES: CustomerActivityItem[] = [
       'Full chemical coil flush, condensation drain line clearance, and refrigerant gas top-up for 2 indoor wall units.',
     preferredWorker: {
       name: 'Chidi Okonkwo',
-      avatar: '/images/workers/chidi.jpg',
     },
     referenceCode: 'BKG-77210',
     nextAction: {
@@ -155,7 +154,6 @@ export const MOCK_CUSTOMER_ACTIVITIES: CustomerActivityItem[] = [
       'Conduct static and dynamic water pressure tests on underground drain pipes to diagnose persistent drainage backup.',
     preferredWorker: {
       name: 'Emeka Obi',
-      avatar: '/images/workers/emeka.jpg',
     },
     referenceCode: 'BKG-63102',
     invitation: {

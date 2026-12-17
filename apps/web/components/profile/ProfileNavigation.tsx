@@ -31,10 +31,10 @@ export function ProfileSidebar({
     <aside
       role="navigation"
       aria-label="Desktop Sidebar"
-      className="hidden lg:flex flex-col w-64 bg-[var(--card-bg)] text-[var(--text-main)] p-6 shrink-0 rounded-2xl border border-[var(--lead)] shadow-xs min-h-[calc(100vh-4rem)]"
+      className="hidden lg:flex flex-col w-64 bg-[var(--card-bg)] text-[var(--text-main)] p-5 shrink-0 rounded-xl border border-[var(--lead)] shadow-xs min-h-[calc(100vh-4rem)]"
     >
       {/* Brand / Logo */}
-      <div className="mb-8">
+      <div className="mb-10">
         <Link href="/dashboard" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-xl bg-[var(--tag-bg)] flex items-center justify-center border border-[var(--lead)] group-hover:border-[var(--amber)] transition">
             <Image
@@ -55,11 +55,11 @@ export function ProfileSidebar({
       </div>
 
       {/* Main Nav Items */}
-      <nav className="space-y-1.5 flex-1">
+      <nav className="space-y-1 flex-1">
         <button
           type="button"
           onClick={() => router.push('/dashboard')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
         >
           <Home className="h-4 w-4" />
           <span>Home</span>
@@ -68,7 +68,7 @@ export function ProfileSidebar({
         <button
           type="button"
           onClick={() => router.push('/jobs')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
         >
           <Briefcase className="h-4 w-4" />
           <span>Jobs / Bookings</span>
@@ -77,7 +77,7 @@ export function ProfileSidebar({
         <button
           type="button"
           onClick={() => router.push('/messages')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
         >
           <MessageSquare className="h-4 w-4" />
           <span>Messages</span>
@@ -86,7 +86,7 @@ export function ProfileSidebar({
         <button
           type="button"
           onClick={() => router.push('/notifications')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-hover)] transition cursor-pointer text-left"
         >
           <Bell className="h-4 w-4" />
           <span>Notifications</span>
@@ -95,9 +95,9 @@ export function ProfileSidebar({
         <button
           type="button"
           aria-current="page"
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-xs font-bold text-[#001A41] bg-[var(--amber)] shadow-xs transition cursor-pointer text-left"
+          className="w-full flex items-center gap-3 px-3.5 py-3 rounded-lg text-sm font-bold text-[var(--brand-navy)] bg-[var(--amber)] shadow-xs transition cursor-pointer text-left"
         >
-          <User className="h-4 w-4 text-[#001A41]" />
+          <User className="h-4 w-4 text-[var(--brand-navy)]" />
           <span>Profile & Settings</span>
         </button>
       </nav>
@@ -233,7 +233,7 @@ export function ProfileNoticeDialog({
         <button
           type="button"
           onClick={onClose}
-          className="outlier-pill-button w-full py-2.5 px-4 rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[#001A41] text-xs font-bold transition cursor-pointer shadow-xs hover:scale-[1.02] active:scale-[0.98]"
+          className="outlier-pill-button w-full py-2.5 px-4 rounded-full bg-[var(--amber)] hover:bg-[var(--amber-hover)] text-[var(--brand-navy)] text-xs font-bold transition cursor-pointer shadow-xs hover:scale-[1.02] active:scale-[0.98]"
         >
           Got it
         </button>

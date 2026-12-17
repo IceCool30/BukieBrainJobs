@@ -42,130 +42,70 @@ function isCurrent(pathname: string | null, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const HEADER_PILL = 'outlier-pill-button px-4 py-2 text-xs font-semibold rounded-full flex items-center gap-1.5';
-const HEADER_GHOST = `${HEADER_PILL} text-white hover:text-[#F7803C] drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]`;
-const HEADER_OUTLINE = `${HEADER_PILL} text-[#F7803C] border border-[#F7803C]/50 bg-[#F7803C]/10 hover:bg-[#F7803C]/20 hover:border-[#F7803C] shadow-sm`;
+const HEADER_PILL = 'inline-flex items-center gap-2 min-h-11 px-3 text-sm font-medium rounded-full transition-colors';
+const HEADER_GHOST = `${HEADER_PILL} text-white hover:text-[var(--outlier-coral)]`;
+const HEADER_OUTLINE = `${HEADER_PILL} border border-white/50 text-white hover:border-white hover:bg-white/10`;
+
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return scrolled;
+}
+
+function useDashboard() {
+  const [dashboard, setDashboard] = useState<string | null>(null);
+  useEffect(() => {
+    const user = getMockAuthenticatedUser();
+    if (!user) return;
+    const approved = user.role === 'brainworker' && user.isBrainWorkerApproved;
+    setDashboard(approved ? '/brainworker/dashboard' : '/dashboard');
+  }, []);
+  return dashboard;
+}
 
 export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpenRef, hideOnPwa }: NavbarProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const dashboard = useDashboard();
+  const scrolled = useScrolled();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [chipShown, setChipShown] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const settledTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const user = getMockAuthenticatedUser();
-    if (user) {
-      setIsAuthenticated(true);
-    }
-  }, []);
-
-  const openDrawer = useCallback(() => {
-    setMobileMenuOpen(true);
-    requestAnimationFrame(() => setVisible(true));
-    document.body.style.overflow = 'hidden';
-  }, []);
-
-  if (drawerOpenRef) drawerOpenRef.current = openDrawer;
-
-  const closeDrawer = useCallback(() => {
-    setVisible(false);
-    setTimeout(() => {
-      setMobileMenuOpen(false);
-      document.body.style.overflow = '';
-      triggerRef.current?.focus();
-    }, 250);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      if (window.innerWidth < 640) {
-        setChipShown(false);
-        if (settledTimer.current) clearTimeout(settledTimer.current);
-        settledTimer.current = setTimeout(() => {
-          setChipShown(y > 40);
-          settledTimer.current = null;
-        }, 450);
-      }
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (settledTimer.current) clearTimeout(settledTimer.current);
-      document.body.style.overflow = '';
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeDrawer();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [mobileMenuOpen, closeDrawer]);
+  const openDrawer = useCallback(() => setMobileMenuOpen(true), []);
+  const closeDrawer = useCallback(() => setMobileMenuOpen(false), []);
+  React.useImperativeHandle(drawerOpenRef, () => openDrawer, [openDrawer]);
 
   const navigateTo = (href: string) => {
     closeDrawer();
     const target = href.startsWith('/#') ? document.getElementById(href.slice(2)) : null;
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       return;
     }
     router.push(href);
   };
 
-  const solid = scrolled || mobileMenuOpen || (hideOnPwa && chipShown);
-  const drawerOnly = hideOnPwa && mobileMenuOpen;
-  // Only the home hero runs full-bleed under the header; other pages start below it, so a fade would wash out on light backgrounds.
+  const solid = scrolled || mobileMenuOpen;
   const overHero = pathname === '/';
-  const doPostJob = onPostJobClick ?? (() => navigateTo('/post-job'));
-  const doBecomeWorker = onBecomeWorkerClick;
+  const drawer = mobileMenuOpen && (
+    <DrawerPanel onClose={closeDrawer} onNavigate={navigateTo} dashboard={dashboard} pathname={pathname}
+      onPostJob={onPostJobClick ?? (() => router.push('/post-job'))} onBecomeWorker={onBecomeWorkerClick} />
+  );
 
-  if (hideOnPwa) {
-    if (!drawerOnly && !solid) return null;
-    return (
-      <>
-        {solid && !drawerOnly && (
-          <div className="fixed top-3 right-4 z-50 h-11 w-11 rounded-xl bg-[var(--card-bg)] border border-[var(--lead)] shadow-md flex items-center justify-center pointer-events-auto">
-            <button
-              ref={triggerRef}
-              onClick={() => (mobileMenuOpen ? closeDrawer() : openDrawer())}
-              className="motion-press p-2 rounded-lg text-[var(--text-main)] hover:bg-[var(--card-hover)]"
-              aria-label="Open menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        )}
-        {drawerOnly && (
-          <>
-            <div
-              className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-[180ms] ease-[var(--ease-ui-out)] ${visible ? 'opacity-100' : 'opacity-0'}`}
-              onClick={closeDrawer}
-              aria-hidden="true"
-            />
-            <DrawerPanel
-              visible={visible}
-              onClose={closeDrawer}
-              onNavigate={navigateTo}
-              onPostJob={doPostJob}
-              onBecomeWorker={doBecomeWorker}
-              isAuthenticated={isAuthenticated}
-              pathname={pathname}
-            />
-          </>
-        )}
-      </>
-    );
-  }
+  if (hideOnPwa) return (
+    <>
+      {scrolled && (
+        <button type="button" onClick={openDrawer} aria-haspopup="dialog" aria-label="Open menu"
+          className="fixed right-4 top-[max(.75rem,env(safe-area-inset-top))] z-50 grid size-11 place-items-center rounded-full border border-[var(--lead)] bg-[var(--card-bg)] text-[var(--text-main)] shadow-md">
+          <Menu size={20} aria-hidden />
+        </button>
+      )}
+      {drawer}
+    </>
+  );
 
   return (
     <>
@@ -174,7 +114,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
       className={`fixed top-0 inset-x-0 z-50 w-full text-white transition-colors duration-300 pointer-events-auto ${
         solid || !overHero
           ? 'bg-[var(--strip-bg)] border-b border-white/10 dark:border-[var(--lead)] shadow-[0_8px_24px_-16px_rgba(0,0,0,0.6)]'
-          : 'bg-gradient-to-b from-[var(--strip-bg)]/85 via-[var(--strip-bg)]/50 to-transparent border-b border-transparent'
+          : 'bg-gradient-to-b from-[var(--strip-bg)]/95 via-[var(--strip-bg)]/80 via-60% to-transparent'
       }`}
     >
       {/* Main Header Container */}
@@ -204,8 +144,8 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-7 text-sm font-semibold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
-          {NAV_LINKS.map(({ href, label, icon: Icon }) => {
+        <nav aria-label="Primary" className="hidden min-[1100px]:flex items-center gap-6 text-sm font-medium text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
+          {NAV_LINKS.map(({ href, label }) => {
             const current = isCurrent(pathname, href);
             return (
               <Link
@@ -214,7 +154,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
                 aria-current={current ? 'page' : undefined}
                 className={`relative flex items-center gap-1.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--strip-bg)] hover:text-[var(--nav-accent)] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--amber)] after:transition-transform after:duration-200 ${current ? 'after:scale-x-100' : 'after:scale-x-0'}`}
               >
-                {Icon && <Icon className="w-4 h-4 text-[var(--nav-accent)]" />}
+
                 {label}
               </Link>
             );
@@ -222,7 +162,7 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden min-w-0 items-center gap-2.5 md:flex">
+        <div className="hidden min-w-0 items-center gap-1 md:flex">
           <ThemeToggle idPrefix="nav-theme" />
           {/* Secondary action: Become a BrainWorker */}
           {onBecomeWorkerClick ? (
@@ -230,7 +170,6 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
               onClick={onBecomeWorkerClick}
               className={HEADER_GHOST}
             >
-              <AnimatedUserCheck className="w-3.5 h-3.5 text-[var(--nav-accent)]" />
               Become a BrainWorker
             </button>
           ) : (
@@ -238,7 +177,6 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
               href="/brainworker/register"
               className={HEADER_GHOST}
             >
-              <AnimatedUserCheck className="w-3.5 h-3.5 text-[var(--nav-accent)]" />
               Become a BrainWorker
             </Link>
           )}
@@ -263,9 +201,9 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
           )}
 
           {/* Sign In or Dashboard CTA */}
-          {isAuthenticated ? (
+          {dashboard ? (
             <Link
-              href="/dashboard"
+              href={dashboard}
               className={HEADER_OUTLINE}
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
@@ -282,11 +220,10 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
         </div>
 
         {/* Mobile Hamburger Toggle & Top Theme Toggle */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 min-[1100px]:hidden">
           <button
-            ref={triggerRef}
-            onClick={() => (mobileMenuOpen ? closeDrawer() : openDrawer())}
-            className="motion-press p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 pointer-events-auto"
+            onClick={openDrawer} aria-haspopup="dialog"
+            className="motion-press grid size-11 place-items-center rounded-lg text-white/80 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 pointer-events-auto"
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -295,136 +232,133 @@ export default function Navbar({ onPostJobClick, onBecomeWorkerClick, drawerOpen
         </div>
       </div>
 
-      {/* Mobile slide-in drawer */}
-      {mobileMenuOpen && !drawerOnly && (
-        <>
-          <div
-            className={`lg:hidden fixed inset-0 z-40 bg-black/50 transition-opacity duration-[180ms] ease-[var(--ease-ui-out)] ${visible ? 'opacity-100' : 'opacity-0'}`}
-            onClick={closeDrawer}
-            aria-hidden="true"
-          />
-          <DrawerPanel
-            visible={visible}
-            onClose={closeDrawer}
-            onNavigate={navigateTo}
-            onPostJob={doPostJob}
-            onBecomeWorker={doBecomeWorker}
-            isAuthenticated={isAuthenticated}
-            pathname={pathname}
-          />
-        </>
-      )}
     </header>
+    {drawer}
     </>
   );
 }
 
-function DrawerPanel({
-  visible,
-  onClose,
-  onNavigate,
-  onPostJob,
-  onBecomeWorker,
-  isAuthenticated,
-  pathname,
-}: {
+function useMenuDialog(close: () => void) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    const opener = document.activeElement;
+    const previous = document.body.style.overflow;
+    const onResize = () => {
+      if (!dialog.parentElement?.getClientRects().length) close();
+      else if (window.innerWidth >= 1100 && !window.matchMedia('(display-mode: standalone)').matches) close();
+    };
+    if (dialog.showModal) dialog.showModal();
+    else dialog.open = true;
+    dialog.querySelector('button')?.focus();
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      document.body.style.overflow = previous;
+      dialog.close?.();
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, [close]);
+  return ref;
+}
+
+function DrawerPanel({ onClose, onNavigate, onPostJob, onBecomeWorker, dashboard, pathname }: {
   pathname: string | null;
-  visible: boolean;
+  dashboard: string | null;
   onClose: () => void;
   onNavigate: (href: string) => void;
   onPostJob: () => void;
   onBecomeWorker?: (() => void) | undefined;
-  isAuthenticated?: boolean;
 }) {
+  const ref = useMenuDialog(onClose);
   return (
-          <aside
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation Menu"
-            className={`lg:hidden fixed top-0 right-0 z-50 h-full w-[300px] max-w-[85vw] bg-[var(--card-bg)] text-[var(--text-main)] border-l border-[var(--lead)] shadow-2xl flex flex-col transition-transform duration-[240ms] ease-[var(--ease-ui-out)] ${visible ? 'translate-x-0' : 'translate-x-full'}`}
-            style={{ backgroundColor: 'var(--card-bg)' }}
+    <dialog ref={ref} aria-label="Navigation Menu" onCancel={onClose}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}
+      className="bbj-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-black/55">
+      <div className="ml-auto flex h-full w-[340px] max-w-[90vw] flex-col overflow-y-auto overscroll-contain border-l border-[var(--lead)] bg-[var(--card-bg)] pt-[env(safe-area-inset-top)] text-[var(--text-main)] shadow-2xl">
+        {/* Drawer header */}
+        <div className="flex items-center justify-between px-5 h-20 shrink-0 border-b border-[var(--lead)]">
+          <div className="flex items-center gap-2.5">
+            <Image
+              src="/images/logo-icon.png"
+              alt="BukieBrainJobs"
+              width={36}
+              height={36}
+              className="object-contain h-9 w-9 rounded-xl"
+              priority
+            />
+            <span className="font-display font-extrabold text-base tracking-tight text-[var(--text-main)]">
+              Bukie<span className="text-[var(--brand-green)]">BrainJobs</span>
+            </span>
+          </div>
+          <button
+            onClick={onClose}
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:text-[var(--text-main)] hover:bg-[var(--tag-bg)]"
+            aria-label="Close navigation menu"
           >
-            {/* Drawer header */}
-            <div className="flex items-center justify-between px-5 h-20 border-b border-[var(--lead)]">
-              <div className="flex items-center gap-2.5">
-                <Image
-                  src="/images/logo-icon.png"
-                  alt="BukieBrainJobs"
-                  width={36}
-                  height={36}
-                  className="object-contain h-9 w-9 rounded-xl"
-                  priority
-                />
-                <span className="font-display font-extrabold text-base tracking-tight text-[var(--text-main)]">
-                  Bukie<span className="text-[var(--brand-green)]">BrainJobs</span>
-                </span>
-              </div>
-              <button
-                onClick={onClose}
-                className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:text-[var(--text-main)] hover:bg-[var(--tag-bg)]"
-                aria-label="Close navigation menu"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
-            {/* Link zone */}
-            <nav className="flex flex-col gap-1 px-4 py-5 overflow-y-auto">
-              {isAuthenticated && (
-                <button
-                  onClick={() => onNavigate('/dashboard')}
-                  className="motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-sm font-bold text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 mb-1"
-                >
-                  <LayoutDashboard className="w-[18px] h-[18px] text-[var(--brand-green)]" />
-                  Customer Dashboard
-                </button>
-              )}
-              {DRAWER_LINKS.filter(({ href }) => !isAuthenticated || href !== '/login').map(({ href, label, icon: Icon }) => {
-                const current = isCurrent(pathname, href);
-                return (
-                  <button
-                    key={label}
-                    onClick={() => onNavigate(href)}
-                    aria-current={current ? 'page' : undefined}
-                    className={`motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:bg-[var(--tag-bg)] hover:text-[var(--text-main)] active:bg-[var(--card-hover)] ${current ? 'font-semibold text-[var(--text-main)] bg-[var(--tag-bg)] shadow-[inset_2px_0_0_var(--amber)]' : 'font-medium text-[var(--text-muted)]'}`}
-                  >
-                    <Icon className="w-[18px] h-[18px] text-[var(--brand-green)]" />
-                    {label}
-                  </button>
-                );
-              })}
-            </nav>
-            <div className="mx-4 mb-5 flex items-center justify-between border-t border-[var(--lead)] px-3 pt-4">
-              <span className="text-sm font-semibold text-[var(--text-main)]">Dark mode</span>
-              <ThemeToggle idPrefix="drawer-theme" />
-            </div>
-
-            {/* Action zone */}
-            <div className="mt-auto px-5 pb-8 pt-4 space-y-2.5 border-t border-[var(--lead)]">
+        {/* Link zone */}
+        <nav className="flex flex-col gap-1 px-4 py-5">
+          {dashboard && (
+            <button
+              onClick={() => onNavigate(dashboard)}
+              className="motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-sm font-bold text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 mb-1"
+            >
+              <LayoutDashboard className="w-[18px] h-[18px] text-[var(--brand-green)]" />
+              {dashboard === '/dashboard' ? 'Customer Dashboard' : 'BrainWorker Dashboard'}
+            </button>
+          )}
+          {DRAWER_LINKS.filter(({ href }) => !dashboard || href !== '/login').map(({ href, label, icon: Icon }) => {
+            const current = isCurrent(pathname, href);
+            return (
               <button
-                onClick={() => { onClose(); onPostJob?.(); }}
-                className="outlier-pill-button w-full py-3.5 px-4 text-sm font-bold text-center text-[#001A41] bg-[var(--amber)] hover:bg-[var(--amber-hover)] active:bg-[var(--amber-hover)] rounded-full flex items-center justify-center gap-2 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+                key={label}
+                onClick={() => onNavigate(href)}
+                aria-current={current ? 'page' : undefined}
+                className={`motion-press flex items-center gap-3.5 w-full text-left px-4 py-3.5 rounded-xl text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 hover:bg-[var(--tag-bg)] hover:text-[var(--text-main)] active:bg-[var(--card-hover)] ${current ? 'font-semibold text-[var(--text-main)] bg-[var(--tag-bg)] shadow-[inset_2px_0_0_var(--amber)]' : 'font-medium text-[var(--text-muted)]'}`}
               >
-                <Briefcase className="w-4 h-4" />
-                Post a Job
+                <Icon className="w-[18px] h-[18px] text-[var(--brand-green)]" />
+                {label}
               </button>
-              {onBecomeWorker ? (
-                <button
-                  onClick={() => { onClose(); onBecomeWorker(); }}
-                  className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
-                >
-                  Become a BrainWorker
-                </button>
-              ) : (
-                <Link
-                  href="/brainworker/register"
-                  onClick={onClose}
-                  className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
-                >
-                  Become a BrainWorker
-                </Link>
-              )}
-            </div>
-          </aside>
+            );
+          })}
+        </nav>
+        <div className="mx-4 mb-5 flex items-center justify-between border-t border-[var(--lead)] px-3 pt-4">
+          <span className="text-sm font-semibold text-[var(--text-main)]">Dark mode</span>
+          <ThemeToggle idPrefix="drawer-theme" />
+        </div>
+
+        {/* Action zone */}
+        <div className="mt-auto px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 space-y-2.5 border-t border-[var(--lead)]">
+          <button
+            onClick={() => { onClose(); onPostJob?.(); }}
+            className="outlier-pill-button w-full py-3.5 px-4 text-sm font-bold text-center text-[#001A41] bg-[var(--amber)] hover:bg-[var(--amber-hover)] active:bg-[var(--amber-hover)] rounded-full flex items-center justify-center gap-2 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+          >
+            <Briefcase className="w-4 h-4" />
+            Post a Job
+          </button>
+          {onBecomeWorker ? (
+            <button
+              onClick={() => { onClose(); onBecomeWorker(); }}
+              className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+            >
+              Become a BrainWorker
+            </button>
+          ) : (
+            <Link
+              href="/brainworker/register"
+              onClick={onClose}
+              className="outlier-pill-button w-full py-3.5 px-4 text-sm font-semibold text-center text-[var(--text-main)] bg-[var(--tag-bg)] hover:bg-[var(--card-hover)] active:bg-[var(--card-hover)] border border-[var(--lead)] rounded-full block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2"
+            >
+              Become a BrainWorker
+            </Link>
+          )}
+        </div>
+      </div>
+    </dialog>
   );
 }

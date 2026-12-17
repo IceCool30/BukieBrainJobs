@@ -12,7 +12,6 @@ import {
   Info,
   Loader2,
   Lock,
-  Sparkles,
   WifiOff,
   X,
 } from 'lucide-react';
@@ -31,6 +30,7 @@ import {
 import {
   ArrivalWindow,
   ARRIVAL_WINDOWS,
+  isValidSpecificDate,
   resolveJobPostingContext,
 } from '../../lib/post-job';
 import {
@@ -178,6 +178,10 @@ export default function PostJobScreen() {
 
   // Submission execution (ARCH-002 repository boundary)
   const finishSubmission = () => {
+    savePreservedJobDraft({
+      ...formData,
+      preferredWorkerName: selectedWorker?.name,
+    });
     setStatus('pending');
     const isMockError = context.mockError || searchParams.get('mockError') === '1';
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -224,6 +228,14 @@ export default function PostJobScreen() {
     e.preventDefault();
 
     const validationErrors = validateCustomerJobDraft(formData);
+    if (
+      formData.urgency === 'specific_date' &&
+      formData.preferredDate &&
+      !validationErrors.preferredDate &&
+      !isValidSpecificDate(formData.preferredDate)
+    ) {
+      validationErrors.preferredDate = 'Choose a valid date.';
+    }
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       // Focus first error field
@@ -449,7 +461,7 @@ export default function PostJobScreen() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <main className="request-sheet mx-auto max-w-[1280px] px-5 py-8 sm:px-6 sm:py-12 lg:px-8">
         {/* Restored Draft Banner */}
         {restoredBanner && (
           <aside
@@ -507,10 +519,6 @@ export default function PostJobScreen() {
         {/* Page Hero Header */}
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--lead)] bg-[var(--tag-bg)] px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-main)]">
-              <Sparkles className="h-3.5 w-3.5 text-[var(--brand-green)]" />
-              Open Customer Request
-            </span>
             {selectedWorker && (
               <span className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-green-border)] bg-[var(--brand-green-dim)] px-3 py-1 text-xs font-semibold text-[var(--brand-green)]">
                 <AnimatedUserCheck className="h-3.5 w-3.5" />
@@ -522,7 +530,7 @@ export default function PostJobScreen() {
             Post a Job & Receive Quotes
           </h1>
           <p className="mt-2 text-sm text-[var(--text-muted)] sm:text-base max-w-2xl">
-            Describe your project, maintenance, or repair needs. Matched, verified Nigerian BrainWorkers will review your job and send availability proposals.
+            Describe your project, maintenance, or repair needs. Tell BrainWorkers where and when you need the work done.
           </p>
         </div>
 
@@ -1049,9 +1057,6 @@ export default function PostJobScreen() {
                         <div>
                           <p className="text-sm font-bold text-[var(--text-main)] flex items-center gap-1.5">
                             {selectedWorker.name}
-                            <span className="inline-flex items-center rounded-md bg-[var(--brand-green-dim)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--brand-green)]">
-                              Verified
-                            </span>
                           </p>
                           <p className="text-xs text-[var(--text-muted)]">{selectedWorker.title}</p>
                         </div>
@@ -1071,13 +1076,13 @@ export default function PostJobScreen() {
                     <div className="mt-3 text-xs text-[var(--text-muted)] flex items-start gap-1.5 border-t border-[var(--brand-green-border)] pt-2.5">
                       <Info className="h-4 w-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
                       <span>
-                        <strong className="text-[var(--text-main)]">Preference only:</strong> This BrainWorker will be notified first, but this request remains an open post. No BrainWorker is assigned until proposal review.
+                        <strong className="text-[var(--text-main)]">Preference only:</strong> This request remains open. It does not assign a BrainWorker or confirm availability.
                       </span>
                     </div>
                   </div>
                 ) : (
                   <p className="text-xs text-[var(--text-muted)]">
-                    No specific BrainWorker requested. Your job will be open to all verified BrainWorkers matching your category in {formData.city || 'your city'}.
+                    No specific BrainWorker requested. Your request will use the details provided above.
                   </p>
                 )}
               </section>
@@ -1136,9 +1141,7 @@ export default function PostJobScreen() {
                 <h2 className="font-display text-base font-bold text-[var(--text-main)]">
                   Request Preview
                 </h2>
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand-green)] bg-[var(--brand-green-dim)] px-2.5 py-0.5 rounded-full border border-[var(--brand-green-border)]">
-                  Live summary
-                </span>
+
               </div>
 
               <div className="space-y-4 text-xs">

@@ -1,0 +1,97 @@
+.hero {
+  --edge: max(calc((100vw - 1216px) / 2), 4.5vw);
+  z-index: 1;
+  position: relative;
+  color: white;
+  padding: clamp(136px, 10vw, 168px) var(--edge) clamp(58px, 5vw, 84px);
+}
+
+.feature, .photograph, .feature::after { position: absolute; inset: 0; }
+.photograph { left: 33%; overflow: hidden; }
+.photograph img { object-position: 50% 34%; }
+.photograph .photo {
+  transition: opacity 220ms var(--ease-ui-out);
+}
+.photograph .photoPending { opacity: 0; pointer-events: none; }
+.photograph .photoPendingLoaded { opacity: 1; }
+.feature::after {
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(90deg, #0b0e13 33%, rgb(11 14 19 / 86%) 40%, transparent 67%),
+              linear-gradient(0deg, rgb(5 8 12 / 80%), transparent 25%);
+}
+.controls {
+  position: absolute;
+  z-index: 1;
+  right: var(--edge);
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.controls a, .controls button {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 180ms, color 180ms, border-color 180ms;
+}
+.controls a { gap: 6px; margin-right: 10px; font-size: 15px; font-weight: 600; text-shadow: 0 1px 6px black; }
+.controls button {
+  width: 44px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  background: rgb(11 14 19 / 44%);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .controls a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .controls button:hover { background: white; color: var(--brand-navy); }
+}
+.controls button:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .photograph .photo, .controls a, .controls button { transition-duration: 0ms; }
+}
+.copy { position: relative; z-index: 2; width: min(53vw, 620px); }
+.title {
+  font: 800 clamp(44px, 5.05vw, 76px)/.99 var(--font-display);
+  letter-spacing: -.046em;
+  text-wrap: balance;
+  max-width: 9.5em;
+  margin-bottom: 30px;
+}
+.title strong { color: var(--outlier-coral); font-weight: inherit; white-space: nowrap; }
+.title span {
+  display: block;
+  font: 400 clamp(16px, 1.25vw, 19px)/1.5 var(--font-body);
+  color: #e1e5eb;
+  letter-spacing: -.01em;
+  max-width: 26em;
+  margin-top: 20px;
+  text-wrap: pretty;
+}
+.title b { color: white; font-weight: 600; }
+@media (min-width: 768px) and (max-width: 1000px) {
+  .copy { width: 63vw; }
+  .title { font-size: 5.6vw; }
+  .photograph { left: 40%; }
+  .feature::after { background: linear-gradient(90deg, #0b0e13 40%, transparent 77%),linear-gradient(0deg, #0b0e13, transparent 40%); }
+  .controls { bottom: 14px; }
+}
+.mobile {
+  --edge: 20px;
+  --photo-height: clamp(215px, 65vw, 340px);
+  z-index: 1;
+  position: relative;
+  padding-bottom: 28px;
+  color: white;
+}
+.mobile .feature { height: var(--photo-height); }
+.mobile .photograph { left: 0; }
+.mobile .feature::after { background: linear-gradient(0deg, #0b0e13 0%, rgb(11 14 19 / 52%) 23%, transparent 52%); }
+.mobile .controls { bottom: 6px; left: var(--edge); gap: 8px; }
+.mobile .controls span { margin-right: auto; }
+.mobile .controls a { font-size: 14px; }
+.mobile .copy { margin: calc(var(--photo-height) - 46px) auto 0; padding: 0 var(--edge); width: 100%; max-width: 620px; }
+.mobile .title { max-width: none; font-size: clamp(32px, 9.25vw, 47px); line-height: 1.02; margin-bottom: 20px; }
+.mobile .title span { font-size: 15px; max-width: 30em; margin-top: 12px; }

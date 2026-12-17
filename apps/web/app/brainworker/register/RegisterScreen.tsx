@@ -13,6 +13,7 @@ import Image from 'next/image';
 import { ShieldCheck, ArrowRight, AlertTriangle, ArrowLeft } from 'lucide-react';
 import { getMockAuthenticatedUser, setMockAuthenticatedUser } from '../../../lib/auth/storage';
 import type { AuthUser } from '../../../lib/auth/types';
+import styles from './RegisterScreen.module.css';
 
 
 
@@ -104,7 +105,7 @@ export default function RegisterScreen(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] transition-colors flex flex-col">
+    <div className={`${styles.shell} min-h-screen bg-[var(--bg)] transition-colors flex flex-col`}>
       <header className="bg-[var(--card-bg)] border-b border-[var(--card-border)] sticky top-0 z-20 transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -120,8 +121,12 @@ export default function RegisterScreen(): React.ReactElement {
         </div>
       </header>
 
-      <main className="flex-1 py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center transition-colors">
-        <div className="max-w-md w-full bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] p-6 sm:p-10 shadow-xs space-y-6">
+      <main className="flex-1 transition-colors">
+        <div className={styles.content}>
+          <aside className={styles.editorial} aria-label="A BrainWorker at work">
+            <Image src="/images/trade.webp" alt="A Nigerian electrician at work" fill sizes="(max-width: 760px) 95vw, 45vw" className={`bbj-photo bbj-photo-wide ${styles.editorialImage}`} priority />
+          </aside>
+        <div className={`${styles.formCard} max-w-md w-full bg-[var(--card-bg)] rounded-2xl border border-[var(--card-border)] p-6 sm:p-10 shadow-xs space-y-6`}>
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-green-dim)] border border-[var(--brand-green-border)] px-3 py-1 text-xs font-semibold text-[var(--brand-green)] mb-3">
               <ShieldCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" />
@@ -206,6 +211,7 @@ export default function RegisterScreen(): React.ReactElement {
               </button>
             </div>
           </form>
+        </div>
         </div>
       </main>
     </div>

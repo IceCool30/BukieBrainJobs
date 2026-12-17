@@ -130,6 +130,16 @@ export class BrainWorkerWalletRepository implements IBrainWorkerWalletRepository
 
     const cleanAccountNumber = validateNubanAccountNumber(input.accountNumber);
 
+    const duplicate = Array.from(this.bankAccounts.values()).some(
+      (account) =>
+        account.brainWorkerId === cleanId &&
+        account.bankCode === bank.code &&
+        account.accountNumber === cleanAccountNumber
+    );
+    if (duplicate) {
+      throw new Error('Bank account already registered for this BrainWorker');
+    }
+
     let cleanAccountName = 'VERIFIED ACCOUNT';
     if (
       input.accountName &&

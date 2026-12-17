@@ -17,6 +17,7 @@ import type {
   DisputeEscrowInput,
   RequestRefundInput,
   PaymentMethod,
+  EscrowStatus,
   InternalBookingRecord,
   IPaymentProviderAdapter,
   PaymentProviderCapabilities,
@@ -31,6 +32,7 @@ import { SandboxPaymentProviderAdapter } from './provider-adapter';
  * Does not allow callers to supply arbitrary internal stores.
  */
 export class CustomerPaymentRepository implements ICustomerPaymentRepository {
+  private readonly pending = new Map<string, Promise<CheckoutSession>>();
   protected store: PaymentStoreData;
   protected providerAdapter: IPaymentProviderAdapter;
 
@@ -144,59 +146,66 @@ export class CustomerPaymentRepository implements ICustomerPaymentRepository {
     };
   }
 
+  private requireFundable(booking: InternalBookingRecord) {
+    if (booking.jobStatus !== 'CONFIRMED') {
+      throw new Error(`[Invariant] Cannot fund escrow for job in status ${booking.jobStatus}. Only CONFIRMED bookings may be funded.`);
+    }
+    if (booking.escrowStatus !== 'unfunded') {
+      throw new Error(`[Invariant] Escrow is already funded or released for booking ${booking.bookingId}.`);
+    }
+  }
+
   async initiateCheckout(
     authenticatedCustomerId: string,
     input: InitiateCheckoutInput
   ): Promise<CheckoutSession> {
     this.checkOfflineMutation();
     const booking = this.validateOwnership(authenticatedCustomerId, input.bookingId);
+    this.requireFundable(booking);
 
-    // Invariant checks
-    if (booking.jobStatus !== 'CONFIRMED') {
-      throw new Error(`[Invariant] Cannot fund escrow for job in status ${booking.jobStatus}. Only CONFIRMED bookings may be funded.`);
-    }
-    if (booking.escrowStatus === 'held_in_escrow' || booking.escrowStatus === 'released') {
-      throw new Error(`[Invariant] Escrow is already funded or released for booking ${input.bookingId}.`);
-    }
-
-    // Idempotency check
-    const existingRef = this.store.idempotencyMap.get(input.idempotencyKey);
-    if (existingRef) {
-      const existingSession = this.store.checkoutSessions.get(existingRef);
-      if (existingSession) {
-        return { ...existingSession };
+    const key = input.idempotencyKey;
+    if (!key?.trim()) throw new Error('[Payment] An idempotency key is required.');
+    const ref = this.store.idempotencyMap.get(key);
+    const existing = ref ? this.store.checkoutSessions.get(ref) : this.pending.get(key);
+    if (existing) {
+      const session = await existing;
+      if (session.bookingId !== input.bookingId) {
+        throw new Error('[Payment] Idempotency key is bound to a different booking.');
       }
+      return { ...session };
     }
+    const pending = this.createSession(booking, input).finally(() => this.pending.delete(key));
+    this.pending.set(key, pending);
+    return pending;
+  }
 
+  private async createSession(booking: InternalBookingRecord, input: InitiateCheckoutInput) {
     const pricing = await this.calculatePricing(booking.baseAmountNaira);
-    const checkoutReference = `bbj-chk-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
+    const checkoutReference = `bbj-chk-${crypto.randomUUID()}`;
 
-    const virtualAccount = await this.providerAdapter.generateVirtualAccount(
-      input.bookingId,
-      input.providerVirtualAccountExpiry
-    );
-
+    const virtualAccount = await this.providerAdapter.generateVirtualAccount(input.bookingId, input.providerVirtualAccountExpiry);
     const ussd = await this.providerAdapter.generateUssdDetails(pricing.totalPayableNaira);
-    const capabilities = this.providerAdapter.getCapabilities();
-
-    const session: CheckoutSession = {
+    this.checkOfflineMutation();
+    this.requireFundable(booking);
+    return this.storeSession(booking, {
       checkoutReference,
       bookingId: input.bookingId,
       totalPayableNaira: pricing.totalPayableNaira,
-      availableMethods: capabilities.supportedMethods,
+      availableMethods: this.providerAdapter.getCapabilities().supportedMethods,
       selectedMethod: input.preferredMethod,
       virtualAccount,
       ussd,
       idempotencyKey: input.idempotencyKey,
       expiresAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
-    };
+    });
+  }
 
+  private storeSession(booking: InternalBookingRecord, session: CheckoutSession) {
+    const { checkoutReference, idempotencyKey } = session;
     this.store.checkoutSessions.set(checkoutReference, session);
-    this.store.idempotencyMap.set(input.idempotencyKey, checkoutReference);
-
+    this.store.idempotencyMap.set(idempotencyKey, checkoutReference);
     booking.currentPaymentReference = checkoutReference;
     booking.paymentAuthStatus = 'awaiting_payment';
-
     return { ...session };
   }
 
@@ -205,80 +214,7 @@ export class CustomerPaymentRepository implements ICustomerPaymentRepository {
     checkoutReference: string,
     method?: PaymentMethod
   ): Promise<PaymentVerificationResult> {
-    this.checkOfflineMutation();
-    const session = this.store.checkoutSessions.get(checkoutReference);
-    if (!session) {
-      throw new Error(`[NotFound] Checkout reference ${checkoutReference} not found.`);
-    }
-    const booking = this.validateOwnership(authenticatedCustomerId, session.bookingId);
-
-    // Authoritative method attribution: fail closed if method cannot be determined
-    const effectiveMethod: PaymentMethod | undefined =
-      method || session.selectedMethod || booking.verifiedPaymentMethod;
-
-    if (!effectiveMethod) {
-      throw new Error(
-        `[Payment] Payment method could not be authoritatively established for checkout reference ${checkoutReference}. Verification rejected.`
-      );
-    }
-
-    session.selectedMethod = effectiveMethod;
-
-    // Outcome simulation from test controller
-    if (this.store.nextPaymentOutcome) {
-      const simulated = this.store.nextPaymentOutcome;
-      this.store.nextPaymentOutcome = null;
-
-      booking.paymentAuthStatus = simulated.status;
-
-      const attempt: PaymentAttempt = {
-        id: `att-${Date.now()}`,
-        checkoutReference,
-        bookingId: booking.bookingId,
-        method: effectiveMethod,
-        status: simulated.status,
-        amountNaira: session.totalPayableNaira,
-        createdAt: new Date().toISOString(),
-        failureReason: simulated.reason,
-      };
-      this.recordAttempt(booking.bookingId, attempt);
-
-      if (simulated.status === 'verified') {
-        booking.escrowStatus = 'held_in_escrow';
-        booking.verifiedPaymentMethod = effectiveMethod;
-      }
-
-      return {
-        status: simulated.status,
-        paymentReference: checkoutReference,
-        escrowStatus: booking.escrowStatus,
-        failureReason: simulated.reason,
-        verifiedAt: simulated.status === 'verified' ? new Date().toISOString() : undefined,
-      };
-    }
-
-    // Default successful verification
-    booking.paymentAuthStatus = 'verified';
-    booking.escrowStatus = 'held_in_escrow';
-    booking.verifiedPaymentMethod = effectiveMethod;
-
-    const attempt: PaymentAttempt = {
-      id: `att-${Date.now()}`,
-      checkoutReference,
-      bookingId: booking.bookingId,
-      method: effectiveMethod,
-      status: 'verified',
-      amountNaira: session.totalPayableNaira,
-      createdAt: new Date().toISOString(),
-    };
-    this.recordAttempt(booking.bookingId, attempt);
-
-    return {
-      status: 'verified',
-      paymentReference: checkoutReference,
-      escrowStatus: 'held_in_escrow',
-      verifiedAt: new Date().toISOString(),
-    };
+    return this.resolvePayment(authenticatedCustomerId, checkoutReference, method, false);
   }
 
   async checkVerificationStatus(
@@ -286,62 +222,47 @@ export class CustomerPaymentRepository implements ICustomerPaymentRepository {
     checkoutReference: string,
     method?: PaymentMethod
   ): Promise<PaymentVerificationResult> {
+    return this.resolvePayment(authenticatedCustomerId, checkoutReference, method, true);
+  }
+
+  private resolvePayment(customer: string, ref: string, method: PaymentMethod | undefined, poll: boolean): PaymentVerificationResult {
     this.checkOfflineMutation();
-    const session = this.store.checkoutSessions.get(checkoutReference);
-    if (!session) {
-      throw new Error(`[NotFound] Checkout reference ${checkoutReference} not found.`);
+    const session = this.store.checkoutSessions.get(ref);
+    if (!session) throw new Error(`[NotFound] Checkout reference ${ref} not found.`);
+    const booking = this.validateOwnership(customer, session.bookingId);
+    if (booking.currentPaymentReference !== ref) throw new Error('[Payment] Checkout is no longer active.');
+    const effectiveMethod = method || session.selectedMethod || booking.verifiedPaymentMethod;
+    if (!effectiveMethod) throw new Error('[Payment] Payment method could not be authoritatively established.');
+
+    const previous = this.store.paymentAttempts.get(session.bookingId)?.find(a => a.checkoutReference === ref);
+    const status = booking.paymentAuthStatus;
+    const reconcile = status === 'timeout' || status === 'processing';
+    if (booking.escrowStatus !== 'unfunded' || (poll ? !reconcile : Boolean(previous))) {
+      return { status, paymentReference: ref, escrowStatus: booking.escrowStatus,
+        failureReason: status === 'verified' ? undefined : previous?.failureReason };
     }
-    const booking = this.validateOwnership(authenticatedCustomerId, session.bookingId);
-
-    // Authoritative method attribution: fail closed if method cannot be determined
-    const effectiveMethod: PaymentMethod | undefined =
-      method || session.selectedMethod || booking.verifiedPaymentMethod;
-
-    if (!effectiveMethod) {
-      throw new Error(
-        `[Payment] Payment method could not be authoritatively established for checkout reference ${checkoutReference}. Verification rejected.`
-      );
-    }
-
     session.selectedMethod = effectiveMethod;
+    return this.applyOutcome(booking, session, effectiveMethod, poll);
+  }
 
-    if (this.store.nextPaymentOutcome) {
-      const simulated = this.store.nextPaymentOutcome;
-      this.store.nextPaymentOutcome = null;
-
-      booking.paymentAuthStatus = simulated.status;
-      if (simulated.status === 'verified') {
-        booking.escrowStatus = 'held_in_escrow';
-        booking.verifiedPaymentMethod = effectiveMethod;
-      }
-
-      return {
-        status: simulated.status,
-        paymentReference: checkoutReference,
-        escrowStatus: booking.escrowStatus,
-        failureReason: simulated.reason,
-        verifiedAt: simulated.status === 'verified' ? new Date().toISOString() : undefined,
-      };
+  private applyOutcome(booking: InternalBookingRecord, session: CheckoutSession, method: PaymentMethod, poll: boolean) {
+    const outcome = this.store.nextPaymentOutcome;
+    this.store.nextPaymentOutcome = null;
+    const status = outcome?.status ?? 'verified';
+    const createdAt = new Date().toISOString();
+    const { checkoutReference, bookingId } = session;
+    booking.paymentAuthStatus = status;
+    if (status === 'verified') {
+      booking.escrowStatus = 'held_in_escrow';
+      booking.verifiedPaymentMethod = method;
     }
-
-    if (booking.escrowStatus === 'held_in_escrow') {
-      return {
-        status: 'verified',
-        paymentReference: checkoutReference,
-        escrowStatus: 'held_in_escrow',
-        verifiedAt: new Date().toISOString(),
-      };
-    }
-
-    booking.paymentAuthStatus = 'verified';
-    booking.escrowStatus = 'held_in_escrow';
-    booking.verifiedPaymentMethod = effectiveMethod;
-
+    if (!poll) this.recordAttempt(bookingId, {
+      id: `att-${crypto.randomUUID()}`, checkoutReference, bookingId, method, status,
+      amountNaira: session.totalPayableNaira, createdAt, failureReason: outcome?.reason,
+    });
     return {
-      status: 'verified',
-      paymentReference: checkoutReference,
-      escrowStatus: 'held_in_escrow',
-      verifiedAt: new Date().toISOString(),
+      status, paymentReference: checkoutReference, escrowStatus: booking.escrowStatus,
+      failureReason: outcome?.reason, verifiedAt: status === 'verified' ? createdAt : undefined,
     };
   }
 
@@ -496,8 +417,17 @@ export class CustomerPaymentRepository implements ICustomerPaymentRepository {
   ): Promise<PaymentReceipt> {
     const booking = this.validateOwnership(authenticatedCustomerId, bookingId);
 
-    if (booking.escrowStatus === 'unfunded') {
-      throw new Error('[Authority] No verified payment record exists for unfunded booking. Cannot generate receipt.');
+    const receiptEligibleStatuses = new Set<EscrowStatus>([
+      'held_in_escrow',
+      'release_pending',
+      'released',
+    ]);
+    if (!receiptEligibleStatuses.has(booking.escrowStatus)) {
+      throw new Error(
+        booking.escrowStatus === 'unfunded'
+          ? '[Authority] No verified payment record exists for unfunded booking. Cannot generate receipt.'
+          : `[Authority] Receipt is not available for escrow status ${booking.escrowStatus}.`
+      );
     }
 
     let settlementStatus: SettlementStatus = 'funded';
@@ -552,4 +482,3 @@ export function createCustomerPaymentRepository(
 ): ICustomerPaymentRepository {
   return new CustomerPaymentRepository(providerAdapter);
 }
-

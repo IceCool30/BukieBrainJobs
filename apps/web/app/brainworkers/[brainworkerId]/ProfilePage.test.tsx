@@ -106,4 +106,18 @@ describe('PublicBrainWorkerProfilePage Integration (WEB-016)', () => {
     expect(screen.getByText(/BrainWorker Reputation/i)).toBeInTheDocument();
     expect(screen.getByText(/Verified bookings only/i)).toBeInTheDocument();
   });
+
+  it('links the selected professional service to its public service detail page', async () => {
+    const pageComponent = await PublicBrainWorkerProfilePage({
+      params: Promise.resolve({ brainworkerId }),
+      searchParams: Promise.resolve({ serviceId: 'generator', city: 'Lagos' }),
+    });
+
+    render(pageComponent);
+
+    expect(screen.getByRole('link', { name: /view service details/i })).toHaveAttribute(
+      'href',
+      '/services/generator?city=Lagos',
+    );
+  });
 });

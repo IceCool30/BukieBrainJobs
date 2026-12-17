@@ -286,6 +286,45 @@ describe('BW-008 On-Site Work & In-Progress Verification Route Contracts (ROUTE-
     });
   });
 
+  it('ROUTE-008b: customer approval sends an ISO review timestamp instead of the role label', async () => {
+    vi.spyOn(authStorage, 'getMockAuthenticatedUser').mockReturnValue(
+      mockCustomer
+    );
+    const repo = getOnSiteRepository();
+    const pendingAdjustment: ScopeAdjustmentRequest = {
+      id: 'adj_timestamp',
+      bookingId: 'bk-101',
+      category: 'ADDITIONAL_PARTS',
+      description: 'Replaced burst copper pressure pipe',
+      additionalLaborKobo: 500000,
+      additionalMaterialsKobo: 2000000,
+      totalAdditionalKobo: 2500000,
+      status: 'PENDING',
+      requestedAt: '2026-10-18T10:35:00.000Z',
+    };
+    await repo.initOnSiteState(
+      createMockState({
+        jobStatus: 'IN_PROGRESS',
+        activeScopeAdjustment: pendingAdjustment,
+        scopeAdjustments: [pendingAdjustment],
+      })
+    );
+    const respondSpy = vi.spyOn(repo, 'respondToScopeAdjustment');
+
+    render(<OnSitePage params={defaultParams} />);
+    fireEvent.click(await screen.findByRole('button', { name: /approve adjustment/i }));
+
+    await waitFor(() => {
+      expect(respondSpy).toHaveBeenCalledWith(
+        'bk-101',
+        'adj_timestamp',
+        'APPROVE',
+        undefined,
+        expect.stringMatching(/^202\d-\d\d-\d\dT/)
+      );
+    });
+  });
+
   it('ROUTE-009: BrainWorker submitting completion delegates to repository.submitCompletion and transitions view to PENDING_COMPLETION', async () => {
     vi.spyOn(authStorage, 'getMockAuthenticatedUser').mockReturnValue(
       mockWorker

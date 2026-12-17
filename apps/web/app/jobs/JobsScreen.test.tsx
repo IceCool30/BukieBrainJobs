@@ -99,6 +99,16 @@ describe('WEB-011 JobsScreen Component (TDD)', () => {
     expect(mockPush).toHaveBeenCalledWith('/jobs?view=active');
   });
 
+  it('returns to the canonical jobs route when selecting the All filter', () => {
+    mockSearchParams = new URLSearchParams('view=active');
+    render(<JobsScreen />);
+
+    const filterNav = screen.getByRole('navigation', { name: /Activity Filters/i });
+    fireEvent.click(within(filterNav).getByRole('button', { name: /All/i }));
+
+    expect(mockPush).toHaveBeenCalledWith('/jobs');
+  });
+
   it('preserves accurate filter counts across tab selection (All count remains total count)', () => {
     render(<JobsScreen />);
 
@@ -568,4 +578,3 @@ describe('WEB-011 JobsScreen Component (TDD)', () => {
     repoSpy.mockRestore();
   });
 });
-

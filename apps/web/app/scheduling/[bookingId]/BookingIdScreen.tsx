@@ -237,20 +237,20 @@ export default function BookingIdScreen({ params }: SchedulingPageProps): React.
   // Not found state
   if (isRecordNotFound) {
     return (
-      <div className="min-h-screen bg-zinc-950 px-4 py-12 text-zinc-100 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8 shadow-sm">
-          <div className="flex items-center gap-3 text-rose-400">
-            <span className="text-2xl">⚠️</span>
-            <h1 className="text-xl font-bold">Booking schedule not found</h1>
+      <div className="job-stage min-h-screen bg-[var(--bg)] px-4 py-12 text-[var(--text-main)] sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] p-8 shadow-sm">
+          <div className="flex items-center gap-3 text-[var(--danger)]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--danger-border)] bg-[var(--danger-dim)] text-sm font-bold" aria-hidden="true">!</span>
+            <h1 className="text-xl font-bold text-[var(--text-main)]">Booking schedule not found</h1>
           </div>
-          <p className="mt-3 text-sm text-zinc-400">
-            The booking ID <span className="font-mono text-zinc-300">{bookingId}</span> does not have an active schedule record.
+          <p className="mt-3 text-sm text-[var(--text-muted)]">
+            The booking ID <span className="font-mono text-[var(--text-main)]">{bookingId}</span> does not have an active schedule record.
           </p>
-          <div className="mt-6 border-t border-zinc-800 pt-4">
+          <div className="mt-6 border-t border-[var(--lead)] pt-4">
             <button
               type="button"
               onClick={() => router.push(currentUser.role === 'customer' ? '/jobs' : '/brainworker/dashboard')}
-              className="outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-semibold text-[#001A41] shadow-sm transition hover:scale-[1.02] active:scale-[0.98]"
+              className="outlier-pill-button rounded-full bg-[var(--amber)] px-5 py-2.5 text-sm font-semibold text-[var(--amber-text)] shadow-sm transition hover:scale-[1.02] active:scale-[0.98]"
             >
               Return to Dashboard
             </button>
@@ -262,9 +262,9 @@ export default function BookingIdScreen({ params }: SchedulingPageProps): React.
 
   if (isLoading && !schedule) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-950 text-zinc-400">
+      <div className="job-stage flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-muted)]">
         <div className="flex items-center gap-2">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--brand-green)] border-t-transparent" />
           <span className="text-sm">Loading appointment details...</span>
         </div>
       </div>
@@ -279,25 +279,25 @@ export default function BookingIdScreen({ params }: SchedulingPageProps): React.
   const roleCode = isCustomer ? 'CLIENT' : 'TASKER';
 
   return (
-    <div className="min-h-screen bg-zinc-950 px-4 py-8 text-zinc-100 sm:px-6 lg:px-8">
+    <div className="job-stage min-h-screen bg-[var(--bg)] px-4 py-8 text-[var(--text-main)] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Header */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-green)]">
               {isCustomer ? 'Customer Dispatch Portal' : 'Artisan Dispatch Hub'}
             </span>
-            <h1 className="text-2xl font-bold text-white sm:text-3xl">
+            <h1 className="text-2xl font-bold text-[var(--text-main)] sm:text-3xl">
               Appointment Scheduling & Dispatch
             </h1>
-            <p className="mt-1 text-sm text-zinc-400">
-              Booking Ref: <span className="font-mono text-zinc-300">{schedule.bookingId}</span>
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
+              Booking Ref: <span className="font-mono text-[var(--text-main)]">{schedule.bookingId}</span>
             </p>
           </div>
         </div>
 
         {errorMessage && (
-          <div className="rounded-xl border border-rose-900/60 bg-rose-950/30 p-4 text-sm text-rose-300">
+          <div className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-dim)] p-4 text-sm text-[var(--danger)]">
             {errorMessage}
           </div>
         )}
@@ -322,14 +322,14 @@ export default function BookingIdScreen({ params }: SchedulingPageProps): React.
         {/* BrainWorker / Artisan View */}
         {!isCustomer && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-sm">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <div className="rounded-lg border border-[var(--lead)] bg-[var(--card-bg)] p-6 shadow-sm">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-green)]">
                 Artisan Dispatch Controls
               </span>
-              <h3 className="mt-1 text-lg font-bold text-white">
+              <h3 className="mt-1 text-lg font-bold text-[var(--text-main)]">
                 Update Technician Progression
               </h3>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
                 Mark your operational status as you travel to the job site.
               </p>
               <div className="mt-4">
