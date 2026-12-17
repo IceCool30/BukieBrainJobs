@@ -7,8 +7,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import styles from './Spotlight.module.css';
 
 const trades = [
-  { id: 'carpentry', label: 'Carpentry', image: 'wood', alt: 'A carpenter planing a wooden board' },
   { id: 'electrical', label: 'Electrical & solar', image: 'spark', alt: 'A technician checking rooftop solar panels' },
+  { id: 'carpentry', label: 'Carpentry', image: 'wood', alt: 'A carpenter planing a wooden board' },
   { id: 'ac', label: 'AC repair', image: 'chill', alt: 'A technician inspecting an air conditioner' },
 ];
 type Trade = (typeof trades)[number];

@@ -96,7 +96,7 @@ describe.each([false, true])('service search, mobile: %s', mobile => {
     fireEvent.click(screen.getByRole('option', { name: /Plumbing/ }));
     expect(onSelectCategory).toHaveBeenCalledOnce();
     expect(localStorage.getItem(key)).toContain('Plumbing & Pipe Fitting');
-    expect(screen.getByRole('link', { name: /Carpentry/ })).toHaveAttribute('href', '/services/carpentry?city=Abuja%20(FCT)');
+    expect(screen.getByRole('link', { name: /Electrical & solar/ })).toHaveAttribute('href', '/services/electrical?city=Abuja%20(FCT)');
   });
 
   it('opens the catalogue without a fake query when submitted empty', () => {

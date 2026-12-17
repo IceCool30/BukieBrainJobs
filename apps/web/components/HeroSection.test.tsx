@@ -23,8 +23,9 @@ describe('HeroSection desktop hero component', () => {
     render(<HeroSection />);
     const next = screen.getByRole('button', { name: 'Next service' });
     const previous = screen.getByRole('button', { name: 'Previous service' });
-    const link = () => screen.getByRole('link', { name: /Carpentry/ });
-    expect(link()).toHaveAttribute('href', '/services/carpentry?city=Lagos');
+    const link = () => screen.getByRole('link', { name: /Electrical & solar/ });
+    expect(link()).toHaveAttribute('href', '/services/electrical?city=Lagos');
+    expect(screen.getByAltText(/rooftop solar/i)).toHaveAttribute('src', '/images/spark.webp');
     fireEvent.click(previous);
     expect(screen.getByRole('link', { name: /AC repair/ })).toHaveAttribute('href', '/services/ac?city=Lagos');
     expect(screen.getByAltText(/air conditioner/i)).toHaveAttribute('src', '/images/chill.webp');
@@ -36,8 +37,8 @@ describe('HeroSection desktop hero component', () => {
     render(<HeroSection />);
     fireEvent.click(screen.getByRole('button', { name: /Lagos/ }));
     fireEvent.click(screen.getByRole('option', { name: /Abuja/ }));
-    const link = screen.getByRole('link', { name: /Carpentry/ });
-    expect(link).toHaveAttribute('href', '/services/carpentry?city=Abuja%20(FCT)');
+    const link = screen.getByRole('link', { name: /Electrical & solar/ });
+    expect(link).toHaveAttribute('href', '/services/electrical?city=Abuja%20(FCT)');
   });
 
   it('dismisses suggestions without erasing the search', () => {

@@ -49,9 +49,11 @@ describe('PwaHome', () => {
   it('shows the service behind the photo without interrupting the search', () => {
     render(<PwaHome onOpenDrawer={vi.fn()} />);
     const field = screen.getByLabelText('Search for a service');
+    expect(screen.getByAltText(/rooftop solar/i)).toHaveAttribute('src', '/images/spark.webp');
+    expect(screen.getByRole('link', { name: /Electrical & solar/ })).toHaveAttribute('href', '/services/electrical?city=Lagos');
     fireEvent.change(field, { target: { value: 'Cleaning' } });
     fireEvent.click(screen.getByRole('button', { name: 'Next service' }));
-    expect(screen.getByRole('link', { name: /Electrical/ })).toHaveAttribute('href', '/services/electrical?city=Lagos');
+    expect(screen.getByRole('link', { name: /Carpentry/ })).toHaveAttribute('href', '/services/carpentry?city=Lagos');
     expect(field).toHaveValue('Cleaning');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Book a skilled local or remote worker');
   });
